@@ -24,7 +24,7 @@ gv1: Versammlung\nBudget genehmigen {style.fill: "#f8eadf"}
 laufend: Laufendes Jahr {
   direction: down
   akonto: Akonto und\nQR-Rechnungen
-  bank: Zahlungseingang\n(camt-Datei)
+  bank: Zahlungseingang\n(Bankdatei)
   mahnung: Mahnvorschläge
   kred: Kreditoren und\nZahlungsaufträge
 }
@@ -108,7 +108,15 @@ Unter **Finanzen › Offene Posten** sehen Sie je Einheit Belastungen, Zahlungen
 
 ## 3. Zahlungseingang
 
-Unter **Finanzen › Zahlungseingang** laden Sie die Bankdatei hoch: **camt.054** (Gutschriftsanzeige) oder **camt.053** (Kontoauszug), als XML aus dem E-Banking. Dieselbe Datei zweimal hochzuladen schadet nicht; jede Zahlung wird nur einmal gebucht.
+Unter **Finanzen › Zahlungseingang** laden Sie die Bankdatei aus dem E-Banking hoch, ohne sie zu öffnen oder umzuwandeln. ResiVote erkennt das Format am Inhalt:
+
+| Format | Dateien | Hinweis |
+|---|---|---|
+| **camt.054** (Gutschrifts- oder Belastungsanzeige), **camt.053** (Kontoauszug) | `.xml` | empfohlen, mit strukturierter Referenz |
+| **MT940** (Kontoauszug), **MT942** (Kontobewegungen) | `.sta`, `.mt940`, `.940`, `.942`, `.txt` | für Banken oder Exporte ohne camt |
+| **ZIP** mit mehreren solchen Dateien | `.zip` | z. B. alle Auszüge eines Monats auf einmal |
+
+Dieselbe Datei zweimal hochzuladen schadet nicht; jede Zahlung wird nur einmal gebucht.
 
 ![Zahlungseingang](/screenshots/tenant-admin/desktop/finanzen-zahlungseingang.png)
 *Desktop-Ansicht für `tenant_admin`: camt-Datei hochladen, darunter die Bankbewegungen «zu verbuchen».*
@@ -116,6 +124,14 @@ Unter **Finanzen › Zahlungseingang** laden Sie die Bankdatei hoch: **camt.054*
 - **Automatisch zugeordnet** wird eine Gutschrift mit der Referenz einer Rechnung oder Mahnung. Sie begleicht die offenen Posten, älteste zuerst; ein Überschuss wird Guthaben.
 - **«Zu verbuchen»** bleibt alles andere: ohne oder mit unbekannter Referenz, Belastungen, Spesen, fremde Währung. Je Zeile wählen Sie: einer **Rechnung**, einer **Einheit** oder bestimmten offenen Posten zuordnen, auf ein **Konto** buchen (z. B. Bankspesen), einer **Kreditorenrechnung** zuordnen (gleicher Betrag) oder mit Begründung **ignorieren**.
 - **Rückgängig machen** geht jederzeit mit Begründung: ResiVote bucht eine Gegenbuchung, und die Zeile ist wieder offen.
+
+**MT940 und MT942:** Diese Formate kennen kein eigenes Referenzfeld. ResiVote sucht die QR-Referenz oder Creditor Reference (RF) im Buchungstext und prüft deren Prüfziffer; mit Treffer wird die Zahlung wie bei camt automatisch zugeordnet, ohne Treffer steht sie unter «Zu verbuchen». Das Konto liest ResiVote aus der IBAN im Auszug; eine Datei ohne IBAN oder eines anderen Kontos wird abgelehnt.
+
+**ZIP mit mehreren Dateien:** ResiVote liest die Dateien in der Reihenfolge ihrer Namen ein, jede als eigener Import. Dateien ohne Bankinhalt oder eines anderen Bankkontos werden übergangen; der Hinweis nach dem Import nennt die Zahl der eingelesenen Dateien und die ausgelassenen («keine Bankdatei», «Datei eines anderen Bankkontos»). Enthält eine Bankdatei im ZIP einen Wert, den die Buchhaltung nicht übernehmen kann, wird **das ganze ZIP** abgelehnt und nichts importiert; die Meldung nennt die Datei. Grenzen: höchstens 500 Dateien, 50 MB gepackt, 200 MB entpackt und 20 MB je Datei.
+
+<Aside type="caution" title="Ein Format je Konto und Tag">
+camt und MT940 haben keine gemeinsame Kennung einer Zahlung. Lesen Sie ein Bankkonto für dieselben Tage deshalb nur in **einem** Format ein, sonst würde dieselbe Zahlung doppelt verbucht. ResiVote lehnt eine Datei ab, wenn für diese Tage schon eine Datei im anderen Format eingelesen ist («Tage schon in anderem Format eingelesen»). Ein Wechsel des Formats von einem Tag auf den nächsten ist möglich.
+</Aside>
 
 <Aside type="note" title="Versicherungsleistungen">
 Verbuchen Sie eine Gutschrift einer Versicherung auf ein Konto, können Sie den Schadenfall der technischen Bewirtschaftung nennen. Der Schadenfall zeigt die Zahlung dann an.
@@ -208,6 +224,10 @@ Unter **Finanzen › Jahresabschluss**, sobald das Geschäftsjahr zu Ende ist un
 Ein abgeschlossenes Jahr kann nur der **Mandanten-Administrator** mit Begründung auf «im Abschluss» zurücksetzen, und nur solange die Jahresrechnung weder vorgelegt noch genehmigt und das Folgejahr nicht abgeschlossen ist. Ergebnis- und Vortragsbuchung werden dabei gegengebucht, nichts wird gelöscht.
 </Aside>
 
+<Aside type="note" title="Späteres Jahr mit eigener Eröffnungsbilanz">
+Wurde die [Eröffnungsbilanz in einem späteren Jahr](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten) gebucht, lassen sich die leeren Jahre davor nicht abschliessen; die Seite «Jahresabschluss» zeigt dazu einen Hinweis. Löschen Sie die leeren früheren Jahre oder stornieren Sie die Eröffnungsbilanz im Journal. Das Eröffnungsjahr selbst schliessen Sie normal ab, die leeren Vorjahre halten es nicht auf.
+</Aside>
+
 **Erneuerungsfonds und Planung:** Führen Sie die technische Bewirtschaftung, vergleicht die Karte **Erneuerungsbedarf** den Stand der Fonds mit den geplanten Erneuerungsmassnahmen der nächsten zehn Jahre.
 
 ---
@@ -230,14 +250,14 @@ Die Einstellung wird beim Beginn des Abschlusses am Jahr festgehalten; eine spä
 Bei dieser Einstellung entsteht die Forderung, bevor die Versammlung über Rechnung und Verteilung beschlossen hat (Art. 712m ZGB). Ob das zulässig ist, hängt vom Reglement oder einem früheren Beschluss der Gemeinschaft ab; die Verantwortung für die Wahl liegt bei der Verwaltung. ResiVote zeigt diesen Hinweis bei der Wahl. Lehnt die Versammlung die Jahresrechnung ab, schlägt ResiVote vor, die Einzelabrechnungen zu stornieren (nur mit «Finanzen freigeben»). Die rechtliche Einordnung ist von der Kanzlei zu bestätigen.
 </Aside>
 
-**Guthaben:** je Abrechnung mit der nächsten Akontorate **verrechnen** oder **auszahlen**. Für die Auszahlung braucht der Eigentümer eine Auszahlungs-IBAN (Karte im Eigentümerdetail); ResiVote erstellt eine pain.001-Datei je Bankkonto, danach markieren Sie die Guthaben als ausbezahlt. Eine Nachzahlung geht mit QR-Zahlteil hinaus.
+**Guthaben:** je Abrechnung mit der nächsten Akontorate **verrechnen** oder **auszahlen**. Was ein neuer Entwurf vorschlägt, legen Sie je Gemeinschaft unter **Finanzen › Einstellungen › Guthaben aus der Einzelabrechnung** fest (Standard: verrechnen). Die Einstellung gilt nur für neue Entwürfe; bestehende Entwürfe und definitive Abrechnungen bleiben, und eine Wahl von Hand bleibt auch beim Neuerstellen erhalten. Ist «Auszahlen» eingestellt, aber für den Eigentümer keine IBAN erfasst, schlägt der Entwurf «verrechnen» vor; «Entwürfe erstellen» meldet, wie viele das betrifft. Für die Auszahlung braucht der Eigentümer eine Auszahlungs-IBAN (Karte im Eigentümerdetail); ResiVote erstellt eine pain.001-Datei je Bankkonto, danach markieren Sie die Guthaben als ausbezahlt. Eine Nachzahlung geht mit QR-Zahlteil hinaus.
 
 ---
 
 ## 9. Korrekturen, Aufbewahrung, Export
 
 - **Nichts wird überschrieben:** Eine gebuchte Buchung, ein Lauf oder eine Belastung wird nie geändert oder gelöscht, nur gegengebucht (mit Begründung). Ein abgeschlossenes Jahr nimmt keine Buchungen mehr an.
-- **Aufbewahrung 10 Jahre:** Ein Geschäftsjahr mit Buchungen lässt sich erst zehn Jahre nach seinem Ende löschen, nur durch den Mandanten-Administrator und nur das älteste Jahr (Art. 958f OR). Ein leeres, irrtümlich angelegtes Jahr lässt sich jederzeit löschen.
+- **Aufbewahrung 10 Jahre:** Ein Geschäftsjahr mit Buchungen lässt sich erst zehn Jahre nach seinem Ende löschen, nur durch den Mandanten-Administrator und nur das älteste Jahr (Art. 958f OR). Ein leeres, irrtümlich angelegtes Jahr lässt sich löschen, solange kein späteres Jahr daran hängt; das älteste leere Jahr auch, wenn spätere Jahre bestehen.
 - **Export:** Der Mandanten-Export enthält je Gemeinschaft einen Ordner `finanzen/` mit Grundlagen, Journal, Bankdaten, Kreditoren, Belegen und Jahresrechnungen.
 
 ---
