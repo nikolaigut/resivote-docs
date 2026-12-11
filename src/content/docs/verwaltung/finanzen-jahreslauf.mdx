@@ -1,0 +1,230 @@
+---
+title: Finanzen im Geschäftsjahr
+description: Das Geschäftsjahr einer STWEG im Finanzmodul – Budget und Versammlung, Akonto und QR-Rechnung, Zahlungseingang, Mahnwesen, Kreditoren, Handänderung, Jahresabschluss und Einzelabrechnung.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Diese Seite führt durch ein Geschäftsjahr einer Gemeinschaft, deren Finanzen Sie in ResiVote führen. Die Einrichtung (Finanzsystem, Bankkonten, Rollen, Eröffnungsbilanz) beschreibt [Finanzmodul einrichten](/verwaltung/finanzen/).
+
+**Zuständige Rolle:** Buchhaltung oder Bewirtschaftung mit «Finanzen bearbeiten»; Freigaben mit «Finanzen freigeben»
+*Gerät: Desktop*
+
+Alle Seiten liegen im Arbeitsraum der Gemeinschaft unter **«Finanzen»**. Oben wählen Sie das Geschäftsjahr; es zeigt auch seinen Stand (offen, im Abschluss, abgeschlossen).
+
+---
+
+## Das Jahr im Überblick
+
+```d2
+direction: right
+
+budget: Budget entwerfen\n(Vorjahr, Verträge)
+gv1: Versammlung\nBudget genehmigen {style.fill: "#f8eadf"}
+laufend: Laufendes Jahr {
+  direction: down
+  akonto: Akonto und\nQR-Rechnungen
+  bank: Zahlungseingang\n(camt-Datei)
+  mahnung: Mahnvorschläge
+  kred: Kreditoren und\nZahlungsaufträge
+}
+abschluss: Jahresabschluss\n(Prüfliste, Revision)
+gv2: Versammlung\nJahresrechnung abnehmen {style.fill: "#f8eadf"}
+ea: Einzelabrechnung\nNachzahlung / Guthaben
+
+budget -> gv1 -> laufend -> abschluss -> gv2 -> ea
+```
+
+Meist genehmigt dieselbe Versammlung die Jahresrechnung des Vorjahres und das Budget des neuen Jahres.
+
+---
+
+## 1. Budget erstellen und der Versammlung vorlegen
+
+Unter **Finanzen › Budget** erstellen Sie das Budget des Geschäftsjahres.
+
+<Steps>
+1. **Version anlegen** – leer, mit **«Budget aus Vorjahr übernehmen»** oder zusätzlich mit dem Ist des Vorjahres. Neben jeder Position stehen Vorjahresbudget und Vorjahres-Ist.
+
+2. **Positionen erfassen** – je Aufwands- und Ertragskonto und für die Fondseinlagen einen Betrag, optional einen Verteilschlüssel (sonst der Standardschlüssel des Kontos, sonst die Wertquote) und eine Bemerkung. Gespeichert wird beim Verlassen des Feldes. Mit Leserecht für Verträge sehen Sie die Jahresbeträge aktiver Verträge als Hinweisliste.
+
+3. **Prüfen** – Summen, Beitragsbedarf und **Verteilung je Einheit** (auf Klick). Das Budget-PDF zeigt Erfolgsrechnung, Vorjahresvergleich, Fondseinlagen und den Betrag je Einheit.
+
+4. **«Der Versammlung vorlegen»** – Sie wählen eine Versammlung der Gemeinschaft, deren Traktandenliste noch änderbar ist (Entwurf oder eingeladen). ResiVote legt einen Antrag mit dem Beschlussgegenstand «Jahresrechnung und Budget» an, Titel und Text in der Sprache der Versammlung, und hängt das PDF als Beilage an. **Die Beilage ist für Eigentümer sichtbar.** Bis zur Versammlung können Sie die Vorlage zurückziehen.
+</Steps>
+
+**Nach dem Beschluss:** Wird der Antrag angenommen, ist das Budget **genehmigt** (ein früher genehmigtes Budget gilt als ersetzt); abgelehnt ergibt **abgelehnt**. Bleibt das Ergebnis offen (nicht beschlussfähig, nur teilweise angenommen), bleibt das Budget vorgelegt und Sie erhalten die Aufgabe «Beschluss klären». Eine genehmigte Fassung bleibt bestehen; eine neue Version braucht einen neuen Beschluss.
+
+<Aside type="tip" title="Von der Versammlung aus">
+Im Reiter «Traktanden» einer Versammlung zeigt die Planungskarte **«Finanzen»** für jede Gemeinschaft das Budget des nächsten Jahres und die Jahresrechnung des letzten Jahres mit ihrem Stand. Von dort legen Sie beides direkt vor.
+</Aside>
+
+---
+
+## 2. Akontobeiträge und QR-Rechnungen
+
+### Beitragsplan
+
+Unter **Finanzen › Beitragsplan** wählen Sie den Rhythmus (monatlich, vierteljährlich, halbjährlich, jährlich) und den Fälligkeitstag (1. bis 28.). Optional gehen alle Raten des Jahres in einem Schreiben mit mehreren QR-Zahlteilen hinaus. Grundlage ist das **genehmigte Budget**; solange keines genehmigt ist, laufen die Raten des Vorjahres weiter, und die Seite zeigt «Grundlage: Vorjahr, Budget nicht genehmigt». Rhythmus und Tag sind gesperrt, sobald eine Rate belastet ist.
+
+### Rechnungsempfänger
+
+Je Einheit gibt es **eine Rechnung**. Unter **Finanzen › Rechnungsempfänger** sehen Sie, an wen sie geht: Standard ist der Hauptstimmberechtigte, Sie können einen anderen Eigentümer der Einheit oder eine freie Adresse (z. B. einen Treuhänder) wählen. Schuldner sind immer alle Eigentümer der Einheit, **Nutzniesser nie**. Hält der gewählte Eigentümer die Einheit nicht mehr, gilt wieder der Standard.
+
+### Belastungslauf
+
+Unter **Finanzen › Belastungsläufe** gibt es drei Arten:
+
+| Art | Wozu |
+|---|---|
+| **Akontorate** | Die nächste offene Rate des Beitragsplans für alle Einheiten. |
+| **Korrekturlauf** | Nach der Genehmigung des Budgets: die Differenz zwischen Budget und bisher belasteten Raten, je Einheit positiv oder negativ. |
+| **Sonderbeitrag** | Betrag ausserhalb des Plans, z. B. eine Fondseinlage nach Beschluss; mit Schlüssel, Fonds und optional Traktandum. Ein negativer Betrag ist eine **Gutschrift**. |
+
+Jeder Lauf zeigt zuerst eine **Vorschau** (Betrag je Einheit, Schuldner, Empfänger, Hinweise wie fehlende Adressen). Erst «Lauf buchen» bucht. Hat sich seit der Vorschau etwas geändert, rechnet ResiVote neu und zeigt die neuen Zahlen; es bucht nie ungesehene Beträge. Ein gebuchter Lauf wird nie gelöscht; Fehler gleichen Sie mit einer Gutschrift aus.
+
+### Rechnungen ausgeben
+
+Unter **Finanzen › Rechnungen** geben Sie die Rechnungen eines Laufs aus. Die Bestätigung nennt die Kanäle vorher:
+
+- **Portal:** immer.
+- **E-Mail** mit PDF: wenn der Eigentümer eine Adresse hat und E-Mails annimmt.
+- **Brief:** alle anderen; das **Druckpaket** enthält diese Rechnungen als ein PDF.
+
+Die QR-Rechnung lautet auf das Beitragskonto der **Gemeinschaft**, mit QR-Referenz (QR-IBAN) oder Creditor Reference (IBAN). Vorhandenes Guthaben wird mit neuen Belastungen verrechnet; die Rechnung nennt «Guthaben verrechnet» und «Zu zahlen».
+
+Unter **Finanzen › Offene Posten** sehen Sie je Einheit Belastungen, Zahlungen, Guthaben und höchste Mahnstufe. Ein «Als bezahlt markieren» von Hand gibt es bewusst nicht: Zahlungen kommen über den Zahlungseingang.
+
+---
+
+## 3. Zahlungseingang
+
+Unter **Finanzen › Zahlungseingang** laden Sie die Bankdatei hoch: **camt.054** (Gutschriftsanzeige) oder **camt.053** (Kontoauszug), als XML aus dem E-Banking. Dieselbe Datei zweimal hochzuladen schadet nicht; jede Zahlung wird nur einmal gebucht.
+
+- **Automatisch zugeordnet** wird eine Gutschrift mit der Referenz einer Rechnung oder Mahnung. Sie begleicht die offenen Posten, älteste zuerst; ein Überschuss wird Guthaben.
+- **«Zu verbuchen»** bleibt alles andere: ohne oder mit unbekannter Referenz, Belastungen, Spesen, fremde Währung. Je Zeile wählen Sie: einer **Rechnung**, einer **Einheit** oder bestimmten offenen Posten zuordnen, auf ein **Konto** buchen (z. B. Bankspesen), einer **Kreditorenrechnung** zuordnen (gleicher Betrag) oder mit Begründung **ignorieren**.
+- **Rückgängig machen** geht jederzeit mit Begründung: ResiVote bucht eine Gegenbuchung, und die Zeile ist wieder offen.
+
+<Aside type="note" title="Versicherungsleistungen">
+Verbuchen Sie eine Gutschrift einer Versicherung auf ein Konto, können Sie den Schadenfall der technischen Bewirtschaftung nennen. Der Schadenfall zeigt die Zahlung dann an.
+</Aside>
+
+---
+
+## 4. Mahnwesen
+
+ResiVote **mahnt nie von selbst**. Ein täglicher Lauf erstellt **Mahnvorschläge**, die Sie unter **Finanzen › Mahnwesen** prüfen.
+
+<Steps>
+1. **Vorschläge prüfen** – je Einheit und Stufe, mit den überfälligen Posten, Gebühr und Zins. Im Prüfdialog wählen Sie Posten ab, überschreiben die Gebühr oder erlassen den Zins. Liegen noch Zahlungen «zu verbuchen», zeigt der Vorschlag das als Hinweis.
+
+2. **Bestätigen** – die Mahnung geht sofort hinaus: Portal, E-Mail oder Brief im Druckpaket. Gebühr und Zins werden als Belastung gebucht. Eine Zahlung mit der Referenz der Mahnung begleicht deren Posten samt Gebühr.
+
+3. **Zurückstellen** – mit Grund, z. B. bei einer Ratenvereinbarung.
+</Steps>
+
+**Mahnregeln** (ändern nur mit «Finanzen freigeben»): Standard sind drei Stufen nach 10, 30 und 45 Tagen, Gebühr 0 Franken, Zahlungsfrist 10 Tage; höchstens fünf Stufen. Verzugszins ist standardmässig aus (wenn an: 5 %, Art. 104 OR). Gemahnt wird Stufe für Stufe: Auch ein lange überfälliger Posten beginnt mit der ersten Mahnung.
+
+<Aside type="caution" title="Letzte Stufe an alle Miteigentümer">
+Rechnung und frühe Mahnstufen gehen an den Rechnungsempfänger. Die **letzte Stufe** trägt den Hinweis auf das Pfandrecht (Art. 712i ZGB) und geht zusätzlich an jeden Miteigentümer der Einheit, je ein persönliches Exemplar. ResiVote betreibt nicht und meldet nichts ans Grundbuch; nach der letzten Stufe entscheiden Sie selbst über die weiteren Schritte.
+</Aside>
+
+---
+
+## 5. Kreditoren und Zahlungsaufträge
+
+### Rechnung erfassen
+
+Unter **Finanzen › Kreditoren** erfassen Sie Rechnungen von Handwerkern und Lieferanten.
+
+<Steps>
+1. **«Aus QR-Rechnung erfassen»** – Ziehen Sie das PDF auf die Fläche. ResiVote liest den QR-Code und füllt IBAN, Betrag, Referenz und Partner vor; das PDF wird als Beleg abgelegt. Ohne QR-Code erfassen Sie die Angaben von Hand.
+
+2. **Aufwandpositionen** – je Position Aufwandskonto, Betrag und optional Verteilschlüssel. Erst wenn die Positionen den Rechnungsbetrag ergeben, lässt sich die Rechnung einreichen. Ist die KI eingeschaltet, schlägt ResiVote Konto und Schlüssel vor; Sie übernehmen den Vorschlag oder nicht.
+
+3. **Bezug zur technischen Bewirtschaftung** (optional) – Arbeitsauftrag oder Erneuerungsmassnahme nennen. Bei einer genehmigten Massnahme übernimmt die Rechnung den Beschluss als Grundlage einer Fondsentnahme. Hat der Auftrag den Eigentümer als Kostenträger, können Sie die Kosten an ihn **weiterverrechnen**.
+
+4. **«Speichern und einreichen»** – Die Rechnung geht zur Freigabe.
+</Steps>
+
+**Freigeben, ablehnen, stornieren** braucht «Finanzen freigeben» und eine zweite Person, ausser der Betrag liegt unter der Freigabegrenze (siehe [Vier-Augen-Freigabe](/verwaltung/finanzen/#vier-augen-freigabe-mit-betragsgrenze)). Mit der Freigabe bucht ResiVote den Aufwand. Hinweise wie «neue IBAN», «IBAN geändert» oder «mögliches Duplikat» stehen an der Zeile.
+
+### Zahlungsauftrag (pain.001)
+
+Unter **Finanzen › Zahlungsaufträge** wählen Sie Bankkonto und Ausführungsdatum. Die Vorschau zeigt freigegebene, fällige Rechnungen; Sie wählen aus und erstellen den Auftrag. Nach der **Freigabe** (wieder vier Augen) laden Sie die Datei **pain.001** herunter und laden sie ins E-Banking. Als bezahlt gilt eine Rechnung erst, wenn die Belastung in der Bankdatei passt.
+
+Die globale Seite **Kreditoren** (`/admin/payables`) zeigt die Rechnungen aller Gemeinschaften in Ihrem Bereich; bearbeitet wird im Arbeitsraum.
+
+---
+
+## 6. Handänderung im laufenden Jahr
+
+Erfassen Sie eine Handänderung (siehe [Liegenschaften & Eigentümer](/verwaltung/liegenschaften-eigentuemer/)), fragt der Dialog bei Gemeinschaften mit Finanzen in ResiVote, wie die Kosten des Jahres verteilt werden:
+
+- **Zeitanteilig nach Tagen** (Standard): Kosten und Akonto je Eigentümerschaft nach den Tagen ihres Eigentums.
+- **Ganz an den Erwerber**: Den Ausgleich regelt der Kaufvertrag.
+
+Bestehende Posten bleiben beim bisherigen Eigentümer. Raten, die ab dem Stichtag fällig werden, gehen an die neuen Eigentümer. Schon versandte, noch nicht fällige Raten zeigt **Finanzen › Handänderungen** zur Entscheidung: «Umschreiben» oder «Belassen». Der Anteil am Erneuerungsfonds bleibt bei der Einheit.
+
+---
+
+## 7. Jahresabschluss
+
+Unter **Finanzen › Jahresabschluss**, sobald das Geschäftsjahr zu Ende ist und alle früheren Jahre abgeschlossen sind.
+
+<Steps>
+1. **Abschluss beginnen** – Das Jahr wechselt auf «im Abschluss». Im Abschluss nimmt das Jahr nur noch Abschluss-, Abgrenzungs- und Stornobuchungen an; laufende Buchungen gehören ins Folgejahr.
+
+2. **Prüfliste abarbeiten** – Probebilanz ausgeglichen, alle Zahlungseingänge zugeordnet, alle Kreditorenrechnungen entschieden, keine offenen Zahlungsaufträge, Fondskonten decken das Fondskapital, und je Bankkonto der **Saldo laut Bankauszug** (auch 0.00). Offene Buchungsentwürfe sind nur ein Hinweis.
+
+3. **Abgrenzungen und Fondszinsen** buchen. Abgrenzungen bucht ResiVote am ersten Tag des Folgejahres automatisch zurück.
+
+4. **Schliessen** – ResiVote bucht das Ergebnis auf den Gewinn-/Verlustvortrag, legt das Folgejahr an, bucht den Saldovortrag und erzeugt die **Jahresrechnung** (PDF in der Sprache der Gemeinschaft: Bilanz, Erfolgsrechnung mit Vorjahr, Fondsrechnung, ausstehende Beiträge nur mit Einheitsnummern).
+
+5. **Revision** – Das **Revisionspaket** (ZIP mit Jahresrechnung, Journal, Saldenliste, Kontoblättern und allen Belegen) geben Sie der Revisorin oder dem Revisor. Den **Revisionsbericht** laden Sie mit «revidiert am / durch» hoch.
+
+6. **Der Versammlung vorlegen** – wie das Budget. Mit der Abnahme ist die Jahresrechnung genehmigt.
+</Steps>
+
+<Aside type="caution" title="Zurücksetzen nur bis zur Genehmigung">
+Ein abgeschlossenes Jahr kann nur der **Mandanten-Administrator** mit Begründung auf «im Abschluss» zurücksetzen, und nur solange die Jahresrechnung weder vorgelegt noch genehmigt und das Folgejahr nicht abgeschlossen ist. Ergebnis- und Vortragsbuchung werden dabei gegengebucht, nichts wird gelöscht.
+</Aside>
+
+**Erneuerungsfonds und Planung:** Führen Sie die technische Bewirtschaftung, vergleicht die Karte **Erneuerungsbedarf** den Stand der Fonds mit den geplanten Erneuerungsmassnahmen der nächsten zehn Jahre.
+
+---
+
+## 8. Einzelabrechnung
+
+Die Einzelabrechnung zeigt je Einheit und Eigentümerschaft die Kosten des Jahres nach Schlüssel, die Fondseinlagen und Erträge, abzüglich der Akontobeiträge: das ergibt eine **Nachzahlung** oder ein **Guthaben**. Sie erzeugen sie unter **Finanzen › Einzelabrechnungen**, sobald das Jahr abgeschlossen ist.
+
+**Zeitpunkt** – je Gemeinschaft einstellbar (Standard der Verwaltung, siehe [Einrichtung](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten)):
+
+| Einstellung | Ablauf | Forderung entsteht |
+|---|---|---|
+| **Entwurf mit der Einladung** (Standard) | Nach dem Abschluss als Entwurf; Sie können ihn mit der Einladung versenden und im Portal zeigen, gekennzeichnet «Entwurf, vorbehältlich der Abnahme». | mit der Abnahme der Jahresrechnung |
+| **Nach der Genehmigung** | Nach dem Abschluss als Entwurf nur für die Verwaltung; Versand erst nach der Abnahme. | mit der Abnahme der Jahresrechnung |
+| **Erst nach dem Jahresabschluss** (Bezeichnung in der Oberfläche) | Mit dem Jahresabschluss sofort endgültig, versandt und im Portal, unabhängig von der Versammlung. | mit dem Jahresabschluss, **vor dem Beschluss** |
+
+Die Einstellung wird beim Beginn des Abschlusses am Jahr festgehalten; eine spätere Änderung gilt ab dem nächsten Abschluss, nie rückwirkend.
+
+<Aside type="caution" title="«Erst nach dem Jahresabschluss»: Verantwortung der Verwaltung">
+Bei dieser Einstellung entsteht die Forderung, bevor die Versammlung über Rechnung und Verteilung beschlossen hat (Art. 712m ZGB). Lehnt die Versammlung die Jahresrechnung ab, schlägt ResiVote vor, die Einzelabrechnungen zu stornieren (nur mit «Finanzen freigeben»). Die rechtliche Einordnung ist von der Kanzlei zu bestätigen.
+</Aside>
+
+**Guthaben:** je Abrechnung mit der nächsten Akontorate **verrechnen** oder **auszahlen**. Für die Auszahlung braucht der Eigentümer eine Auszahlungs-IBAN (Karte im Eigentümerdetail); ResiVote erstellt eine pain.001-Datei je Bankkonto, danach markieren Sie die Guthaben als ausbezahlt. Eine Nachzahlung geht mit QR-Zahlteil hinaus.
+
+---
+
+## 9. Korrekturen, Aufbewahrung, Export
+
+- **Nichts wird überschrieben:** Eine gebuchte Buchung, ein Lauf oder eine Belastung wird nie geändert oder gelöscht, nur gegengebucht (mit Begründung). Ein abgeschlossenes Jahr nimmt keine Buchungen mehr an.
+- **Aufbewahrung 10 Jahre:** Ein Geschäftsjahr mit Buchungen lässt sich erst zehn Jahre nach seinem Ende löschen, nur durch den Mandanten-Administrator und nur das älteste Jahr (Art. 958f OR). Ein leeres, irrtümlich angelegtes Jahr lässt sich jederzeit löschen.
+- **Export:** Der Mandanten-Export enthält je Gemeinschaft einen Ordner `finanzen/` mit Grundlagen, Journal, Bankdaten, Kreditoren, Belegen und Jahresrechnungen.
+
+---
+
+<CardGrid>
+  <LinkCard title="Finanzmodul einrichten" href="/verwaltung/finanzen/" description="Finanzsystem, Rollen, Freigabegrenze, Bankkonten und Eröffnungsbilanz." />
+  <LinkCard title="Beiträge & Rechnungen (Eigentümer)" href="/eigentuemer/finanzen/" description="Was Eigentümer im Portal sehen." />
+</CardGrid>
