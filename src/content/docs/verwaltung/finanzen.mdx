@@ -1,0 +1,139 @@
+---
+title: Finanzmodul einrichten
+description: STWEG-Finanzen in ResiVote (Zusatzmodul) – was das Modul abdeckt, Finanzsystem je Gemeinschaft, Rollen und Freigaben, Einrichtung in sechs Schritten und Abgrenzung zu Abacus.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Mit dem **Finanzmodul** führen Sie die Buchhaltung einer Stockwerkeigentümergemeinschaft (STWEG) oder Miteigentümergemeinschaft (MEG) direkt in ResiVote: vom Budget über Akontobeiträge, Zahlungseingang, Mahnwesen und Kreditoren bis zum Jahresabschluss und zur Einzelabrechnung. Budget und Jahresrechnung gehen als Traktandum an die Versammlung, und der Beschluss kommt automatisch zurück. Für eine Gemeinschaft ohne Abacus braucht es damit kein zweites Programm.
+
+<Aside type="note" title="Zusatzmodul">
+Das Finanzmodul ist ein **Zusatzmodul je Verwaltung** und wird von ResiVote freigeschaltet. Es kostet einen Aufpreis je lizenzpflichtige Einheit, aber nur für Gemeinschaften, deren Finanzen Sie in ResiVote führen. Ohne Modul sehen Sie keine Finanzseiten; die Verteilschlüssel stehen trotzdem zur Verfügung.
+</Aside>
+
+Wie das Geschäftsjahr Schritt für Schritt abläuft, beschreibt [Finanzen im Geschäftsjahr](/verwaltung/finanzen-jahreslauf/). Was Eigentümer im Portal sehen, steht unter [Beiträge & Rechnungen](/eigentuemer/finanzen/).
+
+---
+
+## 1. Was das Modul abdeckt
+
+<CardGrid>
+  <Card title="Buchhaltung" icon="document">
+    Doppelte Buchhaltung mit Kontenplan, Journal, Kontoblättern, Saldenliste, Bilanz und Erfolgsrechnung. Gebuchtes wird nie geändert, nur gegengebucht.
+  </Card>
+  <Card title="Budget & Versammlung" icon="approve-check">
+    Budget mit Vorjahresvergleich und Verteilung je Einheit, als Antrag mit PDF-Beilage an die Versammlung. Der Beschluss setzt das Budget auf «genehmigt» oder «abgelehnt».
+  </Card>
+  <Card title="Debitoren" icon="seti:csv">
+    Beitragsplan, Akonto- und Sonderbeiträge mit QR-Rechnung, Zahlungseingang aus camt-Dateien der Bank, Guthaben und Mahnvorschläge.
+  </Card>
+  <Card title="Kreditoren" icon="list-format">
+    Rechnungen von Handwerkern und Lieferanten erfassen (auch direkt aus der QR-Rechnung), mit Vier-Augen-Freigabe und Zahlungsdatei pain.001 fürs E-Banking.
+  </Card>
+  <Card title="Abschluss & Revision" icon="star">
+    Prüfliste, Abgrenzungen, Fondszinsen, Jahresrechnung als PDF, Revisionspaket als ZIP und Saldovortrag ins Folgejahr.
+  </Card>
+  <Card title="Einzelabrechnung" icon="pencil">
+    Kostenanteil je Einheit abzüglich Akonto, mit Nachzahlung oder Guthaben, auch bei einer Handänderung im laufenden Jahr.
+  </Card>
+</CardGrid>
+
+**Nicht enthalten** sind Mietbewirtschaftung, Lohn, Heizkosten- und Zählerabrechnung, MWST-Abrechnung, eine direkte Bankanbindung (EBICS, bLink) und Betreibungen. Mit der Bank tauschen Sie nur Dateien aus: camt.053/054 hochladen, pain.001 herunterladen. ResiVote löst selbst keine Zahlung aus.
+
+<Aside type="tip" title="In der Demo ausprobieren">
+In der [Live-Demo](https://demo.resivote.ch) ist das Finanzmodul eingeschaltet. Die erste Beispiel-STWEG führt ihre Bücher in ResiVote: mit abgeschlossenem Vorjahr, genehmigtem Budget, Akontoplan, Kreditoren und Bankbewegungen.
+</Aside>
+
+---
+
+## 2. Ein Finanzsystem je Gemeinschaft
+
+Für jede Gemeinschaft legen Sie fest, wo ihre Finanzen geführt werden. Es gibt genau ein führendes System, nie zwei nebeneinander.
+
+| Finanzsystem | Was das heisst |
+|---|---|
+| **Keines** | Standard. ResiVote führt keine Finanzen für diese Gemeinschaft; der Bereich «Finanzen» fehlt im Arbeitsraum. |
+| **ResiVote** | Kontenplan, Budget, Akonto, Kreditoren und Abschluss laufen in ResiVote. Eigentümer sehen ihre Beiträge und Rechnungen im Portal. |
+| **Abacus** | Abacus führt die Buchhaltung; ResiVote zeigt Eigentümern nur den Kontoauszug aus Abacus (siehe [Abacus-Anbindung](/verwaltung/abacus/)). Eine Gemeinschaft, die mit Abacus verknüpft wird und noch kein System hat, erhält automatisch «Abacus». |
+
+<Aside type="caution" title="Wechsel nur vor der ersten Buchung">
+Das Finanzsystem wechselt nur der **Mandanten-Administrator**. Sobald in ResiVote gebucht wurde, lässt sich «ResiVote» nicht mehr verlassen. Wechseln Sie deshalb auf den Beginn eines Geschäftsjahres und übernehmen Sie die Eröffnungsbilanz (Schritt 5 unten).
+</Aside>
+
+---
+
+## 3. Rollen und Freigaben
+
+Für die Finanzen gibt es drei Berechtigungen. Sie gelten immer nur für die Gemeinschaften im Zuständigkeitsbereich der Person.
+
+| Berechtigung | Erlaubt | Wer sie hat |
+|---|---|---|
+| **Finanzen lesen** | Kontenplan, Journal, Posten, Budget, Jahresrechnung und Kreditoren ansehen | Buchhaltung, Revisor/in; Bewirtschaftung, Assistenz und technische Bewirtschaftung über den Schalter im Mitarbeiterprofil |
+| **Finanzen bearbeiten** | Buchen, Budget bearbeiten, Belastungsläufe, Kreditorenrechnungen erfassen und einreichen, Bankdateien einlesen, Mahnungen bestätigen | Buchhaltung; Bewirtschaftung, Assistenz und technische Bewirtschaftung über den Schalter |
+| **Finanzen freigeben** | Kreditorenrechnungen und Zahlungsaufträge freigeben, Freigabegrenze und Zeitpunkt der Einzelabrechnung ändern, Mahnregeln ändern | Organisations-Admin; Buchhaltung und Bewirtschaftung über den Schalter «Finanzen freigeben» |
+
+Nur der **Mandanten-Administrator** wählt das Finanzsystem, setzt einen Jahresabschluss zurück, löscht Geschäftsjahre nach Ablauf der Aufbewahrungsfrist und pflegt die Standards der Verwaltung (Zeitpunkt der Einzelabrechnung, Kontenplan-Vorlage). Die Schalter setzen Sie im Mitarbeiter-Drawer oder schon im Einladungsdialog (siehe [Administration & Team](/verwaltung/administration/)).
+
+### Vier-Augen-Freigabe mit Betragsgrenze
+
+Kreditorenrechnungen und Zahlungsaufträge brauchen eine Freigabe durch eine zweite Person mit «Finanzen freigeben». Je Gemeinschaft gilt eine **Freigabegrenze**:
+
+- **Standard 0 Franken:** Es gibt keine Selbstfreigabe; jede Rechnung braucht eine zweite Person.
+- **Grenze gesetzt:** Wer selbst «Finanzen freigeben» hat, darf eigene Rechnungen unter der Grenze selbst freigeben. Ab der Grenze nie.
+
+Beim Einreichen benachrichtigt ResiVote alle, die freigeben dürfen, und die Übersicht zählt die Rechnungen, die auf eine Freigabe warten. Gibt es ausser Ihnen niemanden mit diesem Recht, sagt Ihnen das die Seite nach dem Einreichen.
+
+---
+
+## 4. Einrichtung in sechs Schritten
+
+**Zuständige Rolle: `tenant_admin`** (Schritte 1 und 2), danach Buchhaltung mit «Finanzen freigeben»
+*Gerät: Desktop*
+
+![Einstellungen › Finanzen](/screenshots/tenant-admin/desktop/finanzen-einstellungen-verwaltung.png)
+*Desktop-Ansicht für `tenant_admin`: Standard für den Zeitpunkt der Einzelabrechnung und Finanzsystem je Gemeinschaft.*
+
+<Steps>
+1. **Standards der Verwaltung** – Unter **Einstellungen › Finanzen** (`/admin/settings/finance`) legen Sie den Standard für den [Zeitpunkt der Einzelabrechnung](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung) fest. Neue Gemeinschaften übernehmen ihn; jede Gemeinschaft kann ihn übersteuern. Optional pflegen Sie hier eine eigene **Kontenplan-Vorlage**, bearbeitet als Tabelle oder übernommen vom Kontenplan einer bestehenden Gemeinschaft. Ohne eigene Vorlage gilt der eingebaute Kontenplan.
+
+2. **Finanzsystem wählen** – Auf derselben Seite stellen Sie je Gemeinschaft das Finanzsystem auf **ResiVote**. ResiVote legt dabei den Kontenplan aus der Vorlage an (in der Sprache der Gemeinschaft). Danach erscheint im Arbeitsraum der Gemeinschaft der Bereich **«Finanzen»**.
+
+3. **Bankkonten und Fonds** – Unter **Finanzen › Einstellungen** erfassen Sie die Bankkonten der Gemeinschaft (IBAN oder QR-IBAN, geprüft) mit Sachkonto und Zweck; eines davon ist das Beitragskonto für die QR-Rechnungen. Legen Sie die Fonds an, z. B. den Erneuerungsfonds, je mit Kapital- und Vermögenskonto.
+
+4. **Zahlungsempfänger, Grenze, Zeitpunkt** – Ebenfalls unter Einstellungen: der **Zahlungsempfänger** des QR-Zahlteils (Name der Gemeinschaft «c/o» Verwaltung), die **Freigabegrenze** und, falls abweichend vom Standard, der Zeitpunkt der Einzelabrechnung. Diese Werte ändert nur, wer «Finanzen freigeben» hat.
+
+5. **Geschäftsjahr und Eröffnungsbilanz** – Legen Sie das erste Geschäftsjahr an (Kalenderjahr oder z. B. 1.7. bis 30.6.). Die **Eröffnungsbilanz** buchen Sie von Hand oder importieren sie mit **«Aus Tabelle importieren»**: eine Saldenliste (CSV oder XLSX) und optional die offenen Posten je Einheit. Die Vorschau zeigt Befunde je Zeile und die Summen; gebucht wird erst, wenn Soll und Haben übereinstimmen. Die Eröffnung ist nur im ersten Jahr und nur einmal möglich; spätere Jahre eröffnet der Abschluss mit dem Saldovortrag.
+
+6. **Verteilschlüssel prüfen** – Unter **«Verteilschlüssel»** im Arbeitsraum (jetzt auch für STWEG) hinterlegen Sie abweichende Schlüssel. Standard für jedes Aufwandskonto ist die Wertquote (Art. 712h ZGB).
+</Steps>
+
+<Aside type="tip" title="Zahlungsverbindungen der Partner">
+Damit Sie Kreditoren bezahlen können, braucht der Partner eine Zahlungsverbindung. Sie erfassen sie im Partnerdialog des Vertragsregisters unter **«Zahlungsverbindungen»** (mehrere möglich, eine als Standard). Eine geänderte IBAN zeigt die nächste Freigabe als Hinweis.
+</Aside>
+
+---
+
+## 5. Wo Sie die Finanzen finden
+
+- **Arbeitsraum der Gemeinschaft › Finanzen:** Hier arbeiten Sie. Oben wählen Sie das Geschäftsjahr; die Seiten sind gruppiert in *Buchhaltung* (Übersicht, Buchungen, Kontoblätter, Jahresabschluss), *Budget*, *Debitoren* (Beitragsplan, Rechnungsempfänger, Belastungsläufe, Rechnungen, Offene Posten, Zahlungseingang, Mahnwesen), *Kreditoren* (Kreditoren, Zahlungsaufträge), *Abrechnung* (Einzelabrechnungen, Handänderungen) und *Einstellungen*.
+- **Kreditoren** (`/admin/payables`): globale Liste der Kreditorenrechnungen aller Gemeinschaften in Ihrem Bereich, mit Filter nach Gemeinschaft und Status. Bearbeitet wird im Arbeitsraum.
+- **Übersicht und Startseite des Arbeitsraums:** Die Karte «Finanzen» und die Liste «Aufmerksamkeit» melden fehlende Budgets (60 Tage vor Beginn des Geschäftsjahres), Rechnungen zur Freigabe, nicht zugeordnete Zahlungen, Mahnvorschläge, offene Einzelabrechnungen und offene Handänderungen. Jeder Hinweis führt direkt auf die passende Seite.
+- **Versammlung › Traktanden:** Die Planungskarte «Finanzen» zeigt das Budget des nächsten Jahres und die Jahresrechnung des letzten Jahres mit Stand und Knopf «Vorlegen».
+- **Suche:** Die globale Suche findet Kreditorenrechnungen nach Partner, Rechnungsnummer, Referenz und Mitteilung.
+
+---
+
+## 6. Finanzen und Abacus
+
+Führt eine Gemeinschaft ihre Finanzen in Abacus, bleibt alles wie in der [Abacus-Anbindung](/verwaltung/abacus/) beschrieben: Eigentümer sehen den Kontoauszug live aus Abacus, Jahresrechnung und Budget kommen als PDF aus dem Abacus-Dossier. Das Finanzmodul ist für Gemeinschaften gedacht, die ohne Abacus arbeiten oder von Abacus wegwechseln. Ein Buchungsexport im Abacus-Format ist nicht vorgesehen.
+
+<Aside type="note" title="Rechtliche Einordnung">
+Die Umsetzung folgt dem Schweizer Rahmen (Beiträge nach Wertquote, Art. 712h ZGB; Erneuerungsfonds, Art. 712l ZGB; Genehmigung von Budget und Rechnung durch die Versammlung, Art. 712m ZGB; Aufbewahrung 10 Jahre, Art. 958f OR). Einzelne Punkte, etwa die Haftung von Miteigentümern einer Einheit oder die Einzelabrechnung vor dem Beschluss der Versammlung, sind von Kanzlei bzw. Treuhänder zu bestätigen.
+</Aside>
+
+---
+
+<CardGrid>
+  <LinkCard title="Finanzen im Geschäftsjahr" href="/verwaltung/finanzen-jahreslauf/" description="Budget, Akonto, Zahlungseingang, Mahnwesen, Kreditoren, Abschluss und Einzelabrechnung Schritt für Schritt." />
+  <LinkCard title="Beiträge & Rechnungen (Eigentümer)" href="/eigentuemer/finanzen/" description="Was Eigentümer im Portal sehen: offene Posten, Rechnungen, Mahnungen und Einzelabrechnungen." />
+</CardGrid>

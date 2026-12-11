@@ -1,0 +1,71 @@
+---
+title: Beiträge & Rechnungen
+description: Akontorechnungen, offene Posten, Mahnungen und Einzelabrechnungen im Kundenportal, wenn Ihre Verwaltung die Finanzen in ResiVote führt.
+---
+
+import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Führt Ihre Verwaltung die Buchhaltung Ihrer Gemeinschaft in ResiVote, finden Sie im Portal unter **«Beiträge und Rechnungen»** (`/portal/finance`) alles, was Sie der Gemeinschaft schulden oder von ihr zugut haben.
+
+<Aside type="note" title="Nicht bei jeder Verwaltung">
+Den Menüpunkt gibt es nur, wenn Ihre Verwaltung das Finanzmodul nutzt. Arbeitet sie mit Abacus, sehen Sie Ihren Kontoauszug stattdessen unter [«Mein Konto»](/eigentuemer/portal/#5-mein-konto-kontaktdaten-und-kontoauszug).
+</Aside>
+
+---
+
+## 1. Was Sie sehen
+
+![Beiträge und Rechnungen im Portal](/screenshots/owner/desktop/portal-finanzen.png)
+*Desktop-Ansicht für `eigentümer`: offener Betrag, überfällige Akontorate und Rechnung als PDF.*
+
+<CardGrid>
+  <Card title="Offene Posten" icon="list-format">
+    Ihre Akontoraten, Sonderbeiträge und Nachzahlungen je Einheit, mit Fälligkeit, Betrag und Stand «offen» oder «bezahlt». Ein Guthaben aus einer Überzahlung steht ebenfalls dort.
+  </Card>
+  <Card title="Rechnungen" icon="document">
+    Jede Rechnung als PDF mit QR-Zahlteil zum Bezahlen im E-Banking oder in der Banking-App.
+  </Card>
+  <Card title="Mahnungen" icon="warning">
+    Falls etwas überfällig ist: Nummer, Einheit, Stufe, Total und Zahlungsfrist, mit PDF.
+  </Card>
+  <Card title="Einzelabrechnungen" icon="pencil">
+    Ihr Anteil an den Kosten des Jahres abzüglich Ihrer Akontobeiträge: Nachzahlung oder Guthaben, mit PDF.
+  </Card>
+</CardGrid>
+
+Sie sehen die Posten **Ihrer** Einheiten. Haben Sie eine Einheit mit anderen zusammen, sehen alle Miteigentümer dieselben Posten. Haben Sie eine Einheit verkauft, bleibt Ihr bisheriger Verlauf sichtbar.
+
+---
+
+## 2. Rechnungen bezahlen
+
+- **Mit der Referenz bezahlen:** Scannen Sie den QR-Code oder übernehmen Sie die Referenz genau. Dann ordnet die Verwaltung Ihre Zahlung automatisch zu, und der Posten steht nach dem nächsten Bankabgleich auf «bezahlt».
+- **Zahlungsempfänger** ist Ihre Gemeinschaft mit ihrem eigenen Bankkonto, nicht die Verwaltung.
+- **Zu viel bezahlt?** Der Überschuss wird als Guthaben geführt und mit der nächsten Rate verrechnet. Die nächste Rechnung nennt «Guthaben verrechnet» und «Zu zahlen».
+- **Mehrere Raten auf einmal:** Manche Verwaltungen senden die Raten eines Jahres in einem Schreiben mit mehreren QR-Zahlteilen. Jeder Zahlteil hat seine eigene Fälligkeit.
+
+Die Rechnung kommt zusätzlich per E-Mail, wenn Sie E-Mails von der Verwaltung angenommen haben; sonst per Post. Im Portal steht sie immer.
+
+---
+
+## 3. Einzelabrechnung
+
+Nach dem Jahresabschluss erhalten Sie die Einzelabrechnung: die Kosten des Jahres nach Verteilschlüssel (meist Ihre [Wertquote](/eigentuemer/einheiten/)), Ihre Einlagen in den Erneuerungsfonds, abzüglich Ihrer bezahlten Akontobeiträge.
+
+- **Entwurf:** Viele Verwaltungen zeigen die Einzelabrechnung schon mit der Einladung zur Versammlung, gekennzeichnet als **«Entwurf»**. Verbindlich wird sie erst, wenn die Versammlung die Jahresrechnung abgenommen hat.
+- **Nachzahlung:** Die endgültige Abrechnung hat einen QR-Zahlteil.
+- **Guthaben:** Je nach Entscheid der Verwaltung wird es mit der nächsten Akontorate verrechnet oder ausbezahlt. Für eine Auszahlung braucht die Verwaltung Ihre IBAN; melden Sie sie ihr.
+
+Budget und Jahresrechnung selbst finden Sie als Beilage zum Traktandum der Versammlung und, sofern die Verwaltung sie ablegt, unter [Dokumente & Jahresakten](/eigentuemer/dokumente/).
+
+---
+
+## 4. Handänderung
+
+Kaufen oder verkaufen Sie eine Einheit im laufenden Jahr, bleiben schon fällige Posten beim bisherigen Eigentümer. Raten, die nach dem Stichtag fällig werden, gehen an die neuen Eigentümer. Wie die Kosten des Jahres zwischen Käufer und Verkäufer aufgeteilt werden (nach Tagen oder ganz an den Käufer), legt die Verwaltung bei der Handänderung fest; den Ausgleich unter den Parteien regelt der Kaufvertrag.
+
+---
+
+<Aside type="tip" title="Fragen zu einem Posten?">
+Fragen zu einer Rechnung oder Mahnung klären Sie direkt mit Ihrer Verwaltung, z. B. über ein [Service-Ticket](/eigentuemer/tickets/). Nennen Sie dabei die Rechnungs- oder Mahnungsnummer.
+</Aside>
