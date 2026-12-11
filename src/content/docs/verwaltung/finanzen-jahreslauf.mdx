@@ -43,6 +43,9 @@ Meist genehmigt dieselbe Versammlung die Jahresrechnung des Vorjahres und das Bu
 
 Unter **Finanzen › Budget** erstellen Sie das Budget des Geschäftsjahres.
 
+![Budget einer Gemeinschaft](/screenshots/tenant-admin/desktop/finanzen-budget.png)
+*Desktop-Ansicht für `tenant_admin`: genehmigtes Budget mit Stand, Hinweis zu den Verteilschlüsseln und Summen.*
+
 <Steps>
 1. **Version anlegen** – leer, mit **«Budget aus Vorjahr übernehmen»** oder zusätzlich mit dem Ist des Vorjahres. Neben jeder Position stehen Vorjahresbudget und Vorjahres-Ist.
 
@@ -75,6 +78,9 @@ Je Einheit gibt es **eine Rechnung**. Unter **Finanzen › Rechnungsempfänger**
 
 Unter **Finanzen › Belastungsläufe** gibt es drei Arten:
 
+![Belastungsläufe](/screenshots/tenant-admin/desktop/finanzen-belastungslauf.png)
+*Desktop-Ansicht für `tenant_admin`: neuen Lauf mit Vorschau berechnen, darunter die gebuchten Läufe des Geschäftsjahres.*
+
 | Art | Wozu |
 |---|---|
 | **Akontorate** | Die nächste offene Rate des Beitragsplans für alle Einheiten. |
@@ -95,11 +101,17 @@ Die QR-Rechnung lautet auf das Beitragskonto der **Gemeinschaft**, mit QR-Refere
 
 Unter **Finanzen › Offene Posten** sehen Sie je Einheit Belastungen, Zahlungen, Guthaben und höchste Mahnstufe. Ein «Als bezahlt markieren» von Hand gibt es bewusst nicht: Zahlungen kommen über den Zahlungseingang.
 
+![Offene Posten](/screenshots/tenant-admin/desktop/finanzen-offene-posten.png)
+*Desktop-Ansicht für `tenant_admin`: Summen und offene Beträge je Einheit mit Guthaben und Mahnstufe.*
+
 ---
 
 ## 3. Zahlungseingang
 
 Unter **Finanzen › Zahlungseingang** laden Sie die Bankdatei hoch: **camt.054** (Gutschriftsanzeige) oder **camt.053** (Kontoauszug), als XML aus dem E-Banking. Dieselbe Datei zweimal hochzuladen schadet nicht; jede Zahlung wird nur einmal gebucht.
+
+![Zahlungseingang](/screenshots/tenant-admin/desktop/finanzen-zahlungseingang.png)
+*Desktop-Ansicht für `tenant_admin`: camt-Datei hochladen, darunter die Bankbewegungen «zu verbuchen».*
 
 - **Automatisch zugeordnet** wird eine Gutschrift mit der Referenz einer Rechnung oder Mahnung. Sie begleicht die offenen Posten, älteste zuerst; ein Überschuss wird Guthaben.
 - **«Zu verbuchen»** bleibt alles andere: ohne oder mit unbekannter Referenz, Belastungen, Spesen, fremde Währung. Je Zeile wählen Sie: einer **Rechnung**, einer **Einheit** oder bestimmten offenen Posten zuordnen, auf ein **Konto** buchen (z. B. Bankspesen), einer **Kreditorenrechnung** zuordnen (gleicher Betrag) oder mit Begründung **ignorieren**.
@@ -137,6 +149,9 @@ Rechnung und frühe Mahnstufen gehen an den Rechnungsempfänger. Die **letzte St
 
 Unter **Finanzen › Kreditoren** erfassen Sie Rechnungen von Handwerkern und Lieferanten.
 
+![Kreditoren](/screenshots/tenant-admin/desktop/finanzen-kreditoren.png)
+*Desktop-Ansicht für `tenant_admin`: Zähler zur Freigabe, fällig und überfällig; je Rechnung Stand und Hinweise wie eine neue Zahlungsverbindung.*
+
 <Steps>
 1. **«Aus QR-Rechnung erfassen»** – Ziehen Sie das PDF auf die Fläche. ResiVote liest den QR-Code und füllt IBAN, Betrag, Referenz und Partner vor; das PDF wird als Beleg abgelegt. Ohne QR-Code erfassen Sie die Angaben von Hand.
 
@@ -171,6 +186,9 @@ Bestehende Posten bleiben beim bisherigen Eigentümer. Raten, die ab dem Stichta
 ## 7. Jahresabschluss
 
 Unter **Finanzen › Jahresabschluss**, sobald das Geschäftsjahr zu Ende ist und alle früheren Jahre abgeschlossen sind.
+
+![Jahresabschluss](/screenshots/tenant-admin/desktop/finanzen-jahresabschluss.png)
+*Desktop-Ansicht für `tenant_admin`: abgeschlossenes Geschäftsjahr mit erfüllter Prüfliste.*
 
 <Steps>
 1. **Abschluss beginnen** – Das Jahr wechselt auf «im Abschluss». Im Abschluss nimmt das Jahr nur noch Abschluss-, Abgrenzungs- und Stornobuchungen an; laufende Buchungen gehören ins Folgejahr.
