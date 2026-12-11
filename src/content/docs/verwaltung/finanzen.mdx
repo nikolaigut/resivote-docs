@@ -25,7 +25,7 @@ Wie das Geschäftsjahr Schritt für Schritt abläuft, beschreibt [Finanzen im Ge
     Budget mit Vorjahresvergleich und Verteilung je Einheit, als Antrag mit PDF-Beilage an die Versammlung. Der Beschluss setzt das Budget auf «genehmigt» oder «abgelehnt».
   </Card>
   <Card title="Debitoren" icon="seti:csv">
-    Beitragsplan, Akonto- und Sonderbeiträge mit QR-Rechnung, Zahlungseingang aus camt-Dateien der Bank, Guthaben und Mahnvorschläge.
+    Beitragsplan, Akonto- und Sonderbeiträge mit QR-Rechnung, Zahlungseingang aus Bankdateien (camt oder MT940, auch mehrere als ZIP), Guthaben und Mahnvorschläge.
   </Card>
   <Card title="Kreditoren" icon="list-format">
     Rechnungen von Handwerkern und Lieferanten erfassen (auch direkt aus der QR-Rechnung), mit Vier-Augen-Freigabe und Zahlungsdatei pain.001 fürs E-Banking.
@@ -38,7 +38,7 @@ Wie das Geschäftsjahr Schritt für Schritt abläuft, beschreibt [Finanzen im Ge
   </Card>
 </CardGrid>
 
-**Nicht enthalten** sind Mietbewirtschaftung, Lohn, Heizkosten- und Zählerabrechnung, MWST-Abrechnung, eine direkte Bankanbindung (EBICS, bLink) und Betreibungen. Mit der Bank tauschen Sie nur Dateien aus: camt.053/054 hochladen, pain.001 herunterladen. ResiVote löst selbst keine Zahlung aus.
+**Nicht enthalten** sind Mietbewirtschaftung, Lohn, Heizkosten- und Zählerabrechnung, MWST-Abrechnung, eine direkte Bankanbindung (EBICS, bLink) und Betreibungen. Mit der Bank tauschen Sie nur Dateien aus: camt.053/054 oder MT940/MT942 hochladen, pain.001 herunterladen. ResiVote löst selbst keine Zahlung aus.
 
 <Aside type="tip" title="In der Demo ausprobieren">
 In der [Live-Demo](https://demo.resivote.ch) ist das Finanzmodul eingeschaltet. Die erste Beispiel-STWEG führt ihre Bücher in ResiVote: mit abgeschlossenem Vorjahr, genehmigtem Budget, Akontoplan, Kreditoren und Bankbewegungen.
@@ -100,12 +100,16 @@ Beim Einreichen benachrichtigt ResiVote alle, die freigeben dürfen, und die Üb
 
 3. **Bankkonten und Fonds** – Unter **Finanzen › Einstellungen** erfassen Sie die Bankkonten der Gemeinschaft (IBAN oder QR-IBAN, geprüft) mit Sachkonto und Zweck; eines davon ist das Beitragskonto für die QR-Rechnungen. Legen Sie die Fonds an, z. B. den Erneuerungsfonds, je mit Kapital- und Vermögenskonto.
 
-4. **Zahlungsempfänger, Grenze, Zeitpunkt** – Ebenfalls unter Einstellungen: der **Zahlungsempfänger** des QR-Zahlteils (Name der Gemeinschaft «c/o» Verwaltung), die **Freigabegrenze** und, falls abweichend vom Standard, der Zeitpunkt der Einzelabrechnung. Diese Werte ändert nur, wer «Finanzen freigeben» hat.
+4. **Zahlungsempfänger, Grenze, Zeitpunkt, Guthaben** – Ebenfalls unter Einstellungen: der **Zahlungsempfänger** des QR-Zahlteils (Name der Gemeinschaft «c/o» Verwaltung), die **Freigabegrenze**, falls abweichend vom Standard der Zeitpunkt der Einzelabrechnung, und unter **«Guthaben aus der Einzelabrechnung»**, was neue Entwürfe mit einem Guthaben vorschlagen: **mit der nächsten Akontorate verrechnen** (Standard) oder **auszahlen** (siehe [Einzelabrechnung](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung)). Diese Werte ändert nur, wer «Finanzen freigeben» hat.
 
-5. **Geschäftsjahr und Eröffnungsbilanz** – Legen Sie das erste Geschäftsjahr an (Kalenderjahr oder z. B. 1.7. bis 30.6.). Die **Eröffnungsbilanz** buchen Sie von Hand oder importieren sie mit **«Aus Tabelle importieren»**: eine Saldenliste (CSV oder XLSX) und optional die offenen Posten je Einheit. Die Vorschau zeigt Befunde je Zeile und die Summen; gebucht wird erst, wenn Soll und Haben übereinstimmen. Die Eröffnung ist nur im ersten Jahr und nur einmal möglich; spätere Jahre eröffnet der Abschluss mit dem Saldovortrag.
+5. **Geschäftsjahr und Eröffnungsbilanz** – Legen Sie das erste Geschäftsjahr an (Kalenderjahr oder z. B. 1.7. bis 30.6.). Die **Eröffnungsbilanz** buchen Sie von Hand oder importieren sie mit **«Aus Tabelle importieren»**: eine Saldenliste (CSV oder XLSX) und optional die offenen Posten je Einheit. Die Vorschau zeigt Befunde je Zeile und die Summen; gebucht wird erst, wenn Soll und Haben übereinstimmen. Die Eröffnung ist nur einmal möglich, und zwar im ersten Geschäftsjahr mit Buchungen: Alle früheren Jahre müssen offen und ohne Buchungen sein (auch ohne stornierte). Die Bücher beginnen dann in diesem Jahr; die Jahre danach eröffnet der Abschluss mit dem Saldovortrag.
 
 6. **Verteilschlüssel prüfen** – Unter **«Verteilschlüssel»** im Arbeitsraum (jetzt auch für STWEG) hinterlegen Sie abweichende Schlüssel. Standard für jedes Aufwandskonto ist die Wertquote (Art. 712h ZGB).
 </Steps>
+
+<Aside type="note" title="Eröffnung in einem späteren Jahr">
+Haben Sie zu früh ein Geschäftsjahr angelegt, z. B. das Vorjahr, können Sie die Eröffnungsbilanz trotzdem im richtigen Jahr buchen, solange die früheren Jahre leer sind. Ein solches leeres früheres Jahr lässt sich danach aber **nicht abschliessen**, sonst würden die Bestände doppelt vorgetragen. Löschen Sie die leeren Jahre unter **Finanzen › Einstellungen** in der Tabelle der Geschäftsjahre (Mandanten-Administrator, ab dem ältesten Jahr) oder stornieren Sie die Eröffnungsbilanz im Journal. Das Eröffnungsjahr selbst schliessen Sie auch mit leeren Vorjahren normal ab.
+</Aside>
 
 <Aside type="tip" title="Zahlungsverbindungen der Partner">
 Damit Sie Kreditoren bezahlen können, braucht der Partner eine Zahlungsverbindung. Sie erfassen sie im Partnerdialog des Vertragsregisters unter **«Zahlungsverbindungen»** (mehrere möglich, eine als Standard). Eine geänderte IBAN zeigt die nächste Freigabe als Hinweis.
