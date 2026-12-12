@@ -1,0 +1,78 @@
+---
+title: Überbauungen & Arbeitsräume
+description: Mehrere Gemeinschaften einer Überbauung gemeinsam führen – Liste der Überbauungen, Arbeitsraum der Gemeinschaft und der Überbauung, gemeinsame Ordner und Verträge.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Eine **Überbauung** fasst mehrere Gemeinschaften zusammen, die zusammengehören: zum Beispiel vier Stockwerkeigentümergemeinschaften und die MEG der Autoeinstellhalle auf demselben Areal. Die Überbauung hat keine eigenen Stammdaten. Sie ist die gemeinsame Sicht über ihre Gemeinschaften und der Ort für alles, was alle betrifft.
+
+---
+
+## 1. Überbauung anlegen und Gemeinschaften zuordnen
+
+**Zuständige Rolle: `tenant_admin` oder Geschäftsleiter (`structure:manage`)**
+*Gerät: Desktop*
+
+<Steps>
+1. **Überbauungen** in der Seitenleiste (Bereich «Stammdaten») öffnen (`/admin/developments`).
+2. **Neue Überbauung** mit Name und Adresse anlegen.
+3. Gemeinschaften zuordnen: Im Arbeitsraum der Überbauung unter **Gemeinschaften** eine neue Gemeinschaft direkt darin anlegen, oder eine bestehende Gemeinschaft bearbeiten und dort die Überbauung wählen (dafür genügt `masterdata:write`). Eine Gemeinschaft gehört zu höchstens einer Überbauung.
+</Steps>
+
+Die Liste der Überbauungen zeigt je Zeile die Zahl der aktiven Gemeinschaften und ihrer Einheiten. Die Gemeinschaftsliste lässt sich mit **«Nach Überbauung gruppieren»** nach Überbauung ordnen. Die globale Suche (Ctrl+K) findet Überbauungen ebenfalls.
+
+<Aside type="note">
+Eine Überbauung mit Ordnern, Verträgen oder Anlagen lässt sich nicht löschen. Entfernen Sie zuerst deren Inhalte oder lassen Sie die Überbauung bestehen.
+</Aside>
+
+---
+
+## 2. Arbeitsräume
+
+ResiVote ordnet die Arbeit in **Arbeitsräume**. Jede Gemeinschaft und jede Überbauung hat einen. Über den **Umschalter** oben in der Seitenleiste wechseln Sie zwischen «Alle Gemeinschaften» (mandantenweit), einer Überbauung und einer Gemeinschaft. Die zuletzt verwendeten Arbeitsräume stehen dort zur schnellen Auswahl.
+
+| Arbeitsraum | Inhalt |
+|---|---|
+| **Gemeinschaft** (`/admin/communities/:id`) | Startseite, Stammdaten, Einheiten & Eigentümer, Verknüpfungen, Kosten, Dokumente, Versammlungen, Aufgaben, Anfragen, Traktandierungsbegehren, Mitteilungen, Forum, Verträge, Technik & Unterhalt, Finanzen |
+| **Überbauung** (`/admin/developments/:id`) | Startseite, Gemeinschaften, Eigentümer und dieselben Bereiche der Arbeit über alle Gemeinschaften der Überbauung |
+
+- Die **Startseite** zeigt, was jetzt zu tun ist: anstehende Versammlungen mit Stand der Einladung, Protokolle mit Fristen, offene Anfragen, Aufgaben, Freigaben und Fristen von Verträgen und Wartungen.
+- Neben den Einträgen der Seitenleiste stehen **Zähler** für offene Arbeit.
+- **Schnellaktionen** (Versammlung, Aufgabe, Anfrage, Mitteilung, Dokument, Vertrag) legen direkt im Kontext an; die Gemeinschaft ist dabei vorbelegt.
+- Was Sie im Arbeitsraum einer Gemeinschaft anlegen, gehört **nur zu dieser Gemeinschaft**. Eine Mitteilung an mehrere Gemeinschaften schreiben Sie in der Überbauung oder mandantenweit.
+
+---
+
+## 3. Arbeiten in der Überbauung
+
+Im Arbeitsraum der Überbauung zeigt jede Liste die Einträge **aller ihrer Gemeinschaften**. Jede Zeile nennt ihre Gemeinschaft, und ein Filter grenzt auf einzelne Gemeinschaften ein.
+
+- **Versammlung anlegen**: Alle Gemeinschaften der Überbauung sind vorgewählt (Komplexversammlung); einzelne lassen sich abwählen.
+- **Mitteilung**: geht an alle Gemeinschaften der Überbauung oder an eine Auswahl.
+- **Aufgabe, Anfrage, Forumsthema, Ordner, Dokument**: gehören zu genau einer Gemeinschaft, die Sie beim Anlegen wählen.
+- Die Startseite zeigt die **Gemeinschaften mit ihren offenen Zahlen** und welche gerade durch eine laufende Versammlung gesperrt sind.
+
+<Aside type="tip" title="Mitarbeitende mit einer Überbauung">
+Ist eine Mitarbeiterin nur Gemeinschaften derselben Überbauung zugewiesen, öffnet ResiVote nach der Anmeldung direkt den Arbeitsraum dieser Überbauung. Sieht sie nur einen Teil der Gemeinschaften, weist der Arbeitsraum darauf hin.
+</Aside>
+
+---
+
+## 4. Gemeinsame Inhalte der Überbauung
+
+Manches gehört allen Gemeinschaften einer Überbauung zugleich:
+
+| Inhalt | Wo anlegen | Sichtbar für |
+|---|---|---|
+| **Gemeinsame Ordner und Dokumente** (z. B. Arealreglement, Pläne der Umgebung) | Arbeitsraum der Überbauung › Dokumente, Wurzel «Gemeinsam für die Überbauung» | Eigentümer aller Gemeinschaften der Überbauung (öffentliche Ordner) |
+| **Verträge der Überbauung** (z. B. Hauswartung des Areals) | Arbeitsraum der Überbauung › Verträge | in jeder Gemeinschaft als «Geerbt von …» |
+| **Anlagen und Schlüssel** der Überbauung | Arbeitsraum der Überbauung › Technik & Unterhalt | in jeder Gemeinschaft als «Geerbt von der Überbauung» |
+
+Gemeinsame Inhalte ändern kann nur, wer **alle Gemeinschaften** der Überbauung betreuen darf. Wer nur einen Teil betreut, sieht sie lesend. Kommt eine Gemeinschaft dazu oder fällt eine weg, gilt das sofort auch für die gemeinsamen Inhalte.
+
+---
+
+## 5. Zuständigkeit von Mitarbeitenden
+
+Unter **Einstellungen › Team › Mitarbeiter** weisen Sie einer Person Gemeinschaften **oder ganze Überbauungen** zu. Eine Überbauung umfasst immer ihre aktuellen Gemeinschaften; einzelne lassen sich mit Begründung ausschliessen. Details zu Rollen und Rechten: [Administration & Team](/verwaltung/administration/).

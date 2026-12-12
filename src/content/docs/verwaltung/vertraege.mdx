@@ -1,0 +1,121 @@
+---
+title: Verträge pflegen
+description: Vertragsregister für Dienstleister und Lieferanten – Laufzeit, Kündigungstermine, Erinnerungen, Prüfung mit Offerten, Vorlage an die Versammlung und Freigabe im Portal.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Das **Vertragsregister** hält die Verträge der Verwaltung mit Dienstleistern und Lieferanten fest: Hauswartung, Lift, Versicherung, Reinigung, Verwaltung und weitere. ResiVote rechnet den nächsten Kündigungstermin, erinnert rechtzeitig daran, führt die Prüfung mit Offerten bis zum Entscheid und hält fest, wer was entschieden hat.
+
+<Aside type="caution" title="Massgebend ist der Vertrag">
+ResiVote **kündigt, verlängert und bestellt nichts**. Das Register ist ein Hilfsmittel: Massgebend ist immer die Klausel im Vertrag, nicht der berechnete Termin. Die Kündigung muss bis zum angezeigten Tag beim Vertragspartner eintreffen.
+</Aside>
+
+---
+
+## 1. Wo Sie die Verträge finden
+
+**Zuständige Rolle: `tenant_admin` oder Mitarbeitende mit `contracts:read` / `contracts:write`**
+*Gerät: Desktop*
+
+- **Verträge** (`/admin/contracts`): das ganze Register mit Suche, Filtern (Art, Status, Partner, zuständige Person, Frist, ungeprüft, ohne zuständige Person) und Sortierung. Der Eintrag steht unten in der Seitenleiste.
+- **Abschnitt «Verträge» im Arbeitsraum** einer Gemeinschaft oder Überbauung: nur deren Verträge, mit Zähler der laufenden Fristen. In einer Gemeinschaft stehen die Verträge ihrer Überbauung zuerst als **«Geerbt von …»** (nur lesbar).
+- **Vertragspartner** (`/admin/partners`): der Partnerstamm, erreichbar über **Einstellungen › Vorlagen und Partner**.
+
+| Rolle | Recht |
+|---|---|
+| Mandanten-Admin | alles, auch Verträge löschen |
+| Geschäftsleiter, Verwaltungsleiter | lesen und schreiben |
+| Sachbearbeiter, Buchhalter, Hauswart, Revisor | nur lesen |
+
+---
+
+## 2. Vertrag erfassen
+
+Ein Vertrag gehört zu **einer Gemeinschaft oder einer Überbauung**. Ein Verwaltungsvertrag kann zusätzlich weitere Gemeinschaften decken; diese sehen ihn nur lesend.
+
+<Steps>
+1. **Neuer Vertrag** wählen (in der Liste oder als Schnellaktion auf der Startseite des Arbeitsraums).
+2. **Art** wählen. Es gibt 17 Arten (z. B. Verwaltung, Hauswartung, Aufzug, Heizung und Lüftung, Versicherung, Winterdienst). Jede Art bringt passende Felder mit, eine Versicherung etwa Policennummer, Versicherungssumme, Selbstbehalt und Risiken.
+3. **Partner** aus dem Partnerstamm wählen oder neu anlegen. ResiVote warnt vor Dubletten.
+4. **Laufzeit** erfassen (siehe Abschnitt 3), dazu die erste **Kondition** (Betrag, Intervall, MWST, gültig ab) und die **zuständige Person**.
+5. Als **Entwurf speichern** oder direkt **aktivieren**. Aktivieren verlangt eine vollständige Laufzeit und Ihre Bestätigung, dass der berechnete Termin gegen die Klausel im Vertrag geprüft ist.
+</Steps>
+
+<Aside type="tip" title="Vorschlag aus dem PDF (optional)">
+Ist die KI für Ihren Mandanten eingeschaltet, kann ResiVote die Felder aus dem Vertrags-PDF vorschlagen. An die KI geht nur der Text des PDF (IBAN und AHV-Nummern vorher entfernt), nie die Datei selbst; gespeichert wird nichts, bis Sie den Vorschlag übernehmen. Fristen rechnet nie die KI.
+</Aside>
+
+---
+
+## 3. Laufzeit und Kündigungstermin
+
+| Laufzeitmodell | Bedeutung |
+|---|---|
+| **Feste Laufzeit** | Der Vertrag endet am Enddatum. Es gibt keinen Kündigungstermin, nur «Läuft aus am …». |
+| **Automatische Verlängerung** | Ohne Kündigung verlängert sich der Vertrag um die gewählten Monate. |
+| **Unbefristet** | Kündbar auf Monats-, Quartals-, Halbjahres- oder Jahresende oder auf den Jahrestag des Beginns. |
+
+- Die **Kündigungsfrist** erfassen Sie in Tagen oder Monaten, optional mit «Frühestens kündbar auf».
+- Fällt der Kündigungstag auf ein **Wochenende**, markiert ResiVote ihn nur; der Termin wird nie verschoben, und Feiertage kennt die Rechnung nicht.
+- Bildet die Regel Ihren Vertrag nicht ab, erfassen Sie einen **Kündigungstag von Hand**. Verstreicht er, trägt der Vertrag den Hinweis «Kündigungstag prüfen».
+- Jede Änderung an der Laufzeit setzt die Bestätigung «Frist geprüft» zurück.
+
+---
+
+## 4. Erinnerungen
+
+Ein täglicher Lauf prüft alle Verträge und meldet sich in drei Stufen:
+
+<Steps>
+1. **Vorlauf** (Standard 90 Tage vor dem Kündigungstag, je Vertrag einstellbar): Meldung an die zuständige Person, sonst an alle Berechtigten.
+2. **Letzte Erinnerung** (14 Tage vorher): zusätzlich an die Administratoren, immer auch per E-Mail.
+3. **Frist verstrichen ohne Entscheid**: Hinweis am Vertrag und an die Administratoren. Mit **«Quittieren»** nehmen Sie ihn zur Kenntnis.
+</Steps>
+
+Je Empfänger kommt **eine Sammelmeldung** mit allen betroffenen Verträgen, gruppiert nach Gemeinschaft. Auf der **Übersicht** zeigt die Karte «Verträge» laufende Fristen, letzte Erinnerungen, verpasste Fristen und Verträge ohne zuständige Person.
+
+Braucht ein Vertrag einen Versammlungsbeschluss und ist vor dem Kündigungstag keine Versammlung angesetzt, weist ResiVote darauf hin.
+
+---
+
+## 5. Prüfung, Offerten und Entscheid
+
+Steht ein Kündigungstermin an, starten Sie am Vertrag eine **Prüfung** mit einer Absicht: Beibehalten, Verlängern, Kündigen oder Ersetzen.
+
+- **Offerten** erfassen Sie mit Anbieter, Betrag, Laufzeit und eigenen Dokumenten. Eine davon markieren Sie als **empfohlen**. Den Vergleich (aktueller Vertrag gegen Offerten, Differenz pro Jahr) gibt es als PDF.
+- **Ohne Versammlung entscheiden**: mit Begründung, wenn die Verwaltung zuständig ist. Für den Verwaltungsvertrag ist das gesperrt.
+- **Der Versammlung vorlegen**: ResiVote legt in einer noch änderbaren Versammlung ein Traktandum (Antrag) mit vorbelegtem Titel und Text an und hängt auf Wunsch den Offertvergleich als Beilage an. Mehrheit und Abstimmungsregeln legen Sie fest. Die Planungskarte der Versammlung zeigt alle Verträge, die einen Beschluss brauchen.
+- Nach dem Beschluss übernimmt ResiVote das Ergebnis: Angenommen ergibt die Aufgabe **«Beschluss vollziehen»**, ein teilweiser oder unklarer Ausgang die Aufgabe **«Beschluss klären»**.
+- **Vollzug bestätigen**: Je nach Absicht erfasst ResiVote die Kündigung, die neue Kondition oder legt aus der Offerte einen Entwurf für den Nachfolgevertrag an.
+
+Ein **Kündigungsschreiben** erstellen Sie als PDF aus der Vorlage «Kündigung» (DE, FR, IT). ResiVote versendet es nicht und speichert es nicht; der Vertrag ändert sich erst mit **«Kündigung erfassen»**.
+
+<Aside type="note" title="Verwaltungsvertrag">
+Einen aktiven Verwaltungsvertrag ändern Sie direkt nur mit **Begründung**, sonst über einen Beschluss der Versammlung. Eine Gemeinschaft ohne aktiven Verwaltungsvertrag zeigt «Kein Verwaltungsvertrag hinterlegt».
+</Aside>
+
+---
+
+## 6. Dokumente, Verlauf und Dossier
+
+- **Dokumente** (Vertrag, Nachtrag, Police, Kündigung, Korrespondenz) werden verschlüsselt abgelegt.
+- Der **Verlauf** hält jede Änderung fest; Notizen ergänzen ihn.
+- **Konditionen** werden nur angehängt: Frühere Preisstände bleiben sichtbar.
+- **Dossier herunterladen** im Arbeitsraum liefert ein ZIP mit Vertragsliste (CSV, PDF) und je Vertrag einem Ordner mit Zusammenfassung und Dokumenten (ohne Offerten), z. B. für einen Verwaltungswechsel.
+- Anfragen von Eigentümern lassen sich einem Vertrag zuordnen (z. B. Störung am Lift → Liftvertrag).
+
+---
+
+## 7. Sichtbarkeit im Eigentümerportal
+
+Eigentümer sehen nur Verträge, die Sie **für Eigentümer freigeben**. Der aktive Verwaltungsvertrag ist immer sichtbar. Gezeigt werden Art, Gegenstand, Partner (Firma, Ort, Kontakt für Eigentümer), Laufzeit, Kündigungsfrist, der heute gültige Betrag pro Jahr und die Dokumente der Arten Vertrag, Nachtrag und Police.
+
+**Nie sichtbar** sind Kündigungstag, Klausel, Notizen, Verlauf, Prüfungen, Offerten, Korrespondenz und frühere Konditionen. Eine Freigabe meldet sich den Eigentümern nicht von selbst; mit **«Eigentümer informieren»** bereiten Sie eine Mitteilung vor.
+
+---
+
+## 8. Mitarbeiterwechsel und Aufbewahrung
+
+- Beim Deaktivieren einer Person übergeben Sie ihre Verträge und offenen Vertragsaufgaben an jemand anderen. Ohne Übergabe gehen die Meldungen an alle Berechtigten.
+- Ein beendeter Vertrag lässt sich erst **10 Jahre nach dem Ende** löschen, ein aktiver nie. Ein Partner mit Verträgen wird archiviert statt gelöscht.

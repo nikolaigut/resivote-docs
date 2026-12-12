@@ -1,0 +1,143 @@
+---
+title: Technik & Unterhalt
+description: Anlagenverzeichnis, Wartungspläne mit Nachweis, Aufträge an Handwerker per Link, Schadenfälle, Schlüsselbuch und mehrjährige Unterhaltsplanung.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Der Bereich **Technik & Unterhalt** führt die technischen Anlagen einer Gemeinschaft oder Überbauung und alles, was daran hängt: Wartungen mit Nachweis, Aufträge an Handwerker, Schadenfälle mit der Versicherung, das Schlüsselbuch und die Planung der Erneuerungen über mehrere Jahre.
+
+<Aside type="caution" title="Massgebend sind Vorschrift und Vertrag">
+Vorlagen, Intervalle und Richtwerte in ResiVote sind **Vorschläge**. Ein Wartungsplan läuft erst, wenn Sie ihn ausdrücklich gegen Vorschrift, Hersteller oder Vertrag bestätigt haben.
+</Aside>
+
+---
+
+## 1. Einschalten, Rollen und Navigation
+
+**Zuständige Rolle: `tenant_admin` oder Mitarbeitende mit `maintenance:read` / `maintenance:write`**
+*Gerät: Desktop*
+
+Das Modul wird je Mandant freigeschaltet. Ist es aus, erscheint nichts davon in der Oberfläche. Wenden Sie sich für die Freischaltung an ResiVote.
+
+| Rolle | Recht |
+|---|---|
+| Mandanten-Admin | alles |
+| Geschäftsleiter, Verwaltungsleiter, Sachbearbeiter, Hauswart | lesen und schreiben |
+| Buchhalter, Revisor | nur lesen |
+
+**Wo Sie arbeiten:**
+
+- Im **Root-Menü** unter «Technik & Unterhalt»: **Wartung** (`/admin/maintenance`, Arbeitsliste aller offenen Wartungen) und **Aufträge** (`/admin/work-orders`).
+- Im **Arbeitsraum** einer Gemeinschaft oder Überbauung: **Anlagen und Wartung**, **Aufträge**, **Schadenfälle**, **Schlüssel** und **Unterhaltsplanung**. Anlagen und Schlüssel der Überbauung stehen in der Gemeinschaft als «Geerbt von der Überbauung» (nur lesbar).
+- Auf der **Übersicht** zeigt die Karte «Wartung» fällige und überfällige Wartungen, offene Aufträge und Schadenfälle.
+
+---
+
+## 2. Anlagen erfassen
+
+Eine Anlage gehört zu **einer Gemeinschaft oder einer Überbauung**, zum Beispiel Lift, Heizung, Brandschutz, Dach oder Tiefgarage (20 Arten).
+
+- Angaben: Bezeichnung, Art, Standort, Hersteller, Typ, Seriennummer, Baujahr, Zustand (Gut, Mittel, Schlecht, Unbekannt) mit Bemerkung.
+- **Untergeordnete Anlagen** bilden Teile ab (z. B. Steuerung unter dem Lift).
+- **Dokumente** wie Pläne, Anleitungen und Prüfberichte hängen an der Anlage und werden verschlüsselt abgelegt.
+- **Ausser Betrieb nehmen** statt löschen: Die Pläne laufen nicht weiter, der Verlauf bleibt.
+- **Sonderrecht:** Gehört eine Anlage zu einer Einheit (z. B. Cheminée einer Wohnung), wählen Sie beim Anlegen die Einheit. Solche Anlagen sieht der Eigentümer im Portal (Abschnitt 7).
+
+---
+
+## 3. Wartungspläne und Erledigen
+
+Jede Anlage trägt einen oder mehrere **Wartungspläne**:
+
+| Art | Beispiel |
+|---|---|
+| Gesetzliche Kontrolle | Feuerungskontrolle, Sicherheitsprüfung Lift |
+| Wartung nach Vertrag | Service der Heizung durch den Vertragspartner |
+| Eigene Kontrolle | Dach-Rundgang, Spielplatz |
+
+<Steps>
+1. **Plan anlegen**, von Hand oder aus einer **Vorlage** (z. B. Lift, Feuerungskontrolle, Elektro, Brandschutz, Tankanlage, Spielplatz, Dach). Intervall in Monaten, Berechnung «ab Erledigung» oder «fester Kalender», erste Fälligkeit, Vorlauf der Erinnerung, Partner oder Vertrag, zuständige Person.
+2. **Bestätigen**: Erst nach der Bestätigung gegen Vorschrift oder Vertrag ist der Plan aktiv. Jede Änderung am Intervall setzt die Bestätigung zurück.
+3. Je Plan gibt es immer genau **eine offene Wartung**. Der tägliche Lauf erinnert die zuständige Person vor der Fälligkeit und noch einmal, wenn sie überfällig ist. Eine überfällige **gesetzliche Kontrolle** geht zusätzlich an die Administratoren.
+4. **Erledigen**: Ergebnis wählen (In Ordnung, Mängel festgestellt, Nicht möglich). Eine gesetzliche Kontrolle verlangt einen **Nachweis** (Dokument hochladen) oder eine Begründung, warum keiner vorliegt. Danach legt ResiVote die nächste Wartung an.
+5. Wer eine Wartung nicht ausführt, **überspringt** sie mit Begründung.
+</Steps>
+
+Ändert sich eine Vorlage, zeigt der Plan «Die Vorlage wurde geändert». Sie nehmen das zur Kenntnis oder übernehmen die neue Vorlage (der Plan ist dann wieder zu bestätigen).
+
+Wochenenden werden nur markiert, der Termin rückt nie. Nachweise erledigter Wartungen sind **10 Jahre** geschützt.
+
+---
+
+## 4. Aufträge an Handwerker
+
+Aus einer Anfrage, einer Aufgabe, einem Wartungstermin oder einem Schadenfall erteilen Sie einen **Auftrag** (Nummer `WO-Jahr-NNNN`).
+
+<Steps>
+1. **Auftrag erfassen**: Partner, Beschreibung, Dringlichkeit (normal, dringend, Notfall), Kostendach. Überschreitet der Betrag die **Kompetenzgrenze** der Gemeinschaft, verlangt ResiVote eine Begründung (ausser bei einem Notfall).
+2. **Senden**: Der Partner erhält den Auftragsbrief als PDF per E-Mail, zusammen mit einem persönlichen **Link**. Ohne Adresse laden Sie das PDF herunter.
+3. Der Partner **antwortet über den Link** ohne Konto: annehmen mit Termin, ablehnen, Termin ändern, eine Frage stellen, Erledigung melden mit Text, Betrag und Dateien. Antwortet er per Telefon, erfassen Sie seine Schritte selbst («von der Verwaltung erfasst»).
+4. **Abschliessen**, wenn die Arbeit abgenommen ist. Läuft eine Frist ab (3 Werktage, dringend 1), erinnert ResiVote.
+</Steps>
+
+Je Auftrag wählen Sie, ob Eigentümer ihn sehen: **ausblenden** oder auf der Portalseite «Arbeiten» **ankündigen** mit eigenem Text. Mit «Eigentümer informieren» bereiten Sie eine Mitteilung vor.
+
+---
+
+## 5. Schadenfälle
+
+Ein **Schadenfall** (Nummer `SF-Jahr-NNNN`) hält einen Wasser-, Feuer-, Sturm-, Einbruch-, Glas- oder Haftpflichtschaden fest.
+
+- Verknüpfen Sie Einheit, Anlage, **Versicherungsvertrag** (der Selbstbehalt wird übernommen), Anfragen von Eigentümern und Aufträge.
+- **Schadenmeldung** an die Versicherung: ResiVote erstellt das PDF aus der Vorlage und sendet es an die Adresse des Falls oder der Versicherung. Damit steht der Fall auf «gemeldet».
+- Stand: Erfasst → Gemeldet → In Abklärung → Erledigt (mit Entscheid der Versicherung: volle, teilweise oder keine Deckung) → Abgeschlossen, oder zurückgezogen.
+- Ein offener Fall **ohne Schritt seit 30 Tagen** wird markiert.
+- Eigentümer sehen Schadenfälle nie.
+
+---
+
+## 6. Schlüssel
+
+Das **Schlüsselbuch** führt Schlüssel und Badges je Gemeinschaft oder Überbauung mit Gesamtzahl. Den Bestand rechnet ResiVote aus den Ausgaben.
+
+- **Ausgeben** an einen Eigentümer, einen Partner, eine Mitarbeiterin oder einen freien Namen, mit Menge und Rückgabedatum. Mehr als vorhanden lässt sich nicht ausgeben.
+- **Quittung** mit Unterschriftsfeld als PDF erstellen und ablegen.
+- **Rücknahme** erfassen. Überfällige Rückgaben zählt die Übersicht.
+- Bei einer **Handänderung** zeigt ResiVote die noch ausgegebenen Schlüssel und offenen Aufträge der Einheit.
+- Freie Namen werden 2 Jahre nach der Rückgabe automatisch entfernt.
+
+---
+
+## 7. Was Eigentümer im Portal sehen
+
+| Portalseite | Inhalt |
+|---|---|
+| **Meine Anlagen** | Anlagen im Sonderrecht der eigenen Einheiten mit Plänen, nächster Fälligkeit, erledigten Terminen und den Dokumenten «Handbuch» und «Prüfbericht». Mit «Änderung melden» entsteht eine Anfrage. |
+| **Arbeiten** | Angekündigte Wartungen mit Zutritt zu Wohnungen und freigegebene Aufträge, je mit Ihrem Text. |
+| **Stand der Meldung** | In einer eigenen Anfrage: ob ein Auftrag erteilt, ein Termin vereinbart oder die Arbeit erledigt ist. |
+
+Nie sichtbar sind Beträge, Kostendach, Kontakte, Berichte, interne Bemerkungen und Standorte. Ist ein Plan einer Sonderrecht-Anlage **Sache des Eigentümers** (z. B. Cheminée-Kontrolle), erinnert ResiVote den Eigentümer selbst; die Verwaltung erinnert dann nur als Dienstleistung.
+
+---
+
+## 8. Unterhaltsplanung
+
+Die **Unterhaltsplanung** zeigt, welche Erneuerungen in den nächsten 10, 15 oder 25 Jahren anstehen.
+
+<Steps>
+1. An der Anlage **Lebensdauer**, letzte Erneuerung und **Ersatzkosten** mit Preisbasisjahr erfassen. ResiVote schlägt Richtwerte je Anlagenart vor («Richtwert, bitte anpassen»).
+2. Aus den **Vorschlägen** (Anlagen, deren Erneuerung fällig wird) **Massnahmen** übernehmen oder eigene erfassen: Jahr, Kosten, Genauigkeit (Richtwert, Offerte, Kostenschätzung), Priorität und rechtliche Einordnung (notwendig, nützlich, luxuriös).
+3. Den **Plan** je Jahr mit Summen ansehen und als CSV oder PDF herunterladen. ResiVote rechnet keine Teuerung; die Preisbasis steht dabei.
+4. Eine Massnahme der Versammlung als **Antrag vorlegen** (das gesetzliche Mehr wird aus der Einordnung vorgeschlagen) oder den ganzen Plan als **Information** mit PDF-Beilage traktandieren. Das Ergebnis übernimmt ResiVote nach dem Schliessen des Traktandums.
+</Steps>
+
+Mit dem [Finanzmodul](/verwaltung/finanzen/) zeigt der Fondsvergleich den geplanten Bedarf neben dem Stand des Erneuerungsfonds.
+
+---
+
+## 9. Aufbewahrung und Löschliste
+
+- Pläne mit erledigten Wartungen, abgeschlossene Aufträge und Schadenfälle bleiben **10 Jahre** geschützt. Eine Anlage mit Plänen, eine Gemeinschaft mit Anlagen oder ein Partner mit Aufträgen lässt sich nicht löschen.
+- Nach Ablauf der Frist bietet die **Löschliste Unterhalt** (Einstellungen › Abrechnung und Daten, nur Mandanten-Admin) die Einträge zum bewussten Löschen an. ResiVote löscht nie von selbst.
+- Der Datenexport des Mandanten enthält Anlagen, Pläne, Aufträge, Schadenfälle und Schlüssel samt Dateien.

@@ -1,0 +1,90 @@
+---
+title: Schnittstellen (API & Webhooks)
+description: Drittsysteme wie ERP oder Buchhaltung an ResiVote anbinden – API-Schlüssel erstellen, Rechte wählen, Webhooks einrichten und Zustellungen überwachen.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Über die **öffentliche API** lesen Drittsysteme (ERP, Verwaltungssoftware, Buchhaltung) Gemeinschaften, Einheiten, Eigentümer, Versammlungen, Beschlüsse und versiegelte Protokolle und schreiben Einheiten, Eigentümer und Eigentumsverhältnisse. **Webhooks** melden dem Drittsystem, wenn in ResiVote etwas geschehen ist. Ein Benutzerkonto braucht das Drittsystem dafür nicht.
+
+<Aside type="note" title="Für Entwicklerinnen und Entwickler">
+Diese Seite beschreibt die Einrichtung in ResiVote. Die technische Beschreibung jeder Route steht in der OpenAPI-Spezifikation unter (Link «API-Dokumentation öffnen» auf der Seite Schnittstellen) **`/api/public/docs`** (lesbare Seite) bzw. `/api/public/v1/openapi.json`. Beide sind ohne Schlüssel erreichbar.
+</Aside>
+
+Für die Anbindung an **Abacus** gibt es eine eigene, fertige Integration: siehe [Abacus-Anbindung](/verwaltung/abacus/).
+
+---
+
+## 1. API-Schlüssel erstellen
+
+**Zuständige Rolle: nur `tenant_admin`**
+*Gerät: Desktop*
+
+<Steps>
+1. **Einstellungen › Mandant › Schnittstellen** öffnen (`/admin/settings/integrations`).
+2. In der Karte **API-Schlüssel** auf **Schlüssel erstellen** klicken.
+3. **Name** vergeben (z. B. «ERP Buchhaltung»), damit Sie den Schlüssel später erkennen.
+4. **Rechte** wählen, nur so viele wie nötig (Tabelle unten).
+5. Optional auf **einzelne Gemeinschaften beschränken** und ein **Gültig bis**-Datum setzen.
+6. **Schlüssel erstellen**. Das Geheimnis wird **genau einmal** angezeigt. Kopieren Sie es und hinterlegen Sie es sicher im Drittsystem.
+</Steps>
+
+| Recht | Erlaubt |
+|---|---|
+| Gemeinschaften lesen | Liste und Angaben der Gemeinschaften |
+| Einheiten lesen | Einheiten der Gemeinschaften |
+| Eigentümer lesen | Eigentümer und Eigentumsverhältnisse, **ohne** Kontaktdaten |
+| Kontaktdaten | zusätzlich E-Mail, Telefon und Postadresse |
+| Versammlungen lesen | Versammlungen, Traktanden und Beschlüsse (ohne Namen von Stimmenden) |
+| Protokolle lesen | versiegelte Protokolle als PDF |
+| Stammdaten schreiben | Einheiten, Eigentümer und Eigentumsverhältnisse anlegen und ändern |
+| Webhooks verwalten | Webhooks über die API einrichten (nicht mit Beschränkung auf Gemeinschaften) |
+
+<Aside type="caution" title="Personendaten">
+Mit «Eigentümer lesen» und besonders mit «Kontaktdaten» gibt ResiVote Personendaten an das Drittsystem weiter. Klären Sie vorher, ob dafür eine Vereinbarung mit dem Anbieter des Drittsystems nötig ist, und geben Sie nur die Rechte, die das System wirklich braucht.
+</Aside>
+
+**Was die API nicht kann:** Über die API lässt sich nichts löschen, und Notizen, Dokumente, Bankdaten, Login-Daten und einzelne Stimmabgaben sind nicht enthalten. Schreibvorgänge folgen denselben Regeln wie die Oberfläche (z. B. gesperrte Stammdaten während einer laufenden Versammlung) und stehen im Audit-Log.
+
+---
+
+## 2. Schlüssel ersetzen und widerrufen
+
+- **Ersetzen** stellt einen neuen Schlüssel mit denselben Rechten aus. Der alte gilt noch **24 Stunden** («Wird ersetzt») und wird danach von selbst widerrufen. So stellen Sie das Drittsystem ohne Unterbruch um.
+- **Widerrufen** wirkt sofort, etwa wenn ein Geheimnis in falsche Hände geraten ist.
+- Die Liste zeigt je Schlüssel die **letzte Verwendung**. Ein Schlüssel, der lange nicht genutzt wurde, sollte widerrufen werden.
+- Höchstens 50 Schlüssel pro Mandant. Jeder Schlüssel darf 60 Anfragen pro Minute stellen.
+
+---
+
+## 3. Webhooks einrichten
+
+Ein Webhook ruft eine Adresse des Drittsystems auf, wenn ein Ereignis eintritt:
+
+| Ereignis | Wann |
+|---|---|
+| `meeting.closed` | eine Versammlung wurde geschlossen |
+| `protocol.sealed` | ein Protokoll wurde freigegeben und versiegelt |
+| `masterdata.changed` | Gemeinschaften, Einheiten, Eigentümer oder Eigentumsverhältnisse haben sich geändert |
+| `ping` | Testaufruf |
+
+<Steps>
+1. In der Karte **Webhooks** auf **Webhook erstellen** klicken.
+2. **Name**, **Adresse** (nur `https` im öffentlichen Internet, keine internen Adressen) und die gewünschten **Ereignisse** wählen.
+3. Speichern. Das **Signatur-Geheimnis** wird einmal angezeigt; das Drittsystem prüft damit, dass der Aufruf wirklich von ResiVote kommt.
+4. Mit **Testen** einen `ping` senden und prüfen, dass er ankommt.
+</Steps>
+
+Die Nachricht enthält nur Kennungen (z. B. die ID der Versammlung). Das Drittsystem holt die Einzelheiten danach über die API.
+
+---
+
+## 4. Zustellungen überwachen
+
+- Das **Zustellprotokoll** zeigt je Webhook die letzten Aufrufe mit Status. Eine gescheiterte Zustellung wird mit wachsendem Abstand bis zu 8 Mal wiederholt (von 1 Minute bis 24 Stunden) und landet danach als «gescheitert» in der Liste. Mit **Erneut senden** stossen Sie sie von Hand an.
+- Scheitert ein Webhook 20 Mal in Folge über mindestens 24 Stunden, **schaltet ResiVote ihn ab** und informiert die Mandanten-Admins per E-Mail. Nach der Behebung beim Empfänger schalten Sie ihn mit **Einschalten** wieder ein; wartende Zustellungen laufen dann weiter.
+- **Geheimnis erneuern** stellt ein neues Signatur-Geheimnis aus, etwa beim Wechsel des Drittsystems.
+
+<Aside type="tip">
+Webhooks werden «mindestens einmal» und nicht unbedingt in der Reihenfolge zugestellt. Das Drittsystem sollte doppelte Aufrufe an der Ereignis-ID erkennen.
+</Aside>
