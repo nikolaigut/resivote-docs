@@ -1,0 +1,143 @@
+---
+title: Technique et entretien
+description: Inventaire des installations, plans de maintenance avec justificatif, mandats aux artisans par lien, sinistres, registre des clés et planification pluriannuelle de l’entretien.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Le domaine **Technique et entretien** gère les installations techniques d’une communauté ou d’un lotissement et tout ce qui s’y rattache : maintenances avec justificatif, mandats aux artisans, sinistres avec l’assurance, registre des clés et planification des renouvellements sur plusieurs années.
+
+<Aside type="caution" title="La prescription et le contrat font foi">
+Les modèles, intervalles et valeurs indicatives de ResiVote sont des **propositions**. Un plan de maintenance ne démarre que lorsque vous l’avez expressément confirmé au regard de la prescription, du fabricant ou du contrat.
+</Aside>
+
+---
+
+## 1. Activation, rôles et navigation
+
+**Rôle responsable : `tenant_admin` ou collaborateurs avec `maintenance:read` / `maintenance:write`**
+*Appareil : ordinateur*
+
+Le module est activé par mandant. S’il est désactivé, rien n’en apparaît dans l’interface. Adressez-vous à ResiVote pour l’activation.
+
+| Rôle | Droit |
+|---|---|
+| Administrateur du mandant | tout |
+| Administrateur, Gestionnaire, Assistant, Concierge | lire et écrire |
+| Comptable, Réviseur | lecture seule |
+
+**Où vous travaillez :**
+
+- Dans le **menu principal** sous « Technique et entretien » : **Maintenance** (`/admin/maintenance`, liste de travail de toutes les maintenances ouvertes) et **Mandats** (`/admin/work-orders`).
+- Dans l’**espace de travail** d’une communauté ou d’un lotissement : **Installations et maintenance**, **Mandats**, **Sinistres**, **Clés** et **Planification de l’entretien**. Les installations et clés du lotissement apparaissent dans la communauté comme « Hérité du lotissement » (lecture seule).
+- Sur la **vue d’ensemble**, la carte « Maintenance » montre les maintenances échues et en retard, les mandats ouverts et les sinistres.
+
+---
+
+## 2. Saisir des installations
+
+Une installation appartient à **une communauté ou à un lotissement**, par exemple ascenseur, chauffage, protection incendie, toiture ou garage souterrain (20 types).
+
+- Indications : désignation, type, emplacement, fabricant, modèle, numéro de série, année de construction, état (Bon, Moyen, Mauvais, Inconnu) avec remarque.
+- Les **installations subordonnées** représentent des parties (p. ex. la commande sous l’ascenseur).
+- Les **documents** comme plans, modes d’emploi et rapports de contrôle sont rattachés à l’installation et stockés de manière chiffrée.
+- **Mettre hors service** au lieu de supprimer : les plans s’arrêtent, l’historique reste.
+- **Droit exclusif :** si une installation appartient à une unité (p. ex. la cheminée d’un appartement), choisissez l’unité lors de la création. Le propriétaire voit ces installations dans le portail (section 7).
+
+---
+
+## 3. Plans de maintenance et exécution
+
+Chaque installation porte un ou plusieurs **plans de maintenance** :
+
+| Type | Exemple |
+|---|---|
+| Contrôle légal | contrôle des installations de combustion, contrôle de sécurité de l’ascenseur |
+| Entretien selon contrat | service du chauffage par le partenaire contractuel |
+| Contrôle interne | tournée de la toiture, place de jeux |
+
+<Steps>
+1. **Créer un plan**, à la main ou à partir d’un **modèle** (p. ex. ascenseur, contrôle de combustion, électricité, protection incendie, citerne, place de jeux, toiture). Intervalle en mois, calcul « à partir de l’exécution » ou « calendrier fixe », première échéance, préavis du rappel, partenaire ou contrat, personne responsable.
+2. **Confirmer** : le plan n’est actif qu’après confirmation au regard de la prescription ou du contrat. Toute modification de l’intervalle réinitialise la confirmation.
+3. Pour chaque plan, il y a toujours exactement **une maintenance ouverte**. Le traitement quotidien rappelle la personne responsable avant l’échéance et encore une fois en cas de retard. Un **contrôle légal** en retard est en plus signalé aux administrateurs.
+4. **Exécuter** : choisir le résultat (En ordre, Défauts constatés, Impossible). Un contrôle légal exige un **justificatif** (téléverser un document) ou une justification de son absence. ResiVote crée ensuite la maintenance suivante.
+5. Si une maintenance n’est pas effectuée, on la **passe** avec justification.
+</Steps>
+
+Si un modèle change, le plan affiche « Le modèle a été modifié ». Vous en prenez connaissance ou reprenez le nouveau modèle (le plan doit alors être confirmé à nouveau).
+
+Les week-ends sont seulement signalés, la date n’est jamais déplacée. Les justificatifs des maintenances effectuées sont protégés pendant **10 ans**.
+
+---
+
+## 4. Mandats aux artisans
+
+À partir d’une demande, d’une tâche, d’une maintenance ou d’un sinistre, vous confiez un **mandat** (numéro `WO-année-NNNN`).
+
+<Steps>
+1. **Saisir le mandat** : partenaire, description, urgence (normale, urgente, urgence absolue), plafond de coûts. Si le montant dépasse la **limite de compétence** de la communauté, ResiVote exige une justification (sauf en cas d’urgence absolue).
+2. **Envoyer** : le partenaire reçoit la lettre de mandat en PDF par e-mail, avec un **lien** personnel. Sans adresse, vous téléchargez le PDF.
+3. Le partenaire **répond via le lien** sans compte : accepter avec date, refuser, modifier la date, poser une question, annoncer l’exécution avec texte, montant et fichiers. S’il répond par téléphone, vous saisissez vous-même ses étapes (« saisi par l’administration »).
+4. **Clôturer** lorsque le travail est réceptionné. Si un délai expire (3 jours ouvrables, 1 en cas d’urgence), ResiVote envoie un rappel.
+</Steps>
+
+Pour chaque mandat, vous choisissez si les propriétaires le voient : **masquer** ou **annoncer** sur la page du portail « Travaux » avec votre propre texte. Avec « Informer les propriétaires », vous préparez une communication.
+
+---
+
+## 5. Sinistres
+
+Un **sinistre** (numéro `SF-année-NNNN`) consigne un dégât d’eau, un incendie, une tempête, un cambriolage, un bris de glace ou un dommage en responsabilité civile.
+
+- Reliez l’unité, l’installation, le **contrat d’assurance** (la franchise est reprise), les demandes de propriétaires et les mandats.
+- **Déclaration de sinistre** à l’assurance : ResiVote crée le PDF à partir du modèle et l’envoie à l’adresse du sinistre ou de l’assurance. Le sinistre passe alors à « déclaré ».
+- États : Saisi → Déclaré → En clarification → Liquidé (avec la décision de l’assurance : couverture totale, partielle ou aucune) → Terminé, ou retiré.
+- Un sinistre ouvert **sans étape depuis 30 jours** est signalé.
+- Les propriétaires ne voient jamais les sinistres.
+
+---
+
+## 6. Clés
+
+Le **registre des clés** gère les clés et badges par communauté ou lotissement, avec leur nombre total. ResiVote calcule le stock à partir des remises.
+
+- **Remettre** à un propriétaire, un partenaire, une collaboratrice ou un nom libre, avec quantité et date de restitution. Il n’est pas possible de remettre plus que le stock.
+- Établir et classer une **quittance** en PDF avec champ de signature.
+- Saisir la **restitution**. La vue d’ensemble compte les restitutions en retard.
+- Lors d’un **transfert de propriété**, ResiVote affiche les clés encore remises et les mandats ouverts de l’unité.
+- Les noms libres sont supprimés automatiquement 2 ans après la restitution.
+
+---
+
+## 7. Ce que les propriétaires voient dans le portail
+
+| Page du portail | Contenu |
+|---|---|
+| **Mes installations** | Installations en droit exclusif des propres unités avec plans, prochaine échéance, rendez-vous effectués et documents « Manuel » et « Rapport de contrôle ». « Annoncer un changement » crée une demande. |
+| **Travaux** | Maintenances annoncées nécessitant l’accès aux appartements et mandats publiés, chacun avec votre texte. |
+| **Suivi du signalement** | Dans une demande personnelle : si un mandat a été confié, un rendez-vous fixé ou le travail effectué. |
+
+Ne sont jamais visibles les montants, le plafond de coûts, les contacts, les rapports, les remarques internes et les emplacements. Si un plan d’une installation en droit exclusif est **du ressort du propriétaire** (p. ex. contrôle de la cheminée), ResiVote rappelle lui-même l’échéance au propriétaire ; l’administration ne le rappelle alors qu’à titre de service.
+
+---
+
+## 8. Planification de l’entretien
+
+La **planification de l’entretien** montre quels renouvellements sont à prévoir dans les 10, 15 ou 25 prochaines années.
+
+<Steps>
+1. Sur l’installation, saisir la **durée de vie**, le dernier renouvellement et les **coûts de remplacement** avec l’année de base des prix. ResiVote propose des valeurs indicatives par type d’installation (« Valeur indicative, à adapter »).
+2. Reprendre des **mesures** à partir des **propositions** (installations dont le renouvellement arrive à échéance) ou en saisir soi-même : année, coûts, précision (valeur indicative, offre, estimation des coûts), priorité et qualification juridique (nécessaire, utile, somptuaire).
+3. Consulter le **plan** par année avec les totaux et le télécharger en CSV ou PDF. ResiVote ne calcule pas de renchérissement ; la base des prix est indiquée.
+4. **Soumettre** une mesure à l’assemblée comme proposition (la majorité légale est proposée selon la qualification) ou inscrire tout le plan à l’ordre du jour comme **information** avec annexe PDF. ResiVote reprend le résultat après la clôture du point.
+</Steps>
+
+Avec le [module Finances](/verwaltung/finanzen/), la comparaison des fonds montre le besoin planifié à côté de l’état du fonds de rénovation.
+
+---
+
+## 9. Conservation et liste de suppression
+
+- Les plans avec maintenances effectuées, les mandats clôturés et les sinistres restent protégés pendant **10 ans**. Une installation avec des plans, une communauté avec des installations ou un partenaire avec des mandats ne peuvent pas être supprimés.
+- À l’expiration du délai, la **Liste de suppression entretien** (Paramètres › Facturation et données, administrateur du mandant uniquement) propose les entrées à supprimer délibérément. ResiVote ne supprime jamais rien de lui-même.
+- L’exportation des données du mandant contient les installations, plans, mandats, sinistres et clés avec leurs fichiers.

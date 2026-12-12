@@ -1,0 +1,47 @@
+---
+title: Gestion des documents et modèles
+description: Structure de dossiers, catégories, niveaux de visibilité et modèles de documents centralisés pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+ResiVote offre un classement de documents chiffré et structuré pour tous les dossiers d’un immeuble – des règlements et plans aux décomptes et aux modèles centralisés.
+
+---
+
+## 1. Gérer les dossiers de l’immeuble
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : desktop*
+
+Sous **« Documents »** (`/admin/documents`), l’administration organise tous les fichiers dans une arborescence de dossiers :
+
+![Gestion des documents dans l’espace d’administration](/screenshots/tenant-admin/desktop/documents-admin.png)
+*Vue desktop pour `tenant_admin` : arborescence, catégories (règlements, décomptes, procès-verbaux) et téléversement.*
+
+### Catégories et niveaux de visibilité
+- **Catégories :** procès-verbal, convocation, comptes annuels, règlement, communication, formulaire, autre.
+- **Visibilité :**
+  - *Publique :* visible par tous les propriétaires de l’immeuble concerné.
+  - *Restreinte / personnelle :* visible uniquement pour certaines unités (p. ex. décomptes de chauffage individuels).
+- **Chiffrement :** tous les fichiers sont chiffrés au repos (at rest) et pendant la transmission (in transit).
+
+---
+
+## 2. Modèles de documents
+
+Sous **« Modèles »** (`/admin/documents/templates`), l’administration gère les modèles de textes et de documents récurrents :
+
+![Modèles de documents dans l’espace d’administration](/screenshots/tenant-admin/desktop/document-templates.png)
+*Vue desktop pour `tenant_admin` : gestion centrale de modèles standardisés pour convocations, procurations et rapports.*
+
+Les modèles standard s’appliquent d’un clic à de nouvelles assemblées ou communautés, ce qui réduit fortement le travail de préparation.
+
+---
+
+## 3. Extraction de modèles par IA et import du règlement
+
+Pour reprendre dans ResiVote les dossiers existants et les documents d’assemblées passées sans tout ressaisir, des assistants d’import intelligents sont disponibles :
+
+- **Extraction par IA à partir de modèles et de procès-verbaux :** lors du téléversement d’anciens procès-verbaux ou modèles d’ordre du jour (PDF/Word), l’IA analyse le contenu et reprend automatiquement les titres des points, les textes des décisions et les exigences de quorum dans le nouvel ordre du jour.
+- **Import et analyse du règlement :** en téléversant le règlement de la PPE, ResiVote détecte les particularités statutaires comme des quorums spéciaux, des modèles de droit de vote spécifiques ou des délais différents, et les propose pour la configuration de l’immeuble.

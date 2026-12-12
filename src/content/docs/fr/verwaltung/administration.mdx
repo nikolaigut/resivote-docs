@@ -1,0 +1,93 @@
+---
+title: Administration, équipe et conformité
+description: Rôles des collaborateurs (gestionnaire, assistant, comptable), gestion des tâches, factures, image de marque et traçabilité (journaux d’audit).
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Au-delà de la tenue des assemblées, ResiVote offre des outils complets d’administration et de conformité pour l’organisation au bureau. Les administrateurs (`tenant_admin`) y gèrent les rôles de l’équipe, les tâches, l’image de marque et les journaux de révision.
+
+---
+
+## 1. Collaborateurs et modèle de rôles (`/admin/staff`)
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : ordinateur*
+
+Sous **« Collaborateurs »** (`/admin/staff`), la direction ou l’administrateur principal gère tous les membres de l’équipe et leurs droits d’accès :
+
+![Gestion des collaborateurs dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-staff.png)
+*Vue ordinateur pour `tenant_admin` : gestion des profils des collaborateurs, des attributions de rôles et des immeubles dont ils ont la charge.*
+
+### Rôles disponibles
+
+ResiVote distingue des rôles internes finement définis :
+
+1. **Administrateur (`tenant_admin`) :**
+   - Accès complet et illimité à toutes les communautés, configurations, collaborateurs, à l’image de marque et aux contrats.
+2. **Gestionnaire (property manager) :**
+   - Responsable du suivi opérationnel des immeubles qui lui sont attribués.
+   - Crée et dirige les assemblées, saisit les points de l’ordre du jour, modère les forums et gère les documents des immeubles.
+3. **Assistant :**
+   - Apporte son soutien dans la gestion quotidienne.
+   - Effectue le contrôle des présences à l’entrée de la salle, saisit les tickets et tient à jour les données de base.
+4. **Comptable (`accountant`) :**
+   - Accès aux données financières, aux clés de répartition, aux décomptes des immeubles et aux factures.
+   - Avec le [module Finances](/verwaltung/finanzen/#3-rollen-und-freigaben) : lire et modifier les finances toujours ; « Approuver les finances » (validation à quatre yeux des fournisseurs et des ordres de paiement) via un interrupteur dans le profil du collaborateur.
+   - Pas d’accès administratif à la conduite des assemblées ni aux paramètres de sécurité.
+
+---
+
+## 2. Gestion des tâches (`/admin/tasks`)
+
+Sous **« Tâches »** (`/admin/tasks`), l’administration regroupe tous les travaux en attente, tous immeubles confondus :
+
+![Gestion des tâches dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-tasks.png)
+*Vue ordinateur pour `tenant_admin` : vue d’ensemble de toutes les tâches ouvertes, attribuées et terminées avec leurs échéances.*
+
+- **Origine des tâches :** les tâches sont créées manuellement, reprises de **tickets de service** signalés ou découlent de **décisions d’assemblée** (tâches d’exécution).
+- **Attribution et échéances :** chaque tâche peut être attribuée à un collaborateur responsable (p. ex. le gestionnaire de l’immeuble) et munie de délais.
+- **Filtres :** changement rapide par statut (*Ouvert*, *En cours*, *Terminé*), priorité et immeuble.
+
+---
+
+## 3. Vue d’ensemble des factures (`/admin/billing/invoices`)
+
+Sous **« Factures »** (`/admin/billing/invoices`), l’administration garde la vue d’ensemble de tous les coûts du logiciel et des modules :
+
+![Vue d’ensemble des factures dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-billing.png)
+*Vue ordinateur pour `tenant_admin` : facturation transparente, frais de licence et téléchargement PDF pour la comptabilité.*
+
+- **Aperçu des frais :** facturation des licences ResiVote, des frais de plateforme et des services complémentaires facultatifs par immeuble ou pour l’ensemble du mandat.
+- **Archive des factures :** téléchargement PDF de toutes les factures pour la comptabilité.
+- **Statut de paiement :** vue d’ensemble transparente des factures ouvertes et payées.
+
+---
+
+## 4. Image de marque et personnalisation du portail (`/admin/settings/branding`)
+
+Pour une présence professionnelle, ResiVote peut être adapté à l’identité visuelle de la régie :
+
+![Paramètres d’image de marque dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-branding.png)
+*Vue ordinateur pour `tenant_admin` : téléversement du logo, couleurs principales et configuration de l’expéditeur.*
+
+- **Logo de l’entreprise :** votre logo figure en bonne place dans le portail des propriétaires, dans l’en-tête des e-mails et sur tous les documents PDF (convocations, cartes de vote, procès-verbaux).
+- **Couleurs :** adaptation des couleurs principales et d’accentuation à votre identité.
+- **En-tête et expéditeur :** définition des adresses de contact, numéros d’assistance et textes de signature pour les notifications officielles.
+
+---
+
+## 5. Journaux d’audit et traçabilité (`/admin/audit-logs`)
+
+En tant que plateforme juridiquement contraignante pour les décisions selon le Code civil suisse, ResiVote garantit une traçabilité maximale :
+
+![Journaux d’audit dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-audit-logs.png)
+*Vue ordinateur pour `tenant_admin` : journal de contrôle infalsifiable de tous les événements administratifs et liés au droit de vote.*
+
+- **Journal inaltérable :** sous **« Journaux d’audit »** (`/admin/audit-logs`), le système enregistre chaque action administrative et liée au droit de vote avec un horodatage précis.
+- **Événements enregistrés :**
+  - modifications des données de base des propriétaires et des quotes-parts ;
+  - dépôt ou révocation de procurations ;
+  - adaptations manuelles et validations de points de l’ordre du jour ;
+  - événements de contrôle des présences et opérations de vote (dans le respect du secret du vote).
+- **Sécurité juridique en cas de contestation :** en cas d’action en annulation d’une décision (art. 712m al. 2 en relation avec l’art. 75 CC), le journal d’audit sert de preuve recevable en justice du déroulement régulier de l’assemblée et des votes.

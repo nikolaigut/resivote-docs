@@ -1,0 +1,86 @@
+---
+title: Creating & preparing a meeting
+description: Planning owners' meetings, agenda, proposed resolutions, templates and sending invitations for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Careful preparation is the key to a legally compliant and efficient owners' meeting. This guide shows property managers (`tenant_admin`) how to plan sessions, structure agenda items with precise proposed resolutions and generate invitations.
+
+---
+
+## 1. Meeting overview & creating a meeting
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **“Meetings”** (`/admin/meetings`) property managers find all planned, running and archived sessions:
+
+![Meeting overview in the admin area](/screenshots/tenant-admin/desktop/meetings-overview.png)
+*Desktop view for `tenant_admin`: chronological overview of all meetings with status, date and meeting mode.*
+
+### Creation form
+
+The button **“New meeting”** opens the input form:
+
+![Form for creating a meeting](/screenshots/tenant-admin/desktop/meeting-create-form.png)
+*Desktop view for `tenant_admin`: entering the title, date, time and physical venue, and choosing the meeting mode.*
+
+---
+
+## 2. Running the meeting (`LIVE_MEETING`)
+
+ResiVote is designed for synchronous meetings on site and in hybrid form:
+
+- **Attendance in the room:** owners vote live on a smartphone or tablet, or follow the current state on a large screen or projector.
+- **Hybrid participation:** remote owners are connected synchronously through the owner portal and vote in real time together with the room.
+
+---
+
+## 3. Agenda & agenda item types
+
+The core of the meeting is the agenda. Under **“Edit agenda”** the property manager enters the individual items:
+
+![Editing the agenda](/screenshots/tenant-admin/desktop/meeting-agenda-edit.png)
+*Desktop view for `tenant_admin`: structuring agenda items with order, proposal text, required majority and file attachments.*
+
+### Flexible agenda item types
+ResiVote supports different item types depending on the subject of the decision:
+
+- **Standard motion:** vote with *Yes*, *No* or *Abstain* on a specific proposed resolution.
+- **Election item:** for electing people and bodies (e.g. committee members or the auditors) with a list of candidates.
+- **Free text / consultative item:** for open consultations, opinion polls or straw votes without a fixed quorum.
+- **Item group:** thematic grouping of several sub-items (e.g. choosing between variants of a renovation project or budget items in several parts).
+
+### Required details & majority levels per item
+<Steps>
+  1. **Number & title:** unique designation as in the letter of invitation.
+  2. **Proposal text & explanation:** the exact wording of the proposed resolution and background information.
+  3. **Required majority (quorum):**
+     - *Simple majority:* routine decisions, approving reports and elections (Art. 712m para. 1 Swiss Civil Code).
+     - *Qualified majority:* more than 50% of the heads present or represented and more than 50% of all value quotas (Art. 647c/d Swiss Civil Code).
+     - *Absolute majority:* more than 50% of all votes cast, including abstentions.
+     - *Unanimity:* consent of all condominium owners (Art. 647e Swiss Civil Code).
+     - *Custom:* special quorums from the regulations (e.g. 2/3 of heads).
+  4. **Document attachments:** links to the annual accounts, cost estimates or plans.
+</Steps>
+
+---
+
+## 4. Pre-vote
+
+For owners who cannot attend on the day, the property manager can enable a digital **pre-vote**:
+
+- Owners cast their votes in advance in the owner portal.
+- At the start of the session, the advance votes are transferred tamper-proof into the live cockpit.
+- If an owner attends in person after all or gives a proxy in the room, the vote cast in attendance automatically overrides the advance vote.
+
+---
+
+## 5. Sending invitations & document package
+
+Once the agenda is complete, the property manager publishes the meeting:
+
+- **Digital delivery:** invitation emails and push notifications are sent automatically to all owners. For on-site and hybrid meetings, every invitation email automatically contains the personal **voting code and a direct QR code** for fast check-in at reception and for in-room voting without login.
+- **Postal delivery:** for owners without digital portal access or on explicit request, ResiVote generates a print-ready PDF package suitable for mail merge, including personal cover letters printed with the **voting code and QR code**, the agenda and proxy cards.
+- **One invitation QR code:** the same QR code from the email or cover letter is used on the day of the meeting both for scanning in seconds at the check-in tablet and as direct access to in-room voting on the owner's smartphone.

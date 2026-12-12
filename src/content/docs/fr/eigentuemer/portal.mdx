@@ -1,0 +1,97 @@
+---
+title: Le portail des propriétaires
+description: Tableau de bord, prochaine assemblée, accès rapide et navigation pour les propriétaires d’étages.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Le **portail des propriétaires** (`/portal`) est votre point d’entrée personnel pour tout ce qui concerne votre immeuble. En tant que propriétaire d’étage (`owner`), vous y trouvez toutes les informations, dates, décisions et documents, toujours à portée de main sur votre **tablette ou smartphone (mobile)**.
+
+<Aside type="tip" title="Accès démo pour les propriétaires">
+Vous pouvez essayer le portail des propriétaires sans installation dans l’environnement de démonstration interactif :
+- **URL :** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **Utilisateur :** `demo.owner1@resivote.ch`
+- **Mot de passe :** `Demo-Owner12026`
+- *(Deuxième propriétaire : `demo.owner2@resivote.ch` / `Demo-Owner22026`)*
+</Aside>
+
+---
+
+## 1. Le portail sur tablette
+
+Sur tablette, le tableau de bord offre une vue d’ensemble spacieuse de tous les domaines de l’immeuble :
+
+![Tableau de bord du portail sur tablette](/screenshots/owner/tablet/portal-dashboard-tablet.png)
+*Vue tablette pour `owner` : accueil, prochaine assemblée avec accès rapide, aperçu de vos unités et tuiles.*
+
+---
+
+## 2. Le portail sur smartphone (mobile)
+
+En déplacement sur smartphone, le portail s’adapte à une utilisation d’une seule main :
+
+![Tableau de bord du portail sur smartphone](/screenshots/owner/mobile/portal-dashboard-mobile.png)
+*Vue mobile pour `owner` : tableau de bord compact avec carte de rendez-vous et navigation rapide en bas de l’écran.*
+
+---
+
+## 3. Accès rapide à la prochaine assemblée
+
+Si une assemblée des propriétaires approche ou si une séance en direct est en cours, le portail la met bien en évidence :
+
+- **Statut en direct (« Active ») :** un signal vert avec le bouton **« Participer maintenant »** vous mène directement à la séance ou au vote en salle en cours.
+- **Voir l’ordre du jour :** ouvre la liste des points de l’ordre du jour avec toutes les propositions et les documents joints (plans, offres, rapports).
+- **Export vers le calendrier :** télécharge en un clic un fichier `.ics` qui inscrit la date dans votre calendrier personnel (Apple Calendar, Google Calendar, Outlook).
+- **Télécharger la convocation :** permet de télécharger en PDF la lettre de convocation formelle.
+
+---
+
+## 4. Tuiles d’accès rapide
+
+Les 5 tuiles du tableau de bord vous mènent directement aux principaux domaines du portail :
+
+<CardGrid>
+  <LinkCard
+    title="Assemblées (avec connexion)"
+    href="/eigentuemer/versammlung-mit-login/"
+    description="Assemblées actives, à venir et archivées avec vote et procès-verbaux."
+  />
+  <LinkCard
+    title="Documents"
+    href="/eigentuemer/dokumente/"
+    description="Tous les dossiers de l’immeuble classés par exercice, avec téléchargement ZIP."
+  />
+  <LinkCard
+    title="Communications"
+    href="/eigentuemer/mitteilungen/"
+    description="Panneau d’affichage numérique de l’administration pour les circulaires importantes et les pannes."
+  />
+  <LinkCard
+    title="Forum"
+    href="/eigentuemer/forum/"
+    description="Échanges protégés entre voisins et discussion préalable des points de l’ordre du jour."
+  />
+  <LinkCard
+    title="Tickets de service"
+    href="/eigentuemer/tickets/"
+    description="Signaler des dommages avec photo et les clarifier par chat avec l’administration."
+  />
+</CardGrid>
+
+---
+
+## 5. Mon compte : coordonnées et relevé de compte
+
+Sous **« Mon compte »** (`/portal/account`), vous modifiez vous-même votre adresse e-mail et votre numéro de téléphone.
+
+Si votre administration utilise le [raccordement Abacus](/verwaltung/abacus/) facultatif, vous y voyez en plus :
+
+- **Coordonnées** avec le badge « ResiVote → Abacus » : vos modifications sont aussi transmises à la comptabilité de l’administration (Abacus). Vous n’avez pas besoin d’annoncer séparément votre changement d’adresse à l’administration.
+- **Relevé de compte** avec le badge « Abacus → ResiVote » : vos débits (p. ex. factures d’acomptes) avec date, montant et statut « ouvert » ou « payé », le total ouvert et l’état de la consultation. Les données sont lues en direct dans la comptabilité à l’ouverture de la page.
+
+![Mon compte avec relevé de compte d’Abacus](/screenshots/owner/desktop/account-abacus.png)
+*Vue ordinateur pour `owner` : modifier les coordonnées et consulter le relevé de compte de la comptabilité de l’administration.*
+
+<Aside type="note">
+Sans raccordement Abacus, « Mon compte » n’affiche que le formulaire de contact. Si votre administration gère les finances dans ResiVote, vous trouvez factures, postes ouverts et décomptes individuels sous [« Cotisations et factures »](/eigentuemer/finanzen/). Pour toute question sur une facture, adressez-vous directement à votre administration, p. ex. par un [ticket de service](/eigentuemer/tickets/).
+</Aside>

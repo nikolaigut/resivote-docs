@@ -1,0 +1,53 @@
+---
+title: Check-in e controllo delle presenze
+description: Accoglienza all’entrata della sala, firma digitale sul tablet, scansione del codice QR e registrazione delle rappresentanze per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Il check-in è il fondamento giuridico di ogni assemblea: solo chi è registrato correttamente come presente o rappresentato può votare e conta per il quorum costitutivo (art. 712p CC).
+
+---
+
+## 1. Sportello di check-in mobile sul tablet
+
+**Ruolo competente: `tenant_admin` o collaboratore (`staff`)**  
+*Dispositivo: tablet*
+
+All’entrata della sala l’amministrazione accoglie i comproprietari con il tablet in modalità check-in:
+
+![Check-in su tablet con firma digitale](/screenshots/tenant-admin/tablet/tablet-checkin-signature.png)
+*Vista tablet per `tenant_admin`: elenco dei comproprietari con le unità attribuite e campo di firma digitale per una conferma giuridicamente sicura.*
+
+### Svolgimento all’entrata
+
+Il check-in sul tablet funziona in due modalità – a seconda del metodo di check-in scelto per l’assemblea:
+
+<Steps>
+  1. **Richiamare il comproprietario:** ricerca per nome, numero d’appartamento o con lo **scanner QR della fotocamera** direttamente dal codice QR della convocazione (e-mail o lettera d’accompagnamento postale). Senza connessione Internet il tablet rimanda automaticamente alla ricerca per nome.
+  2. **Unità, procure e firma (in due passi):** le unità proprie, le procure conferite in anticipo e il campo di firma compaiono insieme. Il comproprietario firma con il dito o lo stilo – oppure l’amministrazione lo registra direttamente dall’elenco con il **check-in rapido**, senza firma.
+  3. **Subito abilitato al voto in sala:** il comproprietario conta immediatamente per il quorum e può votare sul proprio smartphone con il codice di voto e il codice QR della convocazione e il PIN della sala a 4 cifre – senza account utente né scheda di voto separata.
+</Steps>
+
+<Aside type="tip">
+  **Configurare tablet d’accoglienza senza login del collaboratore:** nel dettaglio dell’assemblea, scheda **«Partecipanti»** (riquadro **«Tablet»**), impostate per ogni tablet d’accoglienza un PIN a 6 cifre e scansionate con il tablet il codice QR di configurazione mostrato. Il nome del dispositivo è precompilato; il tablet ha accesso solo al check-in di questa assemblea.
+</Aside>
+
+---
+
+## 2. Panoramica delle presenze e dell’assemblea sul tablet
+
+Durante l’accoglienza l’amministrazione segue in tempo reale l’aumento di teste e quote di valore:
+
+![Dettaglio dell’assemblea e presenze sul tablet](/screenshots/tenant-admin/tablet/meeting-details-tablet.png)
+*Vista tablet per `tenant_admin`: panoramica delle unità presenti e rappresentate e raggiungimento del quorum costitutivo.*
+
+---
+
+## 3. Registrare rappresentanze sul posto
+
+Se i comproprietari portano all’entrata una procura scritta su carta:
+- L’amministrazione registra la procura nella finestra di check-in con due clic.
+- Il sistema trasferisce automaticamente il peso di voto dell’unità rappresentata al rappresentante presente.
+- Errori di registrazione e voti doppi sono esclusi dal sistema.
+- Se un comproprietario lascia l’assemblea prima della fine, può essere registrato in uscita direttamente sul tablet del check-in; il suo voto in sala viene così bloccato e il quorum adeguato.

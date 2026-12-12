@@ -1,0 +1,121 @@
+---
+title: Gérer les contrats
+description: Registre des contrats des prestataires et fournisseurs : durée, échéances de résiliation, rappels, examen avec offres, soumission à l’assemblée et publication dans le portail.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Le **registre des contrats** consigne les contrats de l’administration avec les prestataires et fournisseurs : conciergerie, ascenseur, assurance, nettoyage, gestion et autres. ResiVote calcule la prochaine échéance de résiliation, la rappelle à temps, mène l’examen avec offres jusqu’à la décision et consigne qui a décidé quoi.
+
+<Aside type="caution" title="Le contrat fait foi">
+ResiVote **ne résilie, ne prolonge et ne commande rien**. Le registre est un outil d’aide : c’est toujours la clause du contrat qui fait foi, pas la date calculée. La résiliation doit parvenir au partenaire contractuel au plus tard le jour indiqué.
+</Aside>
+
+---
+
+## 1. Où trouver les contrats
+
+**Rôle responsable : `tenant_admin` ou collaborateurs avec `contracts:read` / `contracts:write`**
+*Appareil : ordinateur*
+
+- **Contrats** (`/admin/contracts`) : tout le registre avec recherche, filtres (type, statut, partenaire, personne responsable, échéance, non vérifié, sans personne responsable) et tri. L’entrée se trouve en bas de la barre latérale.
+- **Section « Contrats » dans l’espace de travail** d’une communauté ou d’un lotissement : uniquement ses contrats, avec un compteur des échéances en cours. Dans une communauté, les contrats de son lotissement apparaissent en premier comme **« Hérité de … »** (lecture seule).
+- **Partenaires contractuels** (`/admin/partners`) : le fichier des partenaires, accessible via **Paramètres › Modèles et partenaires**.
+
+| Rôle | Droit |
+|---|---|
+| Administrateur du mandant | tout, y compris supprimer des contrats |
+| Administrateur, Gestionnaire | lire et écrire |
+| Assistant, Comptable, Concierge, Réviseur | lecture seule |
+
+---
+
+## 2. Saisir un contrat
+
+Un contrat appartient à **une communauté ou à un lotissement**. Un contrat de gestion peut en plus couvrir d’autres communautés, qui le voient en lecture seule.
+
+<Steps>
+1. Choisir **Nouveau contrat** (dans la liste ou comme action rapide sur la page d’accueil de l’espace de travail).
+2. Choisir le **type**. Il existe 17 types (p. ex. gestion, conciergerie, ascenseur, chauffage et ventilation, assurance, service hivernal). Chaque type apporte ses propres champs, une assurance par exemple le numéro de police, la somme d’assurance, la franchise et les risques.
+3. Choisir le **partenaire** dans le fichier des partenaires ou le créer. ResiVote avertit en cas de doublon.
+4. Saisir la **durée** (voir section 3), ainsi que la première **condition** (montant, intervalle, TVA, valable dès) et la **personne responsable**.
+5. **Enregistrer comme brouillon** ou **activer** directement. L’activation exige une durée complète et votre confirmation que la date calculée a été vérifiée par rapport à la clause du contrat.
+</Steps>
+
+<Aside type="tip" title="Proposition à partir du PDF (facultatif)">
+Si l’IA est activée pour votre mandant, ResiVote peut proposer les champs à partir du PDF du contrat. Seul le texte du PDF est transmis à l’IA (IBAN et numéros AVS retirés au préalable), jamais le fichier lui-même ; rien n’est enregistré avant que vous ne repreniez la proposition. Les délais ne sont jamais calculés par l’IA.
+</Aside>
+
+---
+
+## 3. Durée et échéance de résiliation
+
+| Modèle de durée | Signification |
+|---|---|
+| **Durée déterminée** | Le contrat se termine à la date de fin. Il n’y a pas d’échéance de résiliation, seulement « Arrive à échéance le … ». |
+| **Reconduction tacite** | Sans résiliation, le contrat se prolonge du nombre de mois choisi. |
+| **Durée indéterminée** | Résiliable pour la fin d’un mois, d’un trimestre, d’un semestre ou d’une année, ou pour la date anniversaire du début. |
+
+- Vous saisissez le **délai de résiliation** en jours ou en mois, avec en option « Résiliable au plus tôt le ».
+- Si le dernier jour pour résilier tombe un **week-end**, ResiVote le signale seulement ; la date n’est jamais déplacée, et le calcul ne connaît pas les jours fériés.
+- Si la règle ne reflète pas votre contrat, saisissez un **dernier jour de résiliation à la main**. S’il est dépassé, le contrat porte la mention « Vérifier la date de résiliation ».
+- Toute modification de la durée réinitialise la confirmation « Délai vérifié ».
+
+---
+
+## 4. Rappels
+
+Un traitement quotidien contrôle tous les contrats et signale en trois niveaux :
+
+<Steps>
+1. **Préavis** (par défaut 90 jours avant le dernier jour de résiliation, réglable par contrat) : message à la personne responsable, sinon à toutes les personnes autorisées.
+2. **Dernier rappel** (14 jours avant) : en plus aux administrateurs, toujours aussi par e-mail.
+3. **Délai écoulé sans décision** : mention sur le contrat et message aux administrateurs. Avec **« Accuser réception »**, vous en prenez connaissance.
+</Steps>
+
+Chaque destinataire reçoit **un message groupé** avec tous les contrats concernés, regroupés par communauté. Sur la **vue d’ensemble**, la carte « Contrats » montre les échéances en cours, les derniers rappels, les échéances manquées et les contrats sans personne responsable.
+
+Si un contrat nécessite une décision d’assemblée et qu’aucune assemblée n’est prévue avant le dernier jour de résiliation, ResiVote le signale.
+
+---
+
+## 5. Examen, offres et décision
+
+À l’approche d’une échéance de résiliation, vous lancez sur le contrat un **examen** avec une intention : maintenir, prolonger, résilier ou remplacer.
+
+- Vous saisissez des **offres** avec fournisseur, montant, durée et documents propres. Vous en marquez une comme **recommandée**. La comparaison (contrat actuel face aux offres, différence par an) est disponible en PDF.
+- **Décider sans assemblée** : avec justification, lorsque l’administration est compétente. Cette option est bloquée pour le contrat de gestion.
+- **Soumettre à l’assemblée** : ResiVote crée dans une assemblée encore modifiable un point de l’ordre du jour (proposition) avec titre et texte préremplis, et joint sur demande la comparaison des offres. Vous fixez la majorité et les règles de vote. La carte de planification de l’assemblée montre tous les contrats qui nécessitent une décision.
+- Après la décision, ResiVote reprend le résultat : une acceptation crée la tâche **« Exécuter la décision »**, une issue partielle ou incertaine la tâche **« Clarifier la décision »**.
+- **Confirmer l’exécution** : selon l’intention, ResiVote enregistre la résiliation, la nouvelle condition ou crée à partir de l’offre un brouillon du contrat suivant.
+
+Vous établissez une **lettre de résiliation** en PDF à partir du modèle « Résiliation » (DE, FR, IT). ResiVote ne l’envoie pas et ne l’enregistre pas ; le contrat ne change qu’avec **« Saisir la résiliation »**.
+
+<Aside type="note" title="Contrat de gestion">
+Vous ne modifiez directement un contrat de gestion actif qu’avec une **justification**, sinon par une décision de l’assemblée. Une communauté sans contrat de gestion actif affiche « Aucun contrat de gestion enregistré ».
+</Aside>
+
+---
+
+## 6. Documents, historique et dossier
+
+- Les **documents** (contrat, avenant, police, résiliation, correspondance) sont stockés de manière chiffrée.
+- L’**historique** consigne chaque modification ; des notes le complètent.
+- Les **conditions** sont uniquement ajoutées : les prix antérieurs restent visibles.
+- **Télécharger le dossier** dans l’espace de travail fournit un ZIP avec la liste des contrats (CSV, PDF) et, pour chaque contrat, un dossier avec résumé et documents (sans offres), p. ex. pour un changement d’administration.
+- Les demandes des propriétaires peuvent être rattachées à un contrat (p. ex. panne d’ascenseur → contrat d’ascenseur).
+
+---
+
+## 7. Visibilité dans le portail des propriétaires
+
+Les propriétaires ne voient que les contrats que vous **rendez visibles aux propriétaires**. Le contrat de gestion actif est toujours visible. Sont affichés le type, l’objet, le partenaire (entreprise, lieu, contact pour les propriétaires), la durée, le délai de résiliation, le montant annuel valable aujourd’hui et les documents de type contrat, avenant et police.
+
+Ne sont **jamais visibles** le dernier jour de résiliation, la clause, les notes, l’historique, les examens, les offres, la correspondance et les conditions antérieures. Une publication n’est pas annoncée automatiquement aux propriétaires ; avec **« Informer les propriétaires »**, vous préparez une communication.
+
+---
+
+## 8. Changement de collaborateur et conservation
+
+- Lorsque vous désactivez une personne, vous transférez ses contrats et ses tâches contractuelles ouvertes à quelqu’un d’autre. Sans transfert, les messages vont à toutes les personnes autorisées.
+- Un contrat terminé ne peut être supprimé que **10 ans après sa fin**, un contrat actif jamais. Un partenaire ayant des contrats est archivé au lieu d’être supprimé.

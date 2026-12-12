@@ -1,0 +1,62 @@
+---
+title: Managing properties & the owner register
+description: Create communities, structure units with value quotas and maintain the owner register.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Precise master data is the basis of every correct decision and statement in ResiVote. This guide shows property managers (`tenant_admin`) how to create and maintain properties (communities), individual units and owner accounts.
+
+---
+
+## 1. Managing properties / communities
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **“Communities”** (`/admin/communities`) the property management company manages all the properties it looks after:
+
+![List of properties in the admin area](/screenshots/tenant-admin/desktop/communities-list.png)
+*Desktop view for `tenant_admin`: central overview of all communities with the number of units and owners.*
+
+### Property configuration
+- **Legal form:** condominium ownership community or co-ownership community.
+- **Total value quota:** usually `1000 / 1000` (thousandths) or `10000 / 10000`.
+- **Voting models:** ResiVote supports five flexible models for calculating voting rights:
+  1. **Head and value:** standard for Swiss condominium ownership (combination of the owner's head vote and the co-ownership share / value quota).
+  2. **Head only:** each owner has exactly one vote, regardless of the number of units or quotas.
+  3. **Object and value:** each unit (object) counts as one vote, combined with its value quota.
+  4. **Object only:** each object or unit grants one vote (e.g. co-ownership of an underground car park).
+  5. **Custom shares:** individually defined voting shares according to special regulations.
+- **Special provisions of the regulations:** statutory deviations (e.g. special quorums or different notice periods).
+
+---
+
+## 2. Units and value quotas
+
+Each property consists of legally defined units (flats, commercial spaces, parking spaces, hobby rooms):
+
+- **Unit number & cadastral number:** identification according to the land register plan.
+- **Value quota (co-ownership share):** defines the economic weight (e.g. `45 / 1000`) for cost allocation keys and qualified majorities.
+- **Sum check:** during validation ResiVote checks that the total value quota is not smaller than the sum of the unit quotas (`sum ≤ total`). An exact match is not enforced so that properties can also be captured step by step.
+
+---
+
+## 3. Owner register and voting rights
+
+Under **“Owners”** (`/admin/owners`) the property manager maintains owner data and sends invitations to the portal:
+
+![Owner management on desktop](/screenshots/tenant-admin/desktop/owners-management.png)
+*Desktop view for `tenant_admin`: complete owner register with email addresses, postal addresses and assigned units.*
+
+### Available on the tablet
+On the move or during the meeting, property managers also have full access to the owner register:
+
+![Owner list on the tablet](/screenshots/tenant-admin/tablet/owners-tablet.png)
+*Tablet view for `tenant_admin`: quick overview of all owners for verification on site.*
+
+### Joint ownership & communities of heirs
+If a unit belongs to several people jointly (e.g. married couples, communities of heirs or co-owners):
+- Under **Art. 712o Swiss Civil Code**, the voting right for a unit can only be exercised by **one joint representative**.
+- In the owner profile, the property manager specifies which person is authorised as **primary voter** (`is_primary_voter`).
+- In the owner portal this person is clearly marked with the badge “Primary voter”.

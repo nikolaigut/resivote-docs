@@ -1,0 +1,69 @@
+---
+title: Gestire ticket di servizio e pendenze
+description: Trattare le segnalazioni di danni, incaricare artigiani, seguire lo stato e preparare pendenze per le assemblee.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Il **modulo ticket e pendenze** di ResiVote riunisce in un unico punto tutte le notifiche di difetti, le richieste di riparazione e le domande amministrative dei comproprietari.
+
+---
+
+## 1. Panoramica dei ticket per l’amministrazione
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: computer*
+
+In **«Ticket»** (`/admin/tickets`) l’amministrazione segue tutte le richieste ricevute:
+
+![Gestione dei ticket nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-tickets.png)
+*Vista computer per `tenant_admin`: elenco centrale dei ticket di tutti gli immobili con filtro per comunità, stato e categoria.*
+
+---
+
+## 2. Categorie e flusso degli stati
+
+### Categorie
+Le segnalazioni ricevute vengono assegnate a una delle sette categorie:
+- **Generale:** richieste e informazioni generali.
+- **Mozione:** proposte formali all’amministrazione o alla comunione.
+- **Segnalazione danno:** difetti tecnici e danni all’edificio.
+- **Cambio inquilino:** comunicazioni su cambi di inquilino, entrate e uscite.
+- **Reclamo:** lamentele (p. es. rumori molesti, mancato rispetto del regolamento della casa).
+- **Accesso:** ordinazioni di chiavi, perdita di badge, telecomandi per l’autorimessa.
+- **Altro:** altri eventi e richieste.
+
+### Stati
+Ogni ticket attraversa tre stati:
+
+<Steps>
+  1. **Aperto:** la segnalazione è arrivata e attende di essere esaminata, chiarita o affidata a un fornitore. Tramite il campo chat del ticket si possono porre domande direttamente al comproprietario che l’ha inviata.
+  2. **Risolto:** la riparazione è eseguita, la domanda ha ricevuto risposta o la misura è conclusa.
+  3. **Chiuso:** il ticket è stato definitivamente accettato e archiviato.
+</Steps>
+
+---
+
+## 3. Ripresa nelle trattande dell’assemblea
+
+Se un ticket riguarda un ripristino importante delle parti comuni (p. es. rinnovo del comando dell’ascensore o risanamento del parco giochi):
+- l’amministrazione può riprendere il ticket con un clic nell’elenco delle pendenze (**«Attività»**);
+- nella preparazione della prossima assemblea se ne può ricavare direttamente una trattanda ufficiale con proposta di decisione e preventivo.
+
+---
+
+## 4. Richieste come pendenze in Abacus (facoltativo)
+
+Se la vostra amministrazione utilizza il [collegamento Abacus](/verwaltung/abacus/) facoltativo, ResiVote può creare ogni nuova richiesta anche come **pendenza in Abacus**. Così anche chi lavora solo in Abacus vede ciò che i comproprietari hanno segnalato.
+
+- **Attivare:** in **Impostazioni › Abacus**, nella scheda **«Richieste come pendenze Abacus»** (dettagli in [Collegamento Abacus, sezione 5a](/verwaltung/abacus/#5a-portal-anfragen-als-abacus-pendenz)).
+- **ResiVote resta il riferimento:** domande e risposte al comproprietario continuano a essere scritte qui nel ticket. Abacus riceve titolo, descrizione e stato, collegati all’immobile e al comproprietario.
+- **Stato in Abacus:** Aperto → *Open*; non appena l’amministrazione ha risposto → *InProgress*; Risolto o Chiuso → *Closed*.
+- **Contrassegno:** i ticket trasmessi portano il badge **«Verso Abacus»** nell’elenco e nel dettaglio; un clic mostra il numero della pendenza (p. es. TASK-27) e l’ultima trasmissione.
+
+![Badge «Verso Abacus» su un ticket](/screenshots/tenant-admin/desktop/abacus-ticket-badge.png)
+*Vista computer per `tenant_admin`: il ticket è registrato in Abacus come pendenza TASK-27.*
+
+<Aside type="note">
+Abacus non ritrasmette le modifiche di stato effettuate direttamente in Abacus. Gestite quindi lo stato in ResiVote; verrà ripreso in Abacus alla prossima modifica.
+</Aside>

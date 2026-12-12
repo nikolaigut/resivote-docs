@@ -1,0 +1,44 @@
+---
+title: Donner et gérer des procurations
+description: Donner une procuration de vote numérique à un copropriétaire ou à l’administration, instructions de vote et cartes de vote pour les propriétaires.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Si vous ne pouvez pas participer personnellement à une assemblée des propriétaires, vous pouvez déléguer votre droit de vote à l’avance et en ligne à un représentant.
+
+---
+
+## 1. Donner une procuration dans le portail
+
+Sous **« Assemblées »** (`/portal/meetings`), vous pouvez donner une procuration jusqu’à l’ouverture du check-in :
+
+![Aperçu des assemblées avec procurations](/screenshots/owner/tablet/portal-meetings-tablet.png)
+*Vue tablette pour `owner` : aperçu des assemblées à venir avec le bouton « Donner une procuration ».*
+
+### Les deux types de procuration
+
+<CardGrid>
+  <Card title="Procuration libre" icon="approve-check">
+    Vous autorisez une autre personne (p. ex. un voisin ou l’administration) à voter pour votre unité selon sa propre appréciation.
+  </Card>
+  <Card title="Procuration avec instructions" icon="document">
+    Vous déterminez à l’avance, pour chaque point de l’ordre du jour, comment voter (oui, non ou abstention). Le représentant ne peut pas s’en écarter – le système applique automatiquement votre instruction.
+  </Card>
+</CardGrid>
+
+---
+
+## 2. Saisir les instructions sur le smartphone
+
+Sur le smartphone, vous parcourez simplement l’ordre du jour avant l’assemblée :
+
+![Saisir l’ordre du jour et les instructions sur mobile](/screenshots/owner/mobile/meeting-traktanden-mobile.png)
+*Vue mobile pour `owner` : ordre du jour pour fixer des instructions de vote contraignantes.*
+
+<Steps>
+  1. **Choisir le représentant :** un copropriétaire de l’immeuble ou la présidence de l’assemblée.
+  2. **Fixer les instructions :** choisir oui, non ou abstention pour chaque point.
+  3. **Confirmer et signer :** la procuration est enregistrée et immédiatement visible pour la présidence.
+  4. **Révocation :** jusqu’au check-in le jour de l’assemblée, vous pouvez révoquer ou modifier la procuration à tout moment dans le portail.
+</Steps>

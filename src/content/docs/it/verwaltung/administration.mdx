@@ -1,0 +1,93 @@
+---
+title: Amministrazione, team e conformità
+description: Ruoli dei collaboratori (gestore, assistente, contabile), gestione delle attività, fatture, branding e tracciabilità (log di audit).
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Oltre allo svolgimento delle assemblee, ResiVote offre strumenti completi di amministrazione e conformità per l’organizzazione in ufficio. Qui gli amministratori (`tenant_admin`) gestiscono i ruoli del team, le attività, il branding e i registri di revisione.
+
+---
+
+## 1. Collaboratori e modello dei ruoli (`/admin/staff`)
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: computer*
+
+In **«Collaboratori»** (`/admin/staff`) la direzione o l’amministratore principale gestisce tutti i membri del team e i loro diritti di accesso:
+
+![Gestione dei collaboratori nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-staff.png)
+*Vista computer per `tenant_admin`: gestione dei profili dei collaboratori, delle assegnazioni dei ruoli e degli immobili di competenza.*
+
+### Ruoli disponibili
+
+ResiVote distingue ruoli interni definiti in modo dettagliato:
+
+1. **Amministratore (`tenant_admin`):**
+   - Accesso completo e illimitato a tutte le comunità, configurazioni, collaboratori, branding e contratti.
+2. **Gestore (property manager):**
+   - Responsabile della gestione operativa degli immobili assegnati.
+   - Crea e dirige le assemblee, registra le trattande, modera i forum e gestisce i documenti degli immobili.
+3. **Assistente:**
+   - Supporta la gestione quotidiana.
+   - Esegue il check-in all’ingresso della sala, registra i ticket e cura i dati di base.
+4. **Contabile (`accountant`):**
+   - Accesso ai dati finanziari, alle chiavi di riparto, ai conteggi degli immobili e alle fatture.
+   - Con il [modulo Finanze](/verwaltung/finanzen/#3-rollen-und-freigaben): leggere e modificare le finanze sempre; «Approvare le finanze» (approvazione secondo il principio dei quattro occhi di fornitori e ordini di pagamento) tramite un interruttore nel profilo del collaboratore.
+   - Nessun accesso amministrativo alla conduzione delle assemblee né alle impostazioni rilevanti per la sicurezza.
+
+---
+
+## 2. Gestione delle attività e delle pendenze (`/admin/tasks`)
+
+In **«Attività»** (`/admin/tasks`) l’amministrazione riunisce tutti i lavori in sospeso di tutti gli immobili:
+
+![Gestione delle attività nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-tasks.png)
+*Vista computer per `tenant_admin`: panoramica di tutte le attività aperte, assegnate e completate con le scadenze.*
+
+- **Origine delle attività:** le attività nascono manualmente, dalla ripresa di **ticket di servizio** segnalati o come conseguenza di **decisioni assembleari** (pendenze di esecuzione).
+- **Assegnazione e scadenze:** ogni attività può essere assegnata a un collaboratore responsabile (p. es. il gestore dell’immobile) e munita di termini.
+- **Filtri:** cambio rapido per stato (*Aperto*, *In corso*, *Fatto*), priorità e immobile.
+
+---
+
+## 3. Panoramica delle fatture (`/admin/billing/invoices`)
+
+In **«Fatture»** (`/admin/billing/invoices`) l’amministrazione tiene sotto controllo tutti i costi del software e dei moduli:
+
+![Panoramica delle fatture nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-billing.png)
+*Vista computer per `tenant_admin`: fatturazione trasparente, canoni di licenza e download PDF per la contabilità.*
+
+- **Panoramica dei costi:** fatturazione delle licenze ResiVote, dei canoni della piattaforma e dei servizi aggiuntivi facoltativi per immobile o per l’intero mandato.
+- **Archivio delle fatture:** download PDF di tutte le fatture per la contabilità.
+- **Stato dei pagamenti:** panoramica trasparente delle fatture aperte e pagate.
+
+---
+
+## 4. Branding e personalizzazione del portale (`/admin/settings/branding`)
+
+Per una presenza professionale, ResiVote può essere adattato all’immagine aziendale dell’amministrazione immobiliare:
+
+![Impostazioni di branding nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-branding.png)
+*Vista computer per `tenant_admin`: caricamento del logo aziendale, colori principali e configurazione del mittente.*
+
+- **Logo aziendale:** il vostro logo compare in evidenza nel portale dei comproprietari, nell’intestazione delle e-mail e su tutti i documenti PDF (convocazioni, schede di voto, verbali).
+- **Colori:** adattamento dei colori principali e di accento alla vostra immagine aziendale.
+- **Intestazione e dati del mittente:** definizione di indirizzi di contatto, numeri di supporto e testi di firma per le notifiche ufficiali.
+
+---
+
+## 5. Log di audit e tracciabilità (`/admin/audit-logs`)
+
+In quanto piattaforma giuridicamente vincolante per le decisioni secondo il Codice civile svizzero, ResiVote garantisce la massima tracciabilità:
+
+![Log di audit nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-audit-logs.png)
+*Vista computer per `tenant_admin`: registro di controllo a prova di manipolazione di tutti gli eventi amministrativi e relativi al diritto di voto.*
+
+- **Registro inalterabile:** in **«Log di audit»** (`/admin/audit-logs`) il sistema registra ogni azione amministrativa e relativa al diritto di voto con marca temporale precisa.
+- **Eventi registrati:**
+  - modifiche ai dati di base dei comproprietari e alle quote di valore;
+  - deposito o revoca di procure;
+  - adattamenti manuali e approvazioni di trattande;
+  - eventi di check-in e operazioni di voto (nel rispetto del segreto del voto).
+- **Certezza del diritto in caso di contestazione:** in caso di impugnazione di una decisione (art. 712m cpv. 2 in combinato disposto con l’art. 75 CC), il log di audit serve da prova valida in giudizio del regolare svolgimento dell’assemblea e delle votazioni.

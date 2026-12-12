@@ -1,0 +1,62 @@
+---
+title: Running the live meeting
+description: The live cockpit, projector presentation view, agenda flow and vote management for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+During the owners' meeting, the chair (`tenant_admin`) runs proceedings from the **live cockpit**. ResiVote synchronises all screens (chair's PC, projector in the hall and owners' smartphones) in real time.
+
+---
+
+## 1. The chair's live cockpit
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop (office/lectern) or tablet*
+
+The live cockpit gives the chair full control over agenda items, timing and votes:
+
+![Live meeting control on desktop](/screenshots/tenant-admin/desktop/live-meeting-control.png)
+*Desktop view for `tenant_admin`: agenda flow, timer, real-time voting, attendance and quorum display.*
+
+### Mobile control on the tablet
+If the chair stands at the lectern or moves around the hall, the whole meeting can be controlled comfortably from a tablet:
+
+![Meeting control on the tablet](/screenshots/tenant-admin/tablet/meeting-control-tablet.png)
+*Tablet view for `tenant_admin`: compact controls for starting votes, the timer and switching agenda items.*
+
+### Roles in the meeting team
+
+For a smooth meeting, staff members can be given specific functions:
+
+- **Chair:** leads the meeting, opens and closes agenda items and releases votes in the live cockpit.
+- **Co-chair:** supports the chair, keeps track of speakers and takes over in case of a conflict of interest or for the discharge vote.
+- **Minute-taker (secretary):** keeps the official minutes in parallel, records amendments and notes contributions.
+- **Check-in helper:** handles entry at the hall door on separate tablets and records latecomers and last-minute paper proxies without burdening the main desk.
+
+---
+
+## 2. Projector & presentation view (`/meeting/:id/presentation`)
+
+For projection on a big screen in the hall, ResiVote offers a dedicated **presentation view** at the route `/meeting/:id/presentation` (where `:id` is the meeting's identifier):
+
+![Presentation view for the projector](/screenshots/tenant-admin/desktop/meeting-presentation-view.png)
+*Projector view for the hall: large display of the current agenda item, the motion text and the live voting countdown.*
+
+### Benefits of projecting in the hall
+- **Focus on what matters:** no confidential internal notes or controls visible.
+- **Transparency:** as soon as the vote closes, the projector shows the official result (heads, value quotas, passed/rejected).
+
+---
+
+## 3. The agenda item workflow
+
+Each agenda item follows a structured process:
+
+<Steps>
+  1. **Present:** the item is made active in the hall and on the owners' devices. Discussion begins.
+  2. **Open the vote:** clicking **"Start vote"** opens the voting channel. A configurable timer (e.g. 60 seconds) starts.
+  3. **Watch progress:** the chair sees in real time how many votes have been cast (without revealing the result early).
+  4. **Close the vote:** voting ends, the quorum is checked and the official result recorded.
+  5. **Next item:** automatic switch to the next item of business.
+</Steps>

@@ -1,0 +1,53 @@
+---
+title: Check-in & attendance control
+description: Reception at the hall entrance, digital signature on the tablet, QR code scan and recording of representatives for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Check-in is the legal foundation of every meeting: only those properly registered as present or represented may vote and count for the quorum (Art. 712p Swiss Civil Code).
+
+---
+
+## 1. Mobile check-in desk on the tablet
+
+**Responsible role: `tenant_admin` or staff member (`staff`)**  
+*Device: tablet*
+
+At the hall entrance the property manager welcomes arriving owners with the tablet in check-in mode:
+
+![Tablet check-in with digital signature](/screenshots/tenant-admin/tablet/tablet-checkin-signature.png)
+*Tablet view for `tenant_admin`: list of owners with assigned units and a digital signature field for legally sound confirmation.*
+
+### Procedure at the entrance
+
+Check-in on the tablet works in two modes – depending on the check-in method chosen for the meeting:
+
+<Steps>
+  1. **Find the owner:** search by name, flat number or with the **camera QR scanner** directly from the QR code on the notice of meeting (email or covering letter sent by post). Without an internet connection, the tablet points to the name search automatically.
+  2. **Units, proxies & signature (two steps):** own units, proxies granted in advance and the signature field appear together. The owner signs with a finger or stylus – or the property manager checks them in straight from the list with **quick check-in**, without a signature.
+  3. **Entitled to vote in the hall at once:** the owner counts for the quorum immediately and can vote on their own smartphone with the voting code and QR code from the notice of meeting plus the 4-digit hall PIN – no user account and no separate voting card needed.
+</Steps>
+
+<Aside type="tip">
+  **Set up reception tablets without a staff login:** in the meeting details, tab **"Participants"** (card **"Tablets"**), set a 6-digit tablet PIN for each reception tablet and scan the setup QR code shown with the tablet. The device name is prefilled; the tablet can only access check-in for this meeting.
+</Aside>
+
+---
+
+## 2. Attendance and meeting overview on the tablet
+
+During check-in the property manager follows the growth in heads and value quotas in real time:
+
+![Meeting details and attendance on the tablet](/screenshots/tenant-admin/tablet/meeting-details-tablet.png)
+*Tablet view for `tenant_admin`: overview of units present and represented and whether the quorum is reached.*
+
+---
+
+## 3. Recording representatives on site
+
+If owners bring a written paper proxy to the entrance:
+- The property manager records the proxy in the check-in dialog in two clicks.
+- The system automatically transfers the voting weight of the represented unit to the proxy holder present.
+- Wrong entries and double votes are ruled out by the system.
+- If an owner leaves the meeting early, they can be checked out directly on the check-in tablet; their voting in the hall is then blocked and the quorum adjusted.

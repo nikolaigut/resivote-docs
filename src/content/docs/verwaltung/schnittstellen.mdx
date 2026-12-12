@@ -81,7 +81,7 @@ Die Nachricht enthält nur Kennungen (z. B. die ID der Versammlung). Das Drittsy
 
 ## 4. Zustellungen überwachen
 
-- Das **Zustellprotokoll** zeigt je Webhook die letzten Aufrufe mit Status. Eine gescheiterte Zustellung wird mit wachsendem Abstand bis zu 8 Mal wiederholt (von 1 Minute bis 24 Stunden) und landet danach als «gescheitert» in der Liste. Mit **Erneut senden** stossen Sie sie von Hand an.
+- Das **Zustellprotokoll** zeigt je Webhook die letzten Aufrufe mit Status. Eine gescheiterte Zustellung wird mit wachsendem Abstand bis zu 8 Mal wiederholt (von 1 Minute bis 24 Stunden) und landet danach als «Aufgegeben» in der Liste. Mit **Erneut senden** stossen Sie sie von Hand an.
 - Scheitert ein Webhook 20 Mal in Folge über mindestens 24 Stunden, **schaltet ResiVote ihn ab** und informiert die Mandanten-Admins per E-Mail. Nach der Behebung beim Empfänger schalten Sie ihn mit **Einschalten** wieder ein; wartende Zustellungen laufen dann weiter.
 - **Geheimnis erneuern** stellt ein neues Signatur-Geheimnis aus, etwa beim Wechsel des Drittsystems.
 

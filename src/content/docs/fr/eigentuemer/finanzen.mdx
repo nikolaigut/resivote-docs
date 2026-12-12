@@ -1,0 +1,71 @@
+---
+title: Cotisations et factures
+description: Factures d’acomptes, postes ouverts, rappels et décomptes individuels dans le portail, si votre administration gère les finances dans ResiVote.
+---
+
+import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Si votre administration tient la comptabilité de votre communauté dans ResiVote, vous trouvez dans le portail, sous **« Cotisations et factures »** (`/portal/finance`), tout ce que vous devez à la communauté ou ce qu’elle vous doit.
+
+<Aside type="note" title="Pas dans toutes les administrations">
+Cette entrée de menu n’existe que si votre administration utilise le module Finances. Si elle travaille avec Abacus, vous voyez votre relevé de compte sous [« Mon compte »](/eigentuemer/portal/#5-mein-konto-kontaktdaten-und-kontoauszug).
+</Aside>
+
+---
+
+## 1. Ce que vous voyez
+
+![Cotisations et factures dans le portail](/screenshots/owner/desktop/portal-finanzen.png)
+*Vue ordinateur pour `owner` : montant ouvert, acompte échu et facture en PDF.*
+
+<CardGrid>
+  <Card title="Postes ouverts" icon="list-format">
+    Vos acomptes, contributions spéciales et paiements complémentaires par unité, avec échéance, montant et état « ouvert » ou « payé ». Un avoir résultant d’un paiement excédentaire y figure également.
+  </Card>
+  <Card title="Factures" icon="document">
+    Chaque facture en PDF avec section de paiement QR pour payer dans l’e-banking ou l’application bancaire.
+  </Card>
+  <Card title="Rappels" icon="warning">
+    Si quelque chose est échu : numéro, unité, niveau, total et délai de paiement, avec PDF.
+  </Card>
+  <Card title="Décomptes individuels" icon="pencil">
+    Votre part des coûts de l’année, déduction faite de vos acomptes : paiement complémentaire ou avoir, avec PDF.
+  </Card>
+</CardGrid>
+
+Vous voyez les postes de **vos** unités. Si vous possédez une unité avec d’autres personnes, tous les copropriétaires voient les mêmes postes. Si vous avez vendu une unité, votre historique reste visible.
+
+---
+
+## 2. Payer les factures
+
+- **Payer avec la référence :** scannez le code QR ou reprenez exactement la référence. L’administration attribue alors votre paiement automatiquement, et le poste passe à « payé » après la prochaine réconciliation bancaire.
+- **Le bénéficiaire** est votre communauté avec son propre compte bancaire, pas l’administration.
+- **Payé trop ?** L’excédent est comptabilisé comme avoir et imputé sur le prochain acompte. La facture suivante indique « Avoir imputé » et « À payer ».
+- **Plusieurs acomptes à la fois :** certaines administrations envoient les acomptes d’une année dans un seul courrier avec plusieurs sections de paiement QR. Chaque section a sa propre échéance.
+
+La facture vous parvient aussi par e-mail si vous avez accepté les e-mails de l’administration, sinon par la poste. Elle figure toujours dans le portail.
+
+---
+
+## 3. Décompte individuel
+
+Après le bouclement annuel, vous recevez le décompte individuel : les coûts de l’année selon la clé de répartition (le plus souvent votre [quote-part](/eigentuemer/einheiten/)), vos versements au fonds de rénovation, déduction faite de vos acomptes payés.
+
+- **Brouillon :** de nombreuses administrations montrent déjà le décompte individuel avec la convocation à l’assemblée, marqué **« Brouillon »**. Il ne devient contraignant qu’une fois les comptes annuels approuvés par l’assemblée.
+- **Paiement complémentaire :** le décompte définitif comporte une section de paiement QR.
+- **Avoir :** selon la décision de l’administration, il est imputé sur le prochain acompte ou versé. Pour un versement, l’administration a besoin de votre IBAN ; communiquez-le-lui.
+
+Vous trouvez le budget et les comptes annuels eux-mêmes en annexe du point de l’ordre du jour de l’assemblée et, si l’administration les y dépose, sous [Documents et dossiers annuels](/eigentuemer/dokumente/).
+
+---
+
+## 4. Transfert de propriété
+
+Si vous achetez ou vendez une unité en cours d’année, les postes déjà échus restent à la charge de l’ancien propriétaire. Les acomptes échus après la date de référence vont aux nouveaux propriétaires. La manière dont les coûts de l’année sont répartis entre acheteur et vendeur (au prorata des jours ou entièrement à l’acheteur) est fixée par l’administration lors du transfert ; la compensation entre les parties est réglée par le contrat de vente.
+
+---
+
+<Aside type="tip" title="Une question sur un poste ?">
+Pour toute question sur une facture ou un rappel, adressez-vous directement à votre administration, p. ex. par un [ticket de service](/eigentuemer/tickets/). Indiquez le numéro de la facture ou du rappel.
+</Aside>

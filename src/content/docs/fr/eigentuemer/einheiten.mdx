@@ -1,0 +1,52 @@
+---
+title: Mes unités et quotes-parts
+description: Consulter ses appartements et places de parc, vérifier les quotes-parts (millièmes) et utiliser le glossaire de la PPE.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Dans la rubrique **« Mes unités »** du portail, vous voyez d’un coup d’œil toutes les unités qui vous sont attribuées (appartements, places de parc, ateliers) avec les données du registre foncier.
+
+---
+
+## 1. Unités et quotes-parts
+
+Pour chaque objet, le portail affiche :
+- **Désignation de l’unité :** p. ex. *appartement de 4,5 pièces, 2e étage à droite* ou *place de parc n° 12*.
+- **Quote-part :** votre part de l’immeuble entier en millièmes (p. ex. `45 / 1000`).
+- **Quote-part totale :** si vous possédez plusieurs unités dans le même immeuble, le portail additionne automatiquement votre poids de vote.
+
+---
+
+## 2. Personne principalement habilitée à voter (art. 712o CC)
+
+Si un appartement appartient à plusieurs personnes ensemble (p. ex. un couple ou une communauté héréditaire) :
+- Selon le droit suisse (**art. 712o CC**), une seule voix peut être exprimée par unité.
+- La personne désignée pour voter porte la mention **« Principal votant »** dans le portail.
+
+---
+
+## 3. Le glossaire de la PPE intégré
+
+Via l’icône d’information à côté de vos quotes-parts, vous ouvrez à tout moment le **glossaire de la PPE**. Il explique simplement les notions juridiques suisses (art. 712a–712t CC) :
+
+<CardGrid>
+  <Card title="Quote-part" icon="document">
+    La part en millièmes de votre unité dans l’immeuble entier. Elle détermine votre clé de répartition des frais et votre poids de vote pour les majorités qualifiées.
+  </Card>
+  <Card title="Voix par tête" icon="approve-check">
+    Chaque propriétaire dispose en principe d’une voix par tête, quel que soit le nombre d’appartements qu’il possède dans l’immeuble.
+  </Card>
+  <Card title="Majorité simple" icon="open-book">
+    La majorité des voix présentes ou représentées à l’assemblée (p. ex. pour le budget, les comptes annuels).
+  </Card>
+  <Card title="Majorité qualifiée" icon="star">
+    Plus de 50 % de oui des têtes présentes ou représentées et en même temps plus de 50 % de toutes les quotes-parts de l’immeuble (abstentions et absents comptent comme non).
+  </Card>
+  <Card title="Unanimité" icon="warning">
+    Accord de tous les propriétaires sans exception (p. ex. pour des travaux somptuaires selon l’art. 647e CC).
+  </Card>
+  <Card title="Fonds de rénovation" icon="setting">
+    Patrimoine commun épargné par la communauté pour de futures rénovations du toit, de la façade, de l’ascenseur ou du chauffage.
+  </Card>
+</CardGrid>

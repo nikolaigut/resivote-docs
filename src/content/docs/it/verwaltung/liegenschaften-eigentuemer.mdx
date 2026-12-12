@@ -1,0 +1,62 @@
+---
+title: Gestire immobili e anagrafica dei comproprietari
+description: Creare comunioni, strutturare le unità con le quote di valore e curare l’anagrafica dei comproprietari.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Dati di base precisi sono il fondamento di ogni decisione e di ogni conteggio corretti in ResiVote. Questa guida spiega alle amministrazioni (`tenant_admin`) come creare e curare immobili (comunioni), singole unità e conti dei comproprietari.
+
+---
+
+## 1. Gestire immobili / comunioni
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: computer*
+
+In **«Comunità»** (`/admin/communities`) l’amministrazione gestisce tutti gli immobili di cui si occupa:
+
+![Elenco degli immobili nell’area di amministrazione](/screenshots/tenant-admin/desktop/communities-list.png)
+*Vista computer per `tenant_admin`: panoramica di tutte le comunioni con numero di unità e di comproprietari.*
+
+### Configurazione dell’immobile
+- **Forma giuridica:** proprietà per piani (PPP) o comproprietà.
+- **Totale delle quote di valore:** di regola `1000 / 1000` (millesimi) o `10000 / 10000`.
+- **Modelli di diritto di voto:** ResiVote supporta cinque modelli di calcolo:
+  1. **Testa e valore:** standard della PPP svizzera (combinazione di voto pro capite e quota di comproprietà / quota di valore).
+  2. **Solo testa:** ogni comproprietario dispone di un solo voto, indipendentemente dal numero di unità o di quote.
+  3. **Oggetto e valore:** ogni unità (oggetto) conta come un voto, combinato con la rispettiva quota di valore.
+  4. **Solo oggetto:** ogni oggetto o unità dà diritto a un voto (p. es. comproprietà di un’autorimessa).
+  5. **Quote personalizzate:** quote di voto definite individualmente secondo un regolamento speciale.
+- **Particolarità del regolamento:** deroghe statutarie (p. es. quorum speciali o termini di convocazione diversi).
+
+---
+
+## 2. Unità e quote di valore
+
+Ogni immobile è composto da unità definite giuridicamente (appartamenti, superfici commerciali, posteggi in autorimessa, locali hobby):
+
+- **Numero dell’unità e numero catastale:** identificazione secondo il piano del registro fondiario.
+- **Quota di valore (quota di comproprietà):** definisce il peso economico (p. es. `45 / 1000`) per le chiavi di riparto e le maggioranze qualificate.
+- **Controllo della somma:** durante la convalida ResiVote verifica che il totale delle quote di valore non sia inferiore alla somma delle quote delle unità (`somma ≤ totale`). Non è richiesta una corrispondenza esatta, affinché gli immobili possano essere registrati anche gradualmente.
+
+---
+
+## 3. Anagrafica dei comproprietari e diritto di voto
+
+In **«Comproprietari»** (`/admin/owners`) l’amministrazione cura i dati dei comproprietari e invia gli inviti al portale:
+
+![Gestione dei comproprietari su computer](/screenshots/tenant-admin/desktop/owners-management.png)
+*Vista computer per `tenant_admin`: schedario completo dei comproprietari con indirizzi e-mail, indirizzi postali e unità assegnate.*
+
+### Consultabile su tablet
+Anche in viaggio o durante l’assemblea le amministrazioni hanno pieno accesso allo schedario dei comproprietari:
+
+![Elenco dei comproprietari su tablet](/screenshots/tenant-admin/tablet/owners-tablet.png)
+*Vista tablet per `tenant_admin`: panoramica rapida di tutti i comproprietari per la verifica sul posto.*
+
+### Proprietà comune e comunioni ereditarie
+Se un’unità appartiene a più persone in comune (p. es. coniugi, comunioni ereditarie o comproprietari):
+- Secondo l’**art. 712o CC**, il diritto di voto per un’unità può essere esercitato solo da **un rappresentante comune**.
+- Nel profilo del comproprietario l’amministrazione stabilisce quale persona è autorizzata come **titolare principale** (`is_primary_voter`).
+- Nel portale dei comproprietari questa persona è contrassegnata in modo trasparente con il badge «Titolare principale».

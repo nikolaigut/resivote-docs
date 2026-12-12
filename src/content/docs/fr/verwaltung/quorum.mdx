@@ -1,0 +1,60 @@
+---
+title: Quorum et majorités
+description: Règles légales de quorum, pondération des voix par tête et par quote-part, contrôle des décisions pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Déterminer exactement le quorum et les majorités requises est l’une des tâches les plus exigeantes de la présidence. ResiVote effectue ces calculs de manière entièrement automatique et infalsifiable, selon le Code civil suisse.
+
+---
+
+## 1. Quorum à l’ouverture (art. 712p CC)
+
+Avant que la présidence puisse aborder l’ordre du jour, ResiVote vérifie le quorum :
+
+```d2
+direction: right
+Présence: "Compter les têtes\nadditionner les quotes-parts"
+Contrôle: "≥ 50 % des propriétaires ?\nET ≥ 500/1000 quotes-parts ?"
+"Quorum atteint": "Ouvrir l’assemblée"
+"Quorum non atteint": "Aucune décision\npossible (art. 712p CC)"
+
+Présence -> Contrôle
+Contrôle -> "Quorum atteint": Oui
+Contrôle -> "Quorum non atteint": Non
+```
+
+### Les deux exigences légales :
+1. **Quorum des têtes :** au moins la moitié de tous les propriétaires d’étages doit être présente ou représentée (pour 10 propriétaires, au moins 5).
+2. **Quorum des quotes-parts :** les personnes présentes doivent représenter en même temps au moins la moitié de toutes les parts de copropriété (au moins `500 / 1000`).
+
+<Aside type="caution" title="Quorum non atteint">
+Si le quorum n’est pas atteint, l’assemblée ne peut prendre aucune décision valable (art. 712p al. 1 CC). Il faut alors convoquer formellement une nouvelle assemblée.
+</Aside>
+
+---
+
+## 2. Les cinq niveaux de majorité
+
+Lors de la configuration des points de l’ordre du jour, ResiVote propose cinq niveaux de majorité :
+
+### 1. Majorité simple (art. 712m al. 1 CC)
+- **Critère :** plus de oui que de non parmi les têtes présentes ou représentées (`oui > non`). Les abstentions ne sont pas prises en compte.
+- **Usage :** approbation des comptes annuels, décharge de l’administration, approbation du budget, élection des membres du comité.
+
+### 2. Majorité qualifiée (art. 647c / 647d CC)
+- **Critère :** oui de plus de 50 % des têtes présentes ou représentées et en même temps de plus de 50 % de toutes les quotes-parts de l’immeuble. Les abstentions et les absents comptent de fait comme non.
+- **Usage :** travaux de construction utiles (plus-value, assainissements énergétiques comme une installation photovoltaïque ou l’isolation de la façade), adoption ou modification du règlement.
+
+### 3. Majorité absolue
+- **Critère :** plus de la moitié (> 50 %) de toutes les voix exprimées par les propriétaires présents ou représentés. Contrairement à la majorité simple, les abstentions augmentent le nombre de voix requis.
+- **Usage :** procédures d’élection particulières ou exigences spécifiques du règlement.
+
+### 4. Unanimité (art. 647e CC)
+- **Critère :** accord de tous les propriétaires d’étages de la communauté sans exception (100 % des têtes et des quotes-parts).
+- **Usage :** travaux somptuaires (dépenses purement d’embellissement), changement d’affectation de l’immeuble, suppression de la propriété par étages.
+
+### 5. Personnalisée
+- **Critère :** seuils en pourcentage librement configurables pour les voix par tête et/ou les quotes-parts.
+- **Usage :** quorums spéciaux prévus dans le règlement de la communauté (p. ex. majorité des deux tiers des têtes ou 75 % des quotes-parts).

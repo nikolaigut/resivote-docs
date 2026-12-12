@@ -1,0 +1,78 @@
+---
+title: Lotissements et espaces de travail
+description: Gérer ensemble plusieurs communautés d’un lotissement : liste des lotissements, espace de travail de la communauté et du lotissement, dossiers et contrats communs.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Un **lotissement** regroupe plusieurs communautés qui vont ensemble : par exemple quatre communautés de PPE et la copropriété du garage souterrain sur le même terrain. Le lotissement n’a pas de données de base propres. C’est la vue commune sur ses communautés et l’endroit pour tout ce qui les concerne toutes.
+
+---
+
+## 1. Créer un lotissement et y rattacher des communautés
+
+**Rôle responsable : `tenant_admin` ou administrateur (`structure:manage`)**
+*Appareil : ordinateur*
+
+<Steps>
+1. Ouvrir **Lotissements** dans la barre latérale (domaine « Données de base ») (`/admin/developments`).
+2. Créer un **nouveau lotissement** avec nom et adresse.
+3. Rattacher des communautés : dans l’espace de travail du lotissement, sous **Communautés**, créer directement une nouvelle communauté, ou modifier une communauté existante et y choisir le lotissement (`masterdata:write` suffit pour cela). Une communauté appartient au plus à un lotissement.
+</Steps>
+
+La liste des lotissements indique sur chaque ligne le nombre de communautés actives et de leurs unités. La liste des communautés peut être classée par lotissement avec **« Grouper par lotissement »**. La recherche globale (Ctrl+K) trouve aussi les lotissements.
+
+<Aside type="note">
+Un lotissement qui contient des dossiers, des contrats ou des installations ne peut pas être supprimé. Retirez d’abord son contenu ou conservez le lotissement.
+</Aside>
+
+---
+
+## 2. Espaces de travail
+
+ResiVote organise le travail en **espaces de travail**. Chaque communauté et chaque lotissement en possède un. Le **sélecteur** en haut de la barre latérale permet de passer de « Toutes les communautés » (tout le mandant) à un lotissement ou à une communauté. Les espaces de travail utilisés récemment y sont proposés pour un choix rapide.
+
+| Espace de travail | Contenu |
+|---|---|
+| **Communauté** (`/admin/communities/:id`) | Accueil, données de base, unités et propriétaires, liens, coûts, documents, assemblées, tâches, tickets, demandes d’ordre du jour, communications, forum, contrats, technique et entretien, finances |
+| **Lotissement** (`/admin/developments/:id`) | Accueil, communautés, propriétaires et les mêmes domaines de travail pour toutes les communautés du lotissement |
+
+- La **page d’accueil** montre ce qu’il y a à faire maintenant : assemblées à venir avec l’état de la convocation, procès-verbaux avec délais, tickets ouverts, tâches, validations et échéances des contrats et des maintenances.
+- À côté des entrées de la barre latérale figurent des **compteurs** du travail en attente.
+- Les **actions rapides** (assemblée, tâche, ticket, communication, document, contrat) créent directement dans le contexte ; la communauté est déjà présélectionnée.
+- Ce que vous créez dans l’espace de travail d’une communauté appartient **uniquement à cette communauté**. Une communication à plusieurs communautés se rédige dans le lotissement ou au niveau du mandant.
+
+---
+
+## 3. Travailler dans le lotissement
+
+Dans l’espace de travail du lotissement, chaque liste affiche les entrées de **toutes ses communautés**. Chaque ligne indique sa communauté, et un filtre permet de se limiter à certaines communautés.
+
+- **Créer une assemblée :** toutes les communautés du lotissement sont présélectionnées (assemblée complexe) ; certaines peuvent être désélectionnées.
+- **Communication :** est envoyée à toutes les communautés du lotissement ou à une sélection.
+- **Tâche, ticket, sujet de forum, dossier, document :** appartiennent à exactement une communauté, que vous choisissez lors de la création.
+- La page d’accueil montre les **communautés avec leurs chiffres en attente** et celles qui sont actuellement bloquées par une assemblée en cours.
+
+<Aside type="tip" title="Collaborateurs avec un seul lotissement">
+Si une collaboratrice n’est attribuée qu’à des communautés d’un même lotissement, ResiVote ouvre directement l’espace de travail de ce lotissement après la connexion. Si elle ne voit qu’une partie des communautés, l’espace de travail le signale.
+</Aside>
+
+---
+
+## 4. Contenus communs du lotissement
+
+Certains éléments appartiennent à toutes les communautés d’un lotissement à la fois :
+
+| Contenu | Où le créer | Visible pour |
+|---|---|---|
+| **Dossiers et documents communs** (p. ex. règlement du site, plans des abords) | Espace de travail du lotissement › Documents, racine « Commun au lotissement » | Propriétaires de toutes les communautés du lotissement (dossiers publics) |
+| **Contrats du lotissement** (p. ex. conciergerie du site) | Espace de travail du lotissement › Contrats | dans chaque communauté comme « Hérité de … » |
+| **Installations et clés** du lotissement | Espace de travail du lotissement › Technique et entretien | dans chaque communauté comme « Hérité du lotissement » |
+
+Seules les personnes autorisées à gérer **toutes les communautés** du lotissement peuvent modifier les contenus communs. Celles qui n’en gèrent qu’une partie les voient en lecture seule. Si une communauté est ajoutée ou retirée, cela vaut immédiatement aussi pour les contenus communs.
+
+---
+
+## 5. Attribution des collaborateurs
+
+Sous **Paramètres › Équipe › Collaborateurs**, vous attribuez à une personne des communautés **ou des lotissements entiers**. Un lotissement comprend toujours ses communautés actuelles ; certaines peuvent être exclues avec une justification. Détails sur les rôles et les droits : [Administration et équipe](/verwaltung/administration/).

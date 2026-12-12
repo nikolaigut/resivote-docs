@@ -1,0 +1,47 @@
+---
+title: Gestione dei documenti e modelli
+description: Struttura delle cartelle, categorie, livelli di visibilità e modelli di documenti centralizzati per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+ResiVote offre un archivio di documenti cifrato e strutturato per tutti gli atti di un immobile – dai regolamenti e piani ai conteggi e ai modelli centralizzati.
+
+---
+
+## 1. Gestire gli atti dell’immobile
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: desktop*
+
+Alla voce **«Documenti»** (`/admin/documents`) l’amministrazione organizza tutti i file in una struttura gerarchica di cartelle:
+
+![Gestione dei documenti nell’area di amministrazione](/screenshots/tenant-admin/desktop/documents-admin.png)
+*Vista desktop per `tenant_admin`: struttura delle cartelle, categorie (regolamenti, conteggi, verbali) e caricamento.*
+
+### Categorie e livelli di visibilità
+- **Categorie:** verbale, convocazione, conto annuale, regolamento, comunicazione, modulo, altro.
+- **Visibilità:**
+  - *Pubblica:* visibile a tutti i comproprietari dell’immobile.
+  - *Limitata / personale:* visibile solo per determinate unità (p. es. conteggi individuali del riscaldamento).
+- **Cifratura:** tutti i file sono cifrati sia a riposo (at rest) sia durante la trasmissione (in transit).
+
+---
+
+## 2. Modelli di documenti
+
+Alla voce **«Modelli»** (`/admin/documents/templates`) l’amministrazione cura i modelli di testi e documenti ricorrenti:
+
+![Modelli di documenti nell’area di amministrazione](/screenshots/tenant-admin/desktop/document-templates.png)
+*Vista desktop per `tenant_admin`: gestione centrale di modelli standardizzati per convocazioni, procure e rapporti.*
+
+I modelli standard si applicano con un clic a nuove assemblee o comunioni, riducendo nettamente il lavoro di preparazione.
+
+---
+
+## 3. Estrazione di modelli con IA e importazione del regolamento
+
+Per trasferire in ResiVote gli atti esistenti e i documenti delle assemblee passate senza ridigitarli, sono disponibili assistenti d’importazione intelligenti:
+
+- **Estrazione IA da modelli e verbali:** caricando verbali o modelli di ordine del giorno precedenti (PDF/Word), l’IA ne analizza il contenuto e riprende automaticamente titoli delle trattande, testi delle decisioni e requisiti di quorum nel nuovo ordine del giorno.
+- **Importazione e analisi del regolamento:** caricando il regolamento della PPP, ResiVote riconosce particolarità statutarie come quorum speciali, modelli di diritto di voto specifici o termini diversi e le propone per la configurazione dell’immobile.

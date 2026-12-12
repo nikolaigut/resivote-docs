@@ -1,0 +1,42 @@
+---
+title: Tickets de service et signalement de dommages
+description: Signaler un défaut avec l’appareil photo du smartphone, suivre son statut et échanger directement avec la régie.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+La porte du garage souterrain ne fonctionne plus ou vous avez une question sur le décompte des charges ? Avec le **système de tickets** sous **« Tickets »** (`/portal/tickets`), vous adressez vos demandes directement à votre régie.
+
+---
+
+## 1. Créer un nouveau ticket sur le smartphone
+
+La saisie d’un défaut est optimisée pour le smartphone sur place :
+
+![Créer un ticket sur le smartphone](/screenshots/owner/mobile/portal-ticket-create-mobile.png)
+*Vue mobile pour `owner` : dialogue avec choix de la communauté, objet, catégorie, description et ajout de photos.*
+
+<Steps>
+  1. **Choisir la catégorie :** sélectionnez la catégorie adéquate (*Général*, *Demande*, *Avis de dommage*, *Changement de locataire*, *Réclamation*, *Accès* ou *Autre*).
+  2. **Décrire le problème :** brièvement et précisément.
+  3. **Joindre une photo :** photographiez le dommage sur place avec votre téléphone et ajoutez l’image au ticket.
+  4. **Envoyer :** l’administration est avertie immédiatement.
+</Steps>
+
+---
+
+## 2. Suivi du statut et historique sur la tablette
+
+Sur la tablette, vous voyez tout l’historique des échanges avec l’administration :
+
+![Détail d’un ticket sur la tablette](/screenshots/owner/tablet/portal-ticket-detail-tablet.png)
+*Vue tablette pour `owner` : détail d’un ticket avec historique des messages, questions de l’administration et champ de réponse.*
+
+### Les statuts
+- **Ouvert :** la demande est arrivée à l’administration et est en cours de traitement.
+- **Résolu :** la réparation est effectuée ou la demande a reçu une réponse.
+- **Fermé :** le dossier est archivé définitivement.
+
+<Aside type="note">
+Si votre administration travaille avec Abacus, votre ticket peut y être enregistré automatiquement comme tâche en suspens. Pour vous, rien ne change : vous continuez d’écrire ici dans le portail et vous y recevez aussi les réponses de l’administration.
+</Aside>

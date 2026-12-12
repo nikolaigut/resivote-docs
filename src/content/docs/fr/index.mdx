@@ -1,37 +1,49 @@
 ---
 title: Documentation ResiVote
-description: Documentation publique de ResiVote – des assemblées des propriétaires numériques, simples et sécurisées.
+description: Documentation publique et manuel d’utilisation de ResiVote – des assemblées des propriétaires numériques, simples et juridiquement sûres.
 template: splash
 hero:
-  tagline: Organisez des assemblées des propriétaires en toute simplicité, sécurité et conformité juridique.
+  tagline: Tenir les assemblées des propriétaires en ligne, simplement, en toute sécurité et conformément au Code civil suisse.
   actions:
-    - text: Comment fonctionne ResiVote
-      link: /guides/so-funktioniert/
+    - text: Manuel pour les administrations
+      link: /verwaltung/uebersicht/
       icon: right-arrow
-    - text: Page d'accueil
-      link: https://resivote.ch
+      variant: primary
+    - text: Manuel pour les propriétaires
+      link: /eigentuemer/portal/
+      icon: right-arrow
+    - text: Vers la démo en direct
+      link: https://demo.resivote.ch
       icon: external
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, Aside, LinkCard } from '@astrojs/starlight/components';
 import TopicRedirect from '../../../components/TopicRedirect.astro';
 
 <TopicRedirect />
 
-## Vue d'ensemble
+<Aside type="tip" title="Accès à la démo interactive">
+Vous pouvez essayer toutes les fonctions directement dans la démo en direct :
+- **URL de la démo :** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **Administration (`tenant_admin`) :** `demo.admin@resivote.ch` / `Demo-Admin2026` *(desktop et tablette)*
+- **Propriétaire (`owner`) :** `demo.owner1@resivote.ch` / `Demo-Owner12026` *(tablette et mobile)*
+- *(Deuxième propriétaire :* `demo.owner2@resivote.ch` / `Demo-Owner22026`*)*
+</Aside>
 
-<CardGrid stagger>
-	<Card title="Configuration rapide" icon="rocket">
-		En quelques étapes vers votre première assemblée des propriétaires numérique.
-	</Card>
-	<Card title="Conforme au droit" icon="open-book">
-		Tous les processus et documents importants sont documentés de manière vérifiable.
-	</Card>
-	<Card title="Convivial pour les participants" icon="laptop">
-		Les propriétaires peuvent participer via leur navigateur – sans logiciel supplémentaire.
-	</Card>
-	<Card title="Tout en vue" icon="setting">
-		Procès-verbaux, votes et résolutions centralisés en un seul endroit.
-	</Card>
+## Deux manuels distincts
+
+Choisissez votre domaine :
+
+<CardGrid>
+  <LinkCard
+    title="🏢 Manuel pour les administrations (tenant_admin)"
+    href="/verwaltung/uebersicht/"
+    description="Créer immeubles et unités, préparer les assemblées, piloter le cockpit en direct et le projecteur, check-in sur tablette, quorum selon le CC, procès-verbal, modèles, communications, tickets et, en option, les finances de la communauté."
+  />
+  <LinkCard
+    title="🏡 Manuel pour les propriétaires (owner)"
+    href="/eigentuemer/portal/"
+    description="Tableau de bord personnel, unités et quotes-parts, glossaire PPE, vote en salle par smartphone, gestion des procurations, archives des documents, contributions et factures, communications et tickets."
+  />
 </CardGrid>

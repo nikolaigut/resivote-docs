@@ -1,0 +1,93 @@
+---
+title: Administration, team & compliance
+description: Staff roles (property manager, assistant, accountant), task management, invoices, branding and audit trail (audit logs).
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Beyond running meetings, ResiVote offers comprehensive administration and compliance tools for the office. Here administrators (`tenant_admin`) manage team roles, tasks, branding and audit logs.
+
+---
+
+## 1. Staff & role model (`/admin/staff`)
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **“Staff”** (`/admin/staff`) the management or the main administrator manages all team members and their access rights:
+
+![Staff management in the admin area](/screenshots/tenant-admin/desktop/admin-staff.png)
+*Desktop view for `tenant_admin`: managing staff profiles, role assignments and responsible properties.*
+
+### Available staff roles
+
+ResiVote distinguishes fine-grained internal roles:
+
+1. **Administrator (`tenant_admin`):**
+   - Unrestricted full access to all communities, configurations, staff, branding and contracts.
+2. **Property Manager:**
+   - Responsible for the day-to-day management of assigned properties.
+   - Creates and chairs meetings, enters agenda items, moderates forums and manages property documents.
+3. **Assistant:**
+   - Supports day-to-day management.
+   - Runs check-in at the meeting room entrance, records tickets and maintains master data.
+4. **Accountant (`accountant`):**
+   - Access to financial data, cost allocation keys, property statements and invoices.
+   - With the [finance module](/verwaltung/finanzen/#3-rollen-und-freigaben): always reads and edits finances; “Approve finances” (four-eyes approval of supplier invoices and payment orders) via a switch in the staff profile.
+   - No administrative access to chairing meetings or security-related settings.
+
+---
+
+## 2. Task management (`/admin/tasks`)
+
+Under **“Tasks”** (`/admin/tasks`) the property manager collects all pending work across properties:
+
+![Task management in the admin area](/screenshots/tenant-admin/desktop/admin-tasks.png)
+*Desktop view for `tenant_admin`: central overview of all open, assigned and completed tasks with due dates.*
+
+- **Origin of tasks:** tasks are created manually, taken over from reported **service tickets** or result from **meeting resolutions** (implementation tasks).
+- **Assignment & due dates:** each task can be assigned to a responsible staff member (e.g. the property's manager) and given deadlines.
+- **Filters:** quickly switch by status (*Open*, *In progress*, *Done*), priority and property.
+
+---
+
+## 3. Invoice overview (`/admin/billing/invoices`)
+
+Under **“Invoices”** (`/admin/billing/invoices`) the property manager keeps track of all software and module costs:
+
+![Invoice overview in the admin area](/screenshots/tenant-admin/desktop/admin-billing.png)
+*Desktop view for `tenant_admin`: transparent invoicing, licence fees and PDF download for accounting.*
+
+- **Fee overview:** billing of ResiVote licences, platform fees and optional additional services per property or for the whole mandate.
+- **Invoice archive:** PDF download of all invoices for accounting.
+- **Payment status:** transparent overview of open and paid invoices.
+
+---
+
+## 4. Branding & portal personalisation (`/admin/settings/branding`)
+
+For a professional appearance, ResiVote can be adapted to the corporate design of the property management company:
+
+![Branding settings in the admin area](/screenshots/tenant-admin/desktop/admin-branding.png)
+*Desktop view for `tenant_admin`: uploading the company logo, primary colours and sender configuration.*
+
+- **Company logo:** your own logo appears prominently in the owner portal, in the email header and on all PDF printouts (invitations, voting cards, minutes).
+- **Colours:** primary and accent colours matching your corporate identity.
+- **Letterhead & sender details:** contact addresses, support numbers and signature texts for official notifications.
+
+---
+
+## 5. Audit logs & audit trail (`/admin/audit-logs`)
+
+As a legally binding platform for resolutions under the Swiss Civil Code, ResiVote guarantees maximum traceability:
+
+![Audit logs in the admin area](/screenshots/tenant-admin/desktop/admin-audit-logs.png)
+*Desktop view for `tenant_admin`: tamper-proof audit trail of all administrative and voting-related system events.*
+
+- **Immutable log:** under **“Audit logs”** (`/admin/audit-logs`) the system records every administrative and voting-related action with an exact timestamp.
+- **Recorded events:**
+  - changes to owner master data and value quotas;
+  - depositing or revoking proxies;
+  - manual agenda changes and approvals;
+  - check-in events and voting actions (while preserving ballot secrecy).
+- **Legal certainty in disputes:** if a resolution is challenged (Art. 712m para. 2 in conjunction with Art. 75 Swiss Civil Code), the audit log serves as court-proof evidence that the meeting and the votes were conducted properly.

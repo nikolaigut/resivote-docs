@@ -1,0 +1,62 @@
+---
+title: Conduzione dell’assemblea dal vivo
+description: Il cockpit dal vivo, la vista di presentazione per il proiettore, lo svolgimento delle trattande e la gestione delle votazioni per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Durante l’assemblea dei comproprietari la presidenza (`tenant_admin`) conduce la seduta dal **cockpit dal vivo**. ResiVote sincronizza in tempo reale tutti gli schermi (PC della presidenza, proiettore in sala e smartphone dei comproprietari).
+
+---
+
+## 1. Il cockpit dal vivo della presidenza
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: desktop (ufficio/leggio) o tablet*
+
+Il cockpit dal vivo dà alla presidenza il pieno controllo su trattande, tempi e votazioni:
+
+![Conduzione dell’assemblea dal vivo su desktop](/screenshots/tenant-admin/desktop/live-meeting-control.png)
+*Vista desktop per `tenant_admin`: svolgimento delle trattande, timer, voti in tempo reale, presenze e indicazione del quorum.*
+
+### Conduzione mobile sul tablet
+Se la presidenza sta al leggio o si muove in sala, l’intera seduta si gestisce comodamente dal tablet:
+
+![Conduzione dell’assemblea sul tablet](/screenshots/tenant-admin/tablet/meeting-control-tablet.png)
+*Vista tablet per `tenant_admin`: comandi compatti per avviare le votazioni, il timer e passare da una trattanda all’altra.*
+
+### Ripartizione dei ruoli nel team
+
+Per uno svolgimento senza intoppi, i collaboratori possono ricevere funzioni specifiche:
+
+- **Presidente (chair):** dirige la seduta, apre e chiude le trattande e abilita le votazioni nel cockpit.
+- **Vicepresidente (co-chair):** sostiene la presidenza, tiene d’occhio le richieste di parola e subentra in caso di ricusazione o per il voto di scarico.
+- **Verbalista:** redige parallelamente il verbale ufficiale, registra le modifiche alle proposte e annota gli interventi.
+- **Aiuto al check-in:** gestisce l’entrata in sala su tablet separati e registra i ritardatari e le procure cartacee dell’ultimo minuto, senza gravare sul leggio principale.
+
+---
+
+## 2. Vista proiettore e presentazione (`/meeting/:id/presentation`)
+
+Per la proiezione su grande schermo in sala, ResiVote offre una **vista di presentazione** dedicata alla route `/meeting/:id/presentation` (dove `:id` è l’identificativo dell’assemblea):
+
+![Vista di presentazione per il proiettore](/screenshots/tenant-admin/desktop/meeting-presentation-view.png)
+*Vista proiettore per la sala: visualizzazione in grande della trattanda corrente, del testo della proposta e del conto alla rovescia del voto.*
+
+### Vantaggi della proiezione in sala
+- **L’essenziale in primo piano:** nessuna nota interna confidenziale né comando visibile.
+- **Trasparenza:** appena chiusa la votazione, il proiettore mostra il risultato ufficiale (teste, quote di valore, accettata/respinta).
+
+---
+
+## 3. Lo svolgimento di una trattanda
+
+Ogni trattanda segue un processo strutturato:
+
+<Steps>
+  1. **Presentare:** la trattanda viene attivata in sala e sui dispositivi dei comproprietari. Inizia la discussione.
+  2. **Aprire la votazione:** con un clic su **«Avvia votazione»** si apre il canale di voto. Parte un timer configurabile (p. es. 60 secondi).
+  3. **Seguire l’avanzamento:** la presidenza vede in tempo reale quanti voti sono stati espressi (senza svelare anzitempo il risultato).
+  4. **Chiudere la votazione:** il voto viene chiuso, il quorum verificato e il risultato ufficiale registrato.
+  5. **Trattanda successiva:** passaggio automatico all’oggetto seguente.
+</Steps>

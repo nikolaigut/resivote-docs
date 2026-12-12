@@ -1,0 +1,29 @@
+---
+title: Moderazione del forum
+description: Sorvegliare il forum dei comproprietari, chiudere argomenti e regole di comportamento per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Il forum della comunione serve al dialogo tra vicini nella proprietà per piani. Questa guida mostra alle amministrazioni (`tenant_admin`) come moderare e strutturare le discussioni.
+
+---
+
+## 1. Cockpit di moderazione
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: desktop*
+
+Alla voce **«Forum»** (`/admin/forum`) l’amministrazione vede tutte le discussioni delle comunioni gestite:
+
+![Moderazione del forum nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-forum.png)
+*Vista desktop per `tenant_admin`: panoramica di moderazione, gestione dei messaggi e chiusura delle discussioni concluse.*
+
+---
+
+## 2. Strumenti di moderazione
+
+- **Fissare messaggi (`is_pinned`):** argomenti importanti o ricorrenti (p. es. discussioni sul regolamento della casa o preavvisi) possono essere fissati in cima alla panoramica del forum.
+- **Chiudere un argomento (`is_locked`):** se una questione è chiarita o ripresa come trattanda per l’assemblea, l’amministrazione chiude la discussione con un clic. I comproprietari possono ancora leggerla, ma non rispondere.
+- **Eliminare messaggi:** se un messaggio viola gravemente le regole di comportamento o contiene attacchi personali inammissibili, l’amministrazione può rimuoverlo.
+- **Scelta della comunione:** passaggio rapido tra i diversi immobili gestiti.

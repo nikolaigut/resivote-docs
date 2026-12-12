@@ -1,0 +1,54 @@
+---
+title: Minutes & AI assistance
+description: Live minute-taking, AI summaries, tamper-evident hash chain and archiving for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+The minutes of the meeting (Art. 712n Swiss Civil Code) are the legal record of all decisions and election results. ResiVote lets you take them in real time and secures the document so it can be audited.
+
+---
+
+## 1. Live minutes editor
+
+**Responsible role: `tenant_admin` or minute-taker**  
+*Device: desktop or tablet*
+
+While the meeting is running, the minute-taker records important discussions, statements and reasons directly in the editor of each agenda item:
+
+![Live minutes editor on desktop](/screenshots/tenant-admin/desktop/live-protocol-editor.png)
+*Desktop view for `tenant_admin`: structured editor that picks up voting results and notes automatically.*
+
+### Minutes on the tablet
+If the minute-taker sits next to the chair, the minutes can be taken entirely on a tablet:
+
+![Minutes on the tablet](/screenshots/tenant-admin/tablet/protocol-tablet.png)
+*Tablet view for `tenant_admin`: notes per agenda item, saved instantly.*
+
+---
+
+## 2. AI writing assistance
+
+ResiVote offers a specialised, privacy-compliant AI assistant for cleaning up the minutes:
+
+```d2
+direction: right
+"Gather context": "Agenda item, quorum,\nattendance & result"
+"Build prompt": "Swiss condominium law\n+ raw notes"
+"AI assistant": "Precise wording\nspelling correction"
+"Review": "Property manager approves\nthe text manually"
+
+"Gather context" -> "Build prompt" -> "AI assistant" -> "Review"
+```
+
+- **Legal condominium context:** the AI phrases decisions in precise legal language in line with Swiss practice.
+- **Full control:** every AI suggestion must be reviewed and confirmed manually by the minute-taker.
+
+---
+
+## 3. Tamper evidence & hash chain
+
+When the meeting is closed, ResiVote produces a tamper-evident PDF of the minutes:
+- **Cryptographic hash chain:** all decisions, voting shares and notes are hashed in a chain. Any later manipulation is immediately detectable.
+- **Audit trail:** timestamps of all submissions, check-ins and votes can be traced without gaps.
+- **Archive status:** once published, the minutes switch to read-only archive mode.

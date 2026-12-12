@@ -1,0 +1,71 @@
+---
+title: Contributi e fatture
+description: Fatture d’acconto, partite aperte, solleciti e conteggi individuali nel portale, se la vostra amministrazione gestisce le finanze in ResiVote.
+---
+
+import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Se la vostra amministrazione tiene la contabilità della vostra comunione in ResiVote, nel portale in **«Contributi e fatture»** (`/portal/finance`) trovate tutto ciò che dovete alla comunione o che essa vi deve.
+
+<Aside type="note" title="Non presso tutte le amministrazioni">
+Questa voce di menu esiste solo se la vostra amministrazione utilizza il modulo Finanze. Se lavora con Abacus, vedete il vostro estratto conto in [«Il mio account»](/eigentuemer/portal/#5-mein-konto-kontaktdaten-und-kontoauszug).
+</Aside>
+
+---
+
+## 1. Cosa vedete
+
+![Contributi e fatture nel portale](/screenshots/owner/desktop/portal-finanzen.png)
+*Vista computer per `owner`: importo aperto, rata d’acconto scaduta e fattura in PDF.*
+
+<CardGrid>
+  <Card title="Partite aperte" icon="list-format">
+    Le vostre rate d’acconto, contributi speciali e conguagli per unità, con scadenza, importo e stato «aperto» o «pagato». Vi figura anche un avere derivante da un pagamento in eccesso.
+  </Card>
+  <Card title="Fatture" icon="document">
+    Ogni fattura in PDF con sezione di pagamento QR per pagare nell’e-banking o nell’app bancaria.
+  </Card>
+  <Card title="Solleciti" icon="warning">
+    Se qualcosa è scaduto: numero, unità, livello, totale e termine di pagamento, con PDF.
+  </Card>
+  <Card title="Conteggi individuali" icon="pencil">
+    La vostra quota dei costi dell’anno, dedotti i vostri acconti: conguaglio o avere, con PDF.
+  </Card>
+</CardGrid>
+
+Vedete le partite delle **vostre** unità. Se possedete un’unità insieme ad altri, tutti i comproprietari vedono le stesse partite. Se avete venduto un’unità, il vostro storico resta visibile.
+
+---
+
+## 2. Pagare le fatture
+
+- **Pagare con il riferimento:** scansionate il codice QR o riprendete esattamente il riferimento. L’amministrazione attribuisce così automaticamente il vostro pagamento e la partita passa a «pagato» dopo la prossima riconciliazione bancaria.
+- **Il beneficiario** è la vostra comunione con il suo conto bancario, non l’amministrazione.
+- **Pagato troppo?** L’eccedenza viene registrata come avere e compensata con la rata successiva. La fattura successiva indica «Avere imputato» e «Da pagare».
+- **Più rate in una volta:** alcune amministrazioni inviano le rate di un anno in un’unica lettera con più sezioni di pagamento QR. Ogni sezione ha la propria scadenza.
+
+La fattura vi giunge anche per e-mail se avete accettato le e-mail dell’amministrazione, altrimenti per posta. Nel portale è sempre disponibile.
+
+---
+
+## 3. Conteggio individuale
+
+Dopo la chiusura annuale ricevete il conteggio individuale: i costi dell’anno secondo la chiave di riparto (di solito la vostra [quota di valore](/eigentuemer/einheiten/)), i vostri versamenti al fondo di rinnovazione, dedotti gli acconti pagati.
+
+- **Bozza:** molte amministrazioni mostrano il conteggio individuale già con la convocazione all’assemblea, contrassegnato come **«Bozza»**. Diventa vincolante solo dopo che l’assemblea ha approvato il conto annuale.
+- **Conguaglio:** il conteggio definitivo contiene una sezione di pagamento QR.
+- **Avere:** a seconda della decisione dell’amministrazione viene compensato con la prossima rata d’acconto o versato. Per un versamento l’amministrazione ha bisogno del vostro IBAN; comunicateglielo.
+
+Preventivo e conto annuale li trovate come allegato alla trattanda dell’assemblea e, se l’amministrazione li deposita, in [Documenti e atti annuali](/eigentuemer/dokumente/).
+
+---
+
+## 4. Trapasso di proprietà
+
+Se comprate o vendete un’unità nel corso dell’anno, le partite già scadute restano a carico del precedente proprietario. Le rate che scadono dopo la data di riferimento vanno ai nuovi proprietari. Come i costi dell’anno vengono ripartiti tra acquirente e venditore (pro rata temporis o interamente all’acquirente) lo stabilisce l’amministrazione al momento del trapasso; il conguaglio tra le parti è regolato dal contratto di compravendita.
+
+---
+
+<Aside type="tip" title="Domande su una partita?">
+Per domande su una fattura o un sollecito rivolgetevi direttamente alla vostra amministrazione, p. es. tramite un [ticket di servizio](/eigentuemer/tickets/). Indicate il numero della fattura o del sollecito.
+</Aside>
