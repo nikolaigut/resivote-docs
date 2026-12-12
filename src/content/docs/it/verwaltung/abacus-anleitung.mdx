@@ -1,0 +1,368 @@
+---
+title: Collegamento Abacus passo dopo passo
+description: Guida illustrata all’interfaccia ResiVote ↔ Abacus: configurazione in Abacus (utente di servizio, AbaConnect, Y11) e in ResiVote (procedura guidata in cinque passi, prima sincronizzazione), con schermate annotate a ogni passo.
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Questa guida vi accompagna nell’intera configurazione: prima in Abacus, poi in ResiVote. Ogni passo ha una schermata. **I numeri rossi nell’immagine corrispondono all’elenco numerato sottostante**: lì è indicato cosa cliccare, inserire o verificare.
+
+Cosa fa il collegamento, chi gestisce quali dati e come funziona nella quotidianità è descritto in [Configurare e usare il collegamento Abacus](/verwaltung/abacus/).
+
+<Aside type="note" title="Sulle immagini">
+Tutte le immagini sono vere schermate. La parte A mostra il **server di test pubblico di Abacus** (versione 2026, mandante demo 7777) con la PPP di test 100900 «Musterstrasse 1, 8000 Zürich»; immobile, oggetti, quote di valore e contratti sono stati creati con dati fittizi. La parte B mostra ResiVote, collegato dal vivo proprio a questo server di test. Il nome dell’utente di test Abacus e il Client-Secret sono oscurati. Le interfacce di Abacus e ResiVote compaiono in tedesco nelle schermate.
+
+I programmi di sistema Q910 e Q981 non sono accessibili sul server di test. Cosa fare lì nella vostra installazione è indicato ogni volta nella nota **«Nella vostra installazione Abacus»**.
+</Aside>
+
+**Prima di iniziare**
+
+- Abacus dalla versione 2024 con AbaImmo, per le quote di valore con l’opzione **AbaConnect**.
+- Il mandante è abilitato per l’**API Abacus** (Q910 o Q926; sul server di test è già così).
+- Abacus è raggiungibile tramite un **indirizzo https** pubblico. ResiVote rifiuta gli indirizzi interni, a meno che il gestore non li abbia autorizzati per un’installazione on-premises.
+- In ResiVote un account di **amministratore del mandante** (`tenant_admin`). Gli account dei collaboratori non vedono la pagina Abacus.
+
+---
+
+## Parte A – Configurazione in Abacus
+
+**Competenza:** amministratore Abacus (A1–A3, A8–A10) e gestione (A4–A7).
+**Risultato:** un utente di servizio per l’API, un utente AbaConnect per le quote di valore e dati di base che ResiVote può leggere in modo univoco.
+
+### A1 · Creare l’utente AbaConnect
+
+Solo l’interfaccia AbaConnect fornisce le quote di valore, e richiede un utente Abacus con password. Sul server di test lo create alla pagina `/createuser`; i dati di accesso arrivano per e-mail.
+
+![Abacus Test Server Information: modulo per un utente di test con otto campi annotati](/screenshots/abacus-anleitung/ac1-createuser.webp)
+*Server di test Abacus, pagina «Test Server Information» (valori d’esempio, non inviati).*
+
+1. **Inserire:** nome e cognome.
+2. **Inserire:** nome utente desiderato senza spazi né caratteri speciali. Abacus vi antepone nome e cognome (p. es. `Max_Musterresivote_wq`); il nome definitivo è indicato nell’e-mail di conferma.
+3. **Inserire:** indirizzo e-mail per i dati di accesso.
+4. **Inserire:** telefono o cellulare (uno dei due è obbligatorio).
+5. **Inserire:** ditta.
+6. **Spuntare:** almeno **immo** (immobili), più **adre** (indirizzi) e **debi** (debitori).
+7. **Inserire:** password di almeno 10 caratteri con maiuscole, minuscole e una cifra.
+8. **Cliccare:** **Create User**. Nome utente, password e mandante 7777 arrivano per e-mail.
+
+<Aside type="tip" title="Nella vostra installazione Abacus">
+Create questo utente nella gestione utenti (Q981): password propria senza scadenza obbligatoria, accesso al mandante, diritto sui servizi web AbaConnect degli immobili. L’opzione AbaConnect deve essere concessa in licenza.
+</Aside>
+
+### A2 · Ottenere Client-ID e Client-Secret dell’utente di servizio
+
+Per l’API REST, ResiVote si autentica con un utente di servizio (OAuth Client Credentials). Sul server di test è già configurato; i suoi dati di accesso compaiono sulla stessa pagina dopo un doppio clic sul logo.
+
+![Intestazione della pagina Test Server Information con il logo Abacus annotato](/screenshots/abacus-anleitung/ac2b-logo.webp)
+*Doppio clic sul logo.*
+
+1. **Doppio clic:** sul logo Abacus in alto a sinistra.
+
+![Service User details con ClientId e ClientSecret oscurato](/screenshots/abacus-anleitung/ac2-service-user.webp)
+*In fondo alla pagina: «Service User details» (segreto oscurato per questa guida).*
+
+2. **Copiare:** **ClientId** e **ClientSecret** tramite le icone di copia nel gestore di password.
+
+<Aside type="tip" title="Nella vostra installazione Abacus">
+L’utente di servizio si crea nel programma **Q910** come «Abacus API-Verbindung», modalità di accesso **indipendente dall’utente**. Lì scegliete il mandante e gli scope: immobili in lettura e scrittura (`abacus.entity.realestate.readwrite`), indirizzi in lettura e scrittura, debitori in lettura, facoltativamente pendenze (`abacus.entity.issue.readwrite`). Abacus mostra il segreto una sola volta; il collegamento deve essere approvato entro 21 giorni e attivato nella panoramica.
+</Aside>
+
+### A3 · Accedere alla versione browser di Abacus
+
+Per verificare i dati di base accedete con l’utente di A1 (server di test: `/portal/abacus/menu`).
+
+![Abacus ERP Login con i campi User Name e Password e il pulsante Login](/screenshots/abacus-anleitung/ac3-login.webp)
+*Accesso alla versione browser.*
+
+1. **Inserire:** nome utente indicato nell’e-mail di conferma.
+2. **Inserire:** password.
+3. **Cliccare:** **Login**. Il menu si apre nel mandante 7777.
+
+### A4 · Aprire l’immobile in Y11
+
+I passi da A5 ad A9 si svolgono nel programma **Y11 Immobilienstamm** (anagrafica immobili).
+
+![Menu Abacus: campo di ricerca con Y11 e risultato Y11 Immobilienstamm annotato](/screenshots/abacus-anleitung/ac4-search.webp)
+*Ricerca del programma nel menu Abacus (nome dell’utente oscurato).*
+
+1. **Inserire:** `Y11` nel campo di ricerca in alto.
+2. **Cliccare:** **Y11 Immobilienstamm**.
+
+![Ricerca immobili: pulsante Alle e riga 100900 Musterstrasse 1, tipo STWEG annotati](/screenshots/abacus-anleitung/ac5-pick.webp)
+*Ricerca immobili in Y11.*
+
+1. **Cliccare:** **Alle** (tutti), affinché compaiano anche gli immobili appena creati.
+2. **Doppio clic:** sull’immobile della comunità, qui **100900**. Nella colonna «Typ» è già indicato STWEG (PPP).
+
+### A5 · Gestire l’immobile come PPP
+
+ResiVote riprende solo immobili di tipo **STWEG** (PPP). Via e NPA servono, alla prima sincronizzazione, a riconoscere una comunità che esiste già in ResiVote; viene allora collegata invece di essere creata due volte.
+
+![Y11, scheda Stammdaten: contrassegno STWEG, via e località, campo Typ con valore STWEG annotati](/screenshots/abacus-anleitung/ac6-typ.webp)
+*Y11, scheda «Stammdaten» (dati di base), sezione «Immobilieneinstellungen» (impostazioni dell’immobile).*
+
+1. **Verificare:** il contrassegno **STWEG** accanto alla denominazione.
+2. **Verificare:** via e località. Devono corrispondere all’indirizzo della comunità in ResiVote, se vi esiste già.
+3. **Scegliere:** in «Immobilieneinstellungen», nel campo **Typ**, la voce **STWEG**, poi salvare in alto con l’icona del dischetto. Sotto si trovano anche «Kopfstimme» (voto pro capite, qui «Anzahl Objektstimmen») e «Vorlage der Versammlung» (modello di assemblea).
+
+### A6 · Registrare la quota di valore come chiave di ripartizione
+
+Abacus gestisce la quota di valore come chiave di ripartizione. La chiave deve essere assegnata all’immobile e contrassegnata come **Wertquote** (quota di valore); per ogni oggetto vale un valore a partire da una data. Per l’assemblea ResiVote prende il valore più recente valido alla data di riferimento.
+
+![Y11, scheda Schlüsselwerte: riga 1 WQ Wertquote con contrassegno Wertquote e valore 1'000, pulsante Hinzufügen](/screenshots/abacus-anleitung/ac7-keys.webp)
+*Y11, immobile, scheda «Schlüsselwerte» (valori delle chiavi).*
+
+1. **Cliccare:** la scheda **Schlüsselwerte** dell’immobile.
+2. **Verificare:** riga **WQ Wertquote** con la spunta nella colonna **Wertquote**; «Aktueller Wert» (valore attuale) è la somma di tutti gli oggetti (qui 1’000).
+3. **Se la chiave manca:** cliccare **Hinzufügen** (aggiungi), scegliere «1. Wertquote» e salvare.
+
+![Y11, oggetto 1, scheda Schlüsselübersicht: quota di valore 350 al 01.01.2026 con selezione della data e pulsanti](/screenshots/abacus-anleitung/ac8-object-key.webp)
+*Y11, oggetto 1 (appartamento di 4,5 locali), scheda «Schlüsselübersicht» (panoramica delle chiavi).*
+
+1. **Cliccare:** nell’oggetto la scheda **Schlüsselübersicht**. Gli oggetti si aprono nella scheda «Übersicht» (panoramica) tramite il numero dell’oggetto o a destra nella navigazione.
+2. **Verificare:** il valore della quota di valore di questo oggetto (qui 350 al 01.01.2026).
+3. **Modificare:** con **+** creare un nuovo valore a partire da una data, correggere con la matita. Così la cronologia resta e ResiVote legge il valore valido alla data di riferimento.
+
+### A7 · Verificare i contratti di proprietà
+
+Ogni unità ha un contratto d’oggetto attivo del tipo di contratto **STWEG**. I partner contrattuali sono i proprietari; in caso di comproprietà figurano tutti nello stesso contratto. Aprite un contratto nella scheda «Übersicht» tramite il numero nella colonna «Vertrag» (contratto).
+
+![Y11, contratto d’oggetto 34: tipo di contratto STWEG, stato Aktiv, due partner contrattuali](/screenshots/abacus-anleitung/ac9-contract.webp)
+*Y11, contratto d’oggetto 34 con due comproprietari (dati fittizi).*
+
+1. **Verificare:** **Vertragsart STWEG** (tipo di contratto PPP). Il numero che segue varia secondo il mandante (`5` nel mandante demo); ResiVote lo propone in B5.
+2. **Verificare:** stato **Aktiv**. Solo i contratti attivi valgono come proprietà in ResiVote.
+3. **Verificare:** in **Vertragspartner** (partner contrattuali) tutti i proprietari, con indirizzo e-mail (per l’invito al portale).
+
+Il n. del registro fondiario e il numero dell’appartamento sull’oggetto aiutano ResiVote a collegare le unità esistenti invece di crearne di nuove.
+
+### A8 · Assegnare la contabilità
+
+ResiVote crea assemblee in Abacus. Ciò è possibile solo se l’immobile è assegnato a una contabilità (centro di costo).
+
+![Y11, scheda Buchhaltung: contabilità assegnata, centro di costo 100900](/screenshots/abacus-anleitung/ac10-accounting.webp)
+*Y11, scheda «Buchhaltung» (contabilità).*
+
+1. **Cliccare:** la scheda **Buchhaltung**.
+2. **Verificare:** «Buchhaltung zugewiesen» (contabilità assegnata) con centro di costo. Se compare «Diese Immobilie ist keiner Kostenstelle zugewiesen» (questo immobile non è assegnato ad alcun centro di costo), cliccare **Buchhaltung zuweisen** e salvare.
+
+Per un’assemblea **ordinaria** Abacus richiede inoltre un esercizio; per una straordinaria non serve.
+
+### A9 · Verificare gli archivi del dossier
+
+ResiVote preleva conto annuale e preventivo dal dossier dell’immobile e archivia convocazione e verbale nel dossier dell’assemblea. L’assegnazione per tipo di documento la definite in B6; qui verificate solo che gli archivi esistano.
+
+![Y11, area Dossier dell’immobile 100900 con l’archivio Immobilien](/screenshots/abacus-anleitung/ac11-dossier.webp)
+*Y11, dossier dell’immobile.*
+
+1. **Cliccare:** **Dossier** a sinistra.
+2. **Verificare:** l’archivio dell’immobile (qui «Immobilien»). Cartelle come «Jahresrechnung» o «Protokolle» sono facoltative.
+
+<Aside type="caution">
+Se un archivio viene in seguito eliminato o rinominato, Abacus rifiuta il caricamento. Il verbale resta allora in coda in ResiVote finché l’archivio non viene scelto di nuovo in B6.
+</Aside>
+
+### A10 · Trasmettere i dati di accesso a ResiVote
+
+L’amministratore del mandante ha bisogno di questi sei dati per la parte B. Trasmettete segreto e password tramite un gestore di password o un canale separato, non in chiaro per e-mail.
+
+| Dato | Server di test |
+|---|---|
+| Indirizzo Abacus | `https://entity-api1-6.demo.abacus.ch` |
+| Mandante | `7777` |
+| Client-ID | da A2 |
+| Client-Secret | da A2 (gestore di password) |
+| Utente AbaConnect | dall’e-mail di conferma di A1 |
+| Password AbaConnect | da A1 (gestore di password) |
+
+---
+
+## Parte B – Configurazione in ResiVote
+
+**Ruolo competente: `tenant_admin`**
+*Dispositivo: computer*
+
+La procedura guidata conduce attraverso **Accesso, Rilevare, Archivi, Prova e Attivare**. Fino all’attivazione ResiVote non scrive nulla, né da sé né in Abacus.
+
+### B1 · Aprire la pagina Abacus
+
+![Panoramica ResiVote, nella navigazione sotto Amministrazione la voce Abacus è annotata](/screenshots/abacus-anleitung/r01-nav.webp)
+*Vista computer per `tenant_admin`: panoramica dopo l’accesso.*
+
+1. **Cliccare:** **Amministrazione › Abacus** nella navigazione a sinistra (`/admin/settings/abacus`). La pagina si apre con il modulo «Configurare il collegamento».
+
+### B2 · Inserire i dati di accesso
+
+Inserite i valori di A10. Segreto e password vengono salvati cifrati per mandante e non vengono mai più mostrati.
+
+![Modulo Configurare il collegamento con i valori del server di test Abacus e sette campi annotati](/screenshots/abacus-anleitung/r02-form.webp)
+*Modulo «Configurare il collegamento».*
+
+1. **Inserire:** designazione, a scelta, p. es. `Abacus Demo`.
+2. **Inserire:** indirizzo Abacus, solo `https://` e host, senza percorso (server di test: `https://entity-api1-6.demo.abacus.ch`).
+3. **Inserire:** mandante, sul server di test `7777`.
+4. **Inserire:** Client-ID da A2.
+5. **Inserire:** Client-Secret da A2.
+6. **Inserire:** utente AbaConnect da A1 (facoltativo, necessario per le quote di valore; oscurato nell’immagine).
+7. **Inserire:** password AbaConnect.
+
+### B3 · Verificare e salvare il collegamento
+
+La verifica interroga Abacus solo in lettura e non salva nulla. Salvate solo quando è verde.
+
+![Messaggio verde: collegamento riuscito, una comunione di PPP trovata, AbaConnect funziona](/screenshots/abacus-anleitung/r03-test.webp)
+*Verifica del collegamento riuscita con il server di test Abacus.*
+
+1. **Cliccare:** **Verifica collegamento**.
+2. **Verificare:** il messaggio che il collegamento è riuscito, che è stata trovata 1 comunione di PPP e che AbaConnect (quote di valore) funziona. In caso di errore vedi [Messaggi frequenti](#häufige-meldungen).
+3. **Cliccare:** **Salvare il collegamento**.
+
+### B4 · Verificare il collegamento (Rilevare)
+
+Dopo il salvataggio compare la scheda di stato con i cinque passi. Il collegamento è ancora **inattivo**; «Attiva» resta bloccato finché il tipo di contratto non è definito.
+
+![Scheda di stato Abacus Demo, inattiva, passo 1 Accesso completato, pulsante Verificare il collegamento annotato](/screenshots/abacus-anleitung/r04-saved.webp)
+*Scheda di stato dopo il salvataggio.*
+
+1. **Verificare:** il passo «1. Accesso» ha la spunta.
+2. **Cliccare:** **Verificare il collegamento**. ResiVote legge immobili, contratti e quote di valore, ma non crea nulla.
+
+### B5 · Verificare il rilevamento e adottare il tipo di contratto
+
+![Scheda Trovato in Abacus: 100900 Musterstrasse 1, 8000 Zürich, 4 unità, 4 contratti, somma delle quote di valore 1000 per mille, proposta tipo di contratto 5](/screenshots/abacus-anleitung/r05-detect.webp)
+*Risultato del rilevamento.*
+
+1. **Verificare:** immobile, numero di unità e contratti, **somma delle quote di valore** (qui 1’000 ‰) e «Senza e-mail» (proprietari che non possono ricevere un invito al portale).
+2. **Cliccare:** **Adotta** per la proposta «Tipo di contratto PPP».
+
+![Scheda di stato: passo 2 Rilevare completato, tipo di contratto PPP 5](/screenshots/abacus-anleitung/r06-contract.webp)
+*Scheda di stato dopo l’adozione.*
+
+1. **Verificare:** il passo «2. Rilevare» ha la spunta.
+2. **Verificare:** accanto a «Tipo di contratto PPP» figura il numero adottato.
+
+<Aside type="tip">
+Se compare un avviso giallo come «nessuna chiave di ripartizione con „Wertquote“ assegnata», manca A6. Se la somma diverge, correggere i valori degli oggetti in Abacus e verificare di nuovo.
+</Aside>
+
+### B6 · Assegnare gli archivi
+
+Per ogni tipo di documento stabilite da quale archivio Abacus ResiVote preleva i documenti o dove li archivia. Se per dossier c’è un solo archivio, è preselezionato.
+
+![Scheda Archivi: dossier Immobile, archivio Standard, nessuna cartella, nome file Jahresrechnung annotati](/screenshots/abacus-anleitung/r07-storages.webp)
+*Scheda «Archivi».*
+
+1. **Cliccare:** **Caricare gli archivi da Abacus**, affinché gli elenchi di scelta siano compilati.
+2. **Scegliere:** il dossier per i documenti in entrata: **Immobile** o **Assemblea**. Verbale e convocazione vanno sempre nel dossier dell’assemblea.
+3. **Scegliere:** l’archivio (nel mandante demo si chiama «Standard»).
+4. **Scegliere:** la cartella, se l’archivio ne ha (facoltativo; nel mandante demo nessuna, quindi «nessuna cartella»).
+5. **Inserire:** «Il nome contiene», p. es. `Jahresrechnung`. Vengono proposti solo i file corrispondenti (facoltativo).
+6. **Scegliere:** l’archivio per il verbale nel dossier dell’assemblea. ResiVote lo archivia come `Protokoll_<Datum>_<Hash>.pdf`. Compilare allo stesso modo le altre righe.
+
+### B7 · Salvare e verificare gli archivi
+
+![Archivi salvati, la verifica indica archivio trovato per tutti e cinque i tipi di documento](/screenshots/abacus-anleitung/r08-storages-saved.webp)
+*Archivi salvati e verificati.*
+
+1. **Cliccare:** **Salvare gli archivi**. In cima alla pagina compare una conferma.
+2. **Cliccare:** **Verificare gli archivi**. La verifica si limita a leggere.
+3. **Verificare:** ogni tipo di documento indica che l’archivio è stato trovato. Rosso significa: l’archivio non esiste in Abacus (A9).
+
+### B8 · Prova
+
+La prova mostra cosa la sincronizzazione creerebbe, collegherebbe, modificherebbe o terminerebbe. Non scrive nulla.
+
+![Scheda di stato: pulsante Prova, passo 4 Prova completato e pulsante Attiva annotati](/screenshots/abacus-anleitung/r10-before-enable.webp)
+*Scheda di stato dopo la prova.*
+
+1. **Cliccare:** **Prova**.
+2. **Verificare:** il passo «4. Prova» ha la spunta.
+3. **Proseguire** con **Attiva** (B9) se il risultato è corretto.
+
+![Cronologia: prova riuscita, comunità nuove 1, proprietari nuovi 4, proprietà nuove 5, unità nuove 4](/screenshots/abacus-anleitung/r09-dryrun.webp)
+*Risultato nella cronologia (più in basso nella pagina).*
+
+1. **Verificare:** il riepilogo, p. es. «Comunità nuove: 1 · Proprietari nuovi: 4 · Proprietà nuove: 5 · Unità nuove: 4». Tramite «Mostra i record modificati» vedete ogni record singolarmente.
+
+<Aside type="tip" title="ResiVote già in uso?">
+La prova dovrebbe allora mostrare «collegato» invece di «nuovo». Se indica «nuovo», non corrispondono via e NPA (comunità), n. del registro fondiario o dell’unità (unità) o e-mail (proprietario). In caso di ambiguità ResiVote crea un nuovo record invece di tirare a indovinare.
+</Aside>
+
+### B9 · Attivare
+
+Con l’attivazione parte la sincronizzazione automatica ogni 15 minuti, più un passaggio notturno come rete di sicurezza.
+
+![Scheda di stato: stato Attiva, tutti e cinque i passi completati, pulsante Sincronizzare ora annotato](/screenshots/abacus-anleitung/r11-enabled.webp)
+*Collegamento attivo.*
+
+1. **Verificare:** stato **Attiva**; il pulsante in alto a destra ora si chiama «Disattiva».
+2. **Verificare:** tutti e cinque i passi hanno la spunta.
+3. **Proseguire** con **Sincronizzare ora** (B10), per non attendere il primo passaggio automatico.
+
+### B10 · Avviare la prima sincronizzazione
+
+Nella scheda di stato cliccate **Sincronizzare ora** (numero 3 nell’immagine di B9). Il risultato compare nella cronologia.
+
+![Cronologia: sincronizzazione riuscita con elenco espanso: comunità, quattro unità, quattro proprietari e cinque rapporti di proprietà dai contratti Abacus da 33 a 36](/screenshots/abacus-anleitung/r14-sync.webp)
+*Cronologia con la prima sincronizzazione espansa.*
+
+1. **Verificare:** la voce «Sincronizzazione» con stato «Riuscita». «Mostra i record modificati» elenca ogni comunità, unità, proprietario e proprietà con il numero di contratto Abacus e la validità.
+
+<Aside type="caution">
+Se una sincronizzazione dovesse terminare molti rapporti di proprietà in una volta (p. es. mandante sbagliato o diritti mancanti), ResiVote si ferma e richiede una conferma esplicita. Verificate allora prima la prova.
+</Aside>
+
+### B11 · Controllare il risultato nei dati di base
+
+Aprite **Dati di base › Comunità**. I record provenienti da Abacus portano l’indicazione «Da Abacus» con l’ora.
+
+![Elenco delle comunità: nuova riga STWEG Musterstrasse 1, 8000 Zürich con indicazione Da Abacus](/screenshots/abacus-anleitung/r15-communities.webp)
+*Comunità dopo la prima sincronizzazione.*
+
+1. **Verificare:** la nuova riga «STWEG Musterstrasse 1, 8000 Zürich» con 4 unità e quota di valore 1’000. Il nome lo potete adattare liberamente in ResiVote.
+2. **Verificare:** l’indicazione «Da Abacus» sulla comunità.
+
+![Comunità, scheda Unità e proprietari: indicazione Da Abacus, nota sulla sovranità dei dati, colonna Quota di valore con 350, 300, 250 e 100](/screenshots/abacus-anleitung/r16-community.webp)
+*Comunità, scheda «Unità e proprietari».*
+
+1. **Verificare:** l’indicazione «Da Abacus» nell’intestazione della comunità (anche su unità e proprietari).
+2. **Leggere:** unità, quote di valore e proprietari li gestisce Abacus. Le modifiche in questa tabella vengono sovrascritte dalla sincronizzazione successiva; i trapassi li registrate in Abacus.
+3. **Verificare:** le quote di valore per unità da AbaConnect (350 / 300 / 250 / 100).
+
+### B12 · Inviti al portale e pendenze (facoltativo)
+
+Entrambe le schede si trovano nella pagina Abacus sotto la scheda di stato.
+
+![Scheda Accesso al portale per i proprietari da Abacus con casella di controllo](/screenshots/abacus-anleitung/r12-portal.webp)
+*Accesso al portale per i proprietari da Abacus.*
+
+1. **Spuntare:** **Invitare automaticamente al portale i nuovi proprietari da Abacus**. I proprietari già ripresi senza accesso li invitate con «… invita ora».
+
+![Scheda Richieste come pendenze Abacus con casella di controllo](/screenshots/abacus-anleitung/r13-tickets.webp)
+*Richieste come pendenze Abacus.*
+
+1. **Spuntare:** **Trasmettere ad Abacus le richieste del portale come pendenze**, poi scegliere il modello. Requisito: il diritto sulle pendenze per l’utente di servizio (A2). Dettagli: [Richieste del portale come pendenze Abacus](/verwaltung/abacus/#5a-portal-anfragen-als-abacus-pendenz).
+
+---
+
+## Messaggi frequenti
+
+| Messaggio o osservazione | Causa e soluzione |
+|---|---|
+| «base_url deve essere un indirizzo https senza percorso» | Inserire solo `https://host`, senza `/portal` o simili. |
+| «L’indirizzo Abacus punta a una rete interna e non è ammesso» | Rendere Abacus raggiungibile tramite un indirizzo https pubblico. Se ResiVote gira nella stessa rete interna (on-premises), solo il gestore può autorizzare indirizzi interni. |
+| Collegamento fallito, Abacus segnala 401 o «invalid client» | Client-ID o segreto errati (A2); in un’installazione propria anche: collegamento non approvato in Q910 (21 giorni) o non attivato. |
+| Collegamento riuscito, ma 0 comunità trovate | Immobile non di tipo STWEG (A5), mandante sbagliato o scope immobili mancante (A2). |
+| «AbaConnect (quote di valore) fallito» | Utente o password errati, password scaduta, utente senza accesso al mandante o AbaConnect senza licenza (A1). |
+| «nessuna chiave di ripartizione con „Wertquote“ assegnata» | Assegnare all’immobile la chiave «Wertquote» e contrassegnarla come quota di valore (A6). |
+| «Attiva» non è cliccabile | Prima «Verificare il collegamento» e adottare il tipo di contratto (B4, B5). |
+| «L’archivio non esiste in Abacus» | Creare l’archivio in Abacus o sceglierlo di nuovo nella scheda «Archivi» e salvare (A9, B6). |
+| La sincronizzazione viene rifiutata perché ne è già in corso una | È già in corso una sincronizzazione (p. es. quella automatica). Attendere un momento e riavviare. |
+| «Sincronizzazione fermata: … rapporti di proprietà verrebbero terminati» | Protezione contro le cessazioni di massa. Verificare la prova (mandante, diritti, contratti in Abacus) e confermare solo se il risultato è corretto. |
+
+---
+
+<CardGrid>
+  <LinkCard title="Configurare e usare il collegamento Abacus" href="/verwaltung/abacus/" description="Requisiti, sovranità dei dati, contrassegni nell’interfaccia, archivi, ciclo assembleare e casi particolari." />
+  <LinkCard title="Concetto Abacus e sovranità dei dati" href="/verwaltung/abacus-konzept/" description="Principi, panorama dei sistemi, processo su un ciclo assembleare e prove dal server di test." />
+</CardGrid>
