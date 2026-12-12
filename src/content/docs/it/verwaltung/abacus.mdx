@@ -1,0 +1,242 @@
+---
+title: Configurare e usare il collegamento Abacus
+description: Collegamento facoltativo ad Abacus AbaImmo (fase pilota): requisiti, configurazione in cinque passi, sovranità dei dati, contrassegni nell’interfaccia e casi particolari.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Le amministrazioni che gestiscono le loro comunioni di PPP in **Abacus AbaImmo** possono collegare ResiVote ad Abacus. L’amministrazione lavora in Abacus come di consueto; ResiVote ne riprende immobili, unità, proprietari e quote di valore e archivia assemblee, convocazioni e verbali nel dossier Abacus. Così si evita la doppia registrazione e per i compiti di routine nessuno deve passare da un programma all’altro.
+
+<Aside type="note" title="Facoltativo e in fase pilota">
+Il collegamento è **facoltativo**. ResiVote funziona completamente senza Abacus: senza collegamento assemblee, portale e importazione funzionano come prima e nell’interfaccia non compare nulla. Il collegamento usa le interfacce di Abacus; non esiste alcun partenariato con Abacus Research AG.
+</Aside>
+
+Il concetto con processo, diagrammi e prove di test si trova in [Concetto Abacus e sovranità dei dati](/verwaltung/abacus-konzept/). Una guida illustrata con schermate di Abacus e ResiVote a ogni passo si trova in [Collegamento Abacus passo dopo passo](/verwaltung/abacus-anleitung/).
+
+---
+
+## 1. Requisiti
+
+**Ruolo competente: `tenant_admin`**
+*Dispositivo: computer*
+
+| Cosa | Perché | Obbligatorio |
+|---|---|---|
+| Abacus dalla versione 2024 con modulo immobiliare (AbaImmo) | Immobili, unità, contratti | sì |
+| Mandante abilitato per l’API Abacus (programma Q910 o Q926) | Accesso dall’esterno | sì |
+| Utente di servizio con Client-ID e Client-Secret (Q910, «Abacus API-Verbindung») | Login di ResiVote (OAuth) | sì |
+| Diritto `realestate.readwrite` per l’utente di servizio | Riscrivere assemblea, dossier e dati di contatto; con solo `read` funziona la lettura | consigliato |
+| Diritto `issue.readwrite` per l’utente di servizio | Trasmettere le richieste del portale come pendenze ([sezione 5a](#5a-portal-anfragen-als-abacus-pendenz)) | solo per questo |
+| Opzione AbaConnect e un utente AbaConnect con password | Leggere le **quote di valore** (l’API REST non le conosce) | facoltativo |
+| Esercizio configurato in Abacus | Creare assemblee **ordinarie** in Abacus | per le assemblee ordinarie |
+
+Il collegamento viene configurato **per amministrazione**, perché ogni amministrazione ha la propria installazione Abacus. Per ogni mandante ResiVote c’è un collegamento. Senza AbaConnect continuate a gestire le quote di valore in ResiVote (a mano o tramite importazione).
+
+---
+
+## 2. Configurazione in cinque passi
+
+La configurazione si trova in **Impostazioni › Abacus** (`/admin/settings/abacus`). È guidata; ogni passo mostra se è completato.
+
+![Configurare il collegamento Abacus](/screenshots/tenant-admin/desktop/abacus-setup.png)
+*Vista computer per `tenant_admin`: inserire e verificare i dati di accesso prima di salvare qualcosa.*
+
+<Aside type="tip" title="Con immagini per ogni clic">
+La [guida passo dopo passo](/verwaltung/abacus-anleitung/) mostra la configurazione in Abacus (utente di servizio, AbaConnect, Y11) e in ResiVote con schermate annotate, riprese sul server di test Abacus.
+</Aside>
+
+<Steps>
+1. **Accesso** – inserire denominazione, indirizzo Abacus (`https://…`), mandante, Client-ID e Client-Secret, facoltativamente utente e password AbaConnect. **«Verifica collegamento»** controlla i dati senza salvare e segnala p. es. «Client-Secret non valido» o «1 comunione di PPP trovata». Poi **«Salvare il collegamento»**; i segreti vengono archiviati cifrati.
+
+2. **Rilevare** – ResiVote legge (solo in lettura) quali immobili sono in proprietà per piani, quale tipo di contratto hanno i contratti PPP e se la somma delle quote di valore è corretta. I codici del tipo di contratto li definisce ogni mandante Abacus; ResiVote propone quello adatto, voi lo riprendete con un clic.
+
+3. **Archivi** – per ogni tipo di documento scegliete dossier, archivio e facoltativamente cartella in Abacus (vedi [sezione 5](#5-ablagen-im-abacus-dossier)). Se c’è un solo archivio adatto, è preselezionato. **«Verificare gli archivi»** controlla solo in lettura che tutto esista.
+
+4. **Prova** – mostra cosa verrebbe creato, collegato, modificato o terminato. **Non viene scritto nulla**.
+
+5. **Attivare** – possibile solo quando il tipo di contratto è definito. In seguito ResiVote sincronizza automaticamente ogni 15 minuti; con **«Sincronizzare ora»** subito in qualsiasi momento.
+</Steps>
+
+<Aside type="tip" title="I dati esistenti vengono collegati, non duplicati">
+Se usate già ResiVote (a mano o tramite importazione), la prima sincronizzazione collega i record esistenti: comunità tramite l’indirizzo (via + NPA), unità tramite numero del registro fondiario o dell’unità, proprietari tramite e-mail o nome univoco. In caso di ambiguità ResiVote non tira a indovinare ma crea un nuovo record. Le assemblee vengono collegate all’assemblea Abacus con la stessa data e lo stesso tipo. Verificate il risultato nella prova.
+</Aside>
+
+### Accesso al portale per i proprietari ripresi
+
+Nella pagina Abacus potete impostare che i **nuovi proprietari provenienti da Abacus vengano invitati automaticamente al portale**, proprio come per una registrazione in ResiVote (utente, codice d’invito, e-mail). I proprietari già ripresi senza accesso li invitate con **«… invita ora»**. Viene invitato solo chi ha una proprietà attiva e un indirizzo e-mail; nella prova non viene inviato nulla.
+
+### Modificare i dati di accesso, disattivare, rimuovere
+
+- **Modificare i dati di accesso:** lasciare vuoti i segreti = invariati. Anche qui si può verificare prima di salvare, p. es. se AbaConnect funziona.
+- **Disattivare:** la sincronizzazione automatica viene sospesa, le impostazioni restano.
+- **Rimuovere il collegamento:** l’abbonamento in Abacus viene disdetto, i dati di accesso cifrati vengono eliminati. Comunità, unità, proprietari e assemblee **restano in ResiVote**; in Abacus non viene eliminato nulla.
+
+---
+
+## 3. Chi gestisce quali dati?
+
+Ogni informazione ha esattamente un sistema di riferimento. L’altro sistema si limita a rispecchiarla.
+
+| Dati | Riferimento | Direzione | Cosa significa per voi |
+|---|---|---|---|
+| Immobile (PPP), nome, indirizzo | Abacus | Abacus → ResiVote | Modificare in Abacus; ResiVote riprende alla prossima sincronizzazione. |
+| Unità, numero del registro fondiario, voti pro capite | Abacus | Abacus → ResiVote | Se un’unità manca in Abacus, in ResiVote diventa inattiva, mai eliminata. |
+| Quote di valore (con AbaConnect) | Abacus | Abacus → ResiVote | Vale il valore con il «Valido dal» più recente fino alla data di riferimento. Somma ≠ totale → segnalazione. |
+| Proprietari, indirizzi, dati di contatto | Abacus | in entrambe le direzioni | ResiVote scrive in Abacus le modifiche fatte nel portale dei comproprietari. |
+| Rapporti di proprietà, trapassi | Abacus | Abacus → ResiVote | Registrare i trapassi solo in Abacus; ResiVote termina la vecchia proprietà e crea la nuova. |
+| Assemblea (data, tipo, luogo, stato) | ResiVote | ResiVote → Abacus | ResiVote crea l’assemblea in Abacus, la tiene aggiornata e la chiude. |
+| Trattande, procure, check-in, voti, quorum | ResiVote | solo ResiVote | Nessuna sincronizzazione; l’elenco dei partecipanti in Abacus resta vuoto. Presenze e risultati sono nel verbale. |
+| Convocazione e verbale (PDF) | ResiVote | ResiVote → Abacus | Arrivano automaticamente nel dossier dell’assemblea. |
+| Conto annuale, preventivo (PDF) | Abacus | Abacus → ResiVote | Archiviare come di consueto nel dossier Abacus; ResiVote li propone come documenti dell’assemblea. |
+| Estratto conto (addebiti, pagamenti) | Abacus | Abacus → portale, solo lettura | I comproprietari lo vedono in tempo reale in «Il mio account». Vale per le comunità con sistema finanziario «Abacus»; se gestite le finanze di una comunità nel [modulo Finanze](/verwaltung/finanzen/), Abacus non fornisce un estratto per essa. |
+| Richieste dal portale (ticket) | ResiVote | ResiVote → Abacus, facoltativo | Su richiesta come pendenza in Abacus, con titolo, descrizione e stato. Le risposte restano in ResiVote. |
+| Accessi al portale, comunicazioni, forum | ResiVote | solo ResiVote | Nessuna sincronizzazione. |
+
+<Aside type="caution" title="Campi gestiti da Abacus">
+Se modificate in ResiVote dati gestiti da Abacus, verranno sovrascritti alla prossima sincronizzazione. Le maschere di modifica di proprietari, comunità e unità indicano quindi quali campi gestisce Abacus e quali restano in ResiVote.
+</Aside>
+
+---
+
+## 4. Riconoscere cosa è stato sincronizzato
+
+### Badge su ogni record collegato
+
+Comunità, unità, proprietari e assemblee portano un badge:
+
+- **«Da Abacus»** – dati di base provenienti da Abacus (Abacus → ResiVote).
+- **«Verso Abacus»** – assemblee che ResiVote trasmette ad Abacus (ResiVote → Abacus).
+
+Un clic mostra i dettagli: direzione, chi gestisce i dati, la chiave Abacus, l’ultima modifica (p. es. «Telefono modificato», «Luogo modificato», «Verbale trasmesso») e quando è avvenuta l’ultima sincronizzazione. Nelle tabelle (unità, proprietari) la stessa informazione compare come tooltip nella colonna «Abacus».
+
+![Badge «Da Abacus» su una comunità](/screenshots/tenant-admin/desktop/abacus-badge.png)
+*Vista computer per `tenant_admin`: il badge mostra direzione, chiave Abacus, ultima modifica e ultima sincronizzazione.*
+
+### Panoramica e cronologia nella pagina Abacus
+
+**«Dati sincronizzati»** mostra per tipo di dato la direzione, il numero, l’ultima modifica e l’ultima sincronizzazione.
+
+![Dati sincronizzati](/screenshots/tenant-admin/desktop/abacus-sync-overview.png)
+*Quali dati sono collegati ad Abacus e in quale direzione fluiscono.*
+
+La **cronologia** elenca le sincronizzazioni da Abacus e le trasmissioni verso Abacus, dalle più recenti. Ogni voce si può espandere e indica i record modificati con link (p. es. «Proprietario: Beat … – Telefono modificato»). I passaggi senza modifiche vengono riuniti in una riga.
+
+![Cronologia nelle due direzioni](/screenshots/tenant-admin/desktop/abacus-history.png)
+*Cronologia con direzione, stato e i record concretamente modificati.*
+
+### Casella di sincronizzazione
+
+L’amministrazione non controlla elenchi: ResiVote segnala solo le **divergenze** che richiedono una decisione, p. es. una somma delle quote di valore diversa dal totale, un proprietario senza e-mail, una trasmissione fallita o un esercizio mancante. Le segnalazioni risolte si chiudono da sole alla sincronizzazione successiva.
+
+### Proposte di documenti
+
+Se l’amministrazione deposita in Abacus un nuovo conto annuale o un preventivo nell’archivio impostato, ResiVote propone il PDF come documento per l’assemblea. Con **«Allegare all’assemblea»** viene allegato, con **«Scarta»** ignorato.
+
+---
+
+## 5. Archivi nel dossier Abacus
+
+Abacus definisce per dossier quali archivi sono ammessi, e presso il cliente possono esserci più archivi e sottocartelle. Per questo nella configurazione scegliete per ogni tipo di documento dossier, archivio e cartella. Gli elenchi di scelta provengono direttamente da Abacus.
+
+| Tipo di documento | Direzione | Dossier | Riconoscimento o nome del file |
+|---|---|---|---|
+| Conto annuale | Abacus → ResiVote | Immobile o assemblea | nuovo file nell’archivio/cartella, facoltativamente il nome contiene «Jahresrechnung» |
+| Preventivo | Abacus → ResiVote | Immobile o assemblea | come sopra, il nome contiene «Budget» |
+| Altri documenti (offerte, regolamento) | Abacus → ResiVote | Immobile o assemblea | proposta; scegliete voi l’assemblea |
+| Verbale | ResiVote → Abacus | Assemblea | `Protokoll_<Datum>_<Hash 8>.pdf` |
+| Convocazione con documenti | ResiVote → Abacus | Assemblea | `Einladung_<Datum>.pdf` |
+
+Fa stato la **versione ResiVote del verbale** con il suo hash (vedi [Verbale](/verwaltung/protokoll/)); la copia Abacus porta l’hash nel nome del file.
+
+---
+
+## 5a. Richieste del portale come pendenze Abacus
+
+Facoltativamente ResiVote crea ogni nuova richiesta dal portale dei comproprietari (segnalazione di danno, domanda, reclamo …) anche come **pendenza** in Abacus. Così anche chi lavora solo in Abacus vede ciò che i comproprietari hanno segnalato.
+
+<Steps>
+1. Nella pagina Abacus, nella scheda **«Richieste come pendenze Abacus»**, spuntare la casella.
+2. Facoltativamente scegliere un **modello** da Abacus (p. es. «Sinistri generali»). Senza scelta ResiVote usa il modello «Standard».
+3. **«Trasmetti ora»** trasmette subito; altrimenti avviene con la sincronizzazione automatica ogni 15 minuti.
+</Steps>
+
+![Scheda «Richieste come pendenze Abacus»](/screenshots/tenant-admin/desktop/abacus-tickets-card.png)
+*Vista computer per `tenant_admin`: attivare la trasmissione, scegliere il modello, trasmettere subito.*
+
+**Cosa arriva in Abacus:** il titolo «ResiVote: …», una descrizione con categoria, mittente, unità, data di ricezione e primo messaggio, collegata all’immobile e al proprietario.
+
+**Stato:** ResiVote gestisce la richiesta. Lo stato in Abacus segue ResiVote:
+
+| In ResiVote | In Abacus |
+|---|---|
+| Aperto | Open |
+| Aperto, con risposta dell’amministrazione | InProgress |
+| Risolto o chiuso | Closed |
+
+Le risposte al comproprietario continuate a scriverle in ResiVote ([Ticket e pendenze](/verwaltung/tickets-pendenzen/)). Ogni richiesta trasmessa porta il badge **«Verso Abacus»** con il numero della pendenza.
+
+![Badge «Verso Abacus» su una richiesta](/screenshots/tenant-admin/desktop/abacus-ticket-badge.png)
+*Vista computer per `tenant_admin`: la richiesta è in Abacus la pendenza TASK-27.*
+
+<Aside type="caution" title="Buono a sapersi">
+- Abacus non ritrasmette le modifiche alle pendenze. Se modificate lo stato in Abacus, ResiVote lo sovrascrive alla prossima modifica della richiesta.
+- Se una pendenza viene eliminata in Abacus, ResiVote la ricrea alla prossima modifica.
+- Le richieste già evase al momento dell’attivazione non vengono aggiunte a posteriori.
+- L’utente di servizio ha bisogno per questo del diritto sulle pendenze (`abacus.entity.issue.readwrite`). Se manca, compare una segnalazione nella casella di sincronizzazione.
+</Aside>
+
+---
+
+## 6. Un ciclo assembleare con Abacus
+
+<Steps>
+1. **In corso d’anno:** trapassi, cambi d’indirizzo, nuove unità e quote di valore li registrate come di consueto in Abacus. ResiVote li riprende automaticamente; i nuovi proprietari ricevono su richiesta l’invito al portale.
+2. **Chiusura annuale:** archiviare conto annuale e preventivo in PDF nel dossier Abacus. ResiVote li propone, voi li riprendete con un clic.
+3. **Preparazione:** creare l’assemblea in ResiVote ([Preparare un’assemblea](/verwaltung/versammlung-erstellen/)). ResiVote la crea in Abacus e trasmette i successivi cambi di data o luogo. La convocazione arriva nel dossier.
+4. **Svolgimento:** check-in, votazione e quorum si svolgono solo in ResiVote.
+5. **Seguito:** dopo l’approvazione ResiVote trasmette il PDF del verbale nel dossier dell’assemblea e la imposta su «conclusa» in Abacus.
+6. **Tutto l’anno:** i comproprietari modificano i loro dati di contatto nel portale (arrivano in Abacus) e vedono il loro estratto conto da Abacus. Le loro richieste compaiono su richiesta come pendenze in Abacus.
+</Steps>
+
+---
+
+## 7. Casi particolari e meccanismi di protezione
+
+<CardGrid>
+  <Card title="Immobile non più visibile" icon="warning">
+    Se Abacus non fornisce più un immobile collegato (mandante sbagliato, diritti revocati), ResiVote non termina nulla e lo segnala nella casella di sincronizzazione. Se riappare, la segnalazione si chiude.
+  </Card>
+  <Card title="Molte cessazioni in una volta" icon="warning">
+    Se una sincronizzazione dovesse terminare più della metà dei rapporti di proprietà collegati, si ferma. Il passaggio automatico non applica mai un’operazione del genere; dopo una verifica potete esplicitamente «Sincronizza comunque».
+  </Card>
+  <Card title="Esercizio mancante" icon="information">
+    Un’assemblea ordinaria ha bisogno di un esercizio in Abacus. Se manca, l’assemblea resta pienamente utilizzabile in ResiVote; ResiVote lo segnala e crea la copia Abacus non appena l’esercizio è configurato.
+  </Card>
+  <Card title="Abacus non raggiungibile" icon="information">
+    ResiVote continua a lavorare con l’ultimo stato. Le trasmissioni vengono ripetute al passaggio successivo; una trasmissione fallita compare nella casella di sincronizzazione.
+  </Card>
+  <Card title="Eco delle proprie modifiche" icon="random">
+    Abacus segnala le modifiche senza autore. ResiVote memorizza ogni propria scrittura e salta il riscontro corrispondente: così non si crea alcun ciclo.
+  </Card>
+  <Card title="Comproprietà" icon="seti:folder">
+    Più partner di uno stesso contratto diventano più proprietari della stessa unità. Le quote registrate a mano restano; il diritto di voto segue il regolamento in ResiVote.
+  </Card>
+</CardGrid>
+
+### Limiti noti
+
+- Le **quote di valore** sono disponibili solo con AbaConnect; senza AbaConnect restano in ResiVote.
+- L’**elenco dei partecipanti** dell’assemblea Abacus non può essere compilato tramite l’interfaccia. Presenze e risultati sono nel PDF del verbale.
+- **Diritto di voto e quorum** seguono sempre il regolamento in ResiVote, non i valori di Abacus.
+- **Nessuna registrazione contabile da ResiVote.** Fatture e solleciti continuano in Abacus.
+
+<Aside type="tip" title="Portale Abacus">
+Affinché i comproprietari non abbiano due portali, impostate in Abacus il canale di comunicazione dei comproprietari su «E-mail» invece di «Portale».
+</Aside>
+
+---
+
+<CardGrid>
+  <LinkCard title="Concetto Abacus e sovranità dei dati" href="/verwaltung/abacus-konzept/" description="Principi, panorama dei sistemi, processo su un ciclo assembleare e prove dal server di test." />
+  <LinkCard title="Immobili e comproprietari" href="/verwaltung/liegenschaften-eigentuemer/" description="Dati di base, quote di valore e modelli di diritto di voto in ResiVote." />
+</CardGrid>
