@@ -1,0 +1,268 @@
+---
+title: Finances through the financial year
+description: A condominium community's financial year in the finance module: budget and meeting, advance payments and QR invoice, incoming payments, dunning, payables, change of ownership, year-end closing and individual statement.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+This page guides you through a financial year of a community whose finances you keep in ResiVote. The setup (finance system, bank accounts, roles, opening balance sheet) is described in [Setting up the finance module](/verwaltung/finanzen/).
+
+**Responsible role:** accounting or property management with “Edit finances”; approvals with “Approve finances”
+*Device: desktop*
+
+All pages are in the community's workspace under **“Finance”**. At the top you choose the financial year; it also shows its state (open, closing, closed).
+
+---
+
+## The year at a glance
+
+```d2
+direction: right
+
+budget: Draft budget\n(prior year, contracts)
+gv1: Meeting\napproves budget {style.fill: "#f8eadf"}
+laufend: Current year {
+  direction: down
+  akonto: Advance payments and\nQR invoices
+  bank: Incoming payments\n(bank file)
+  mahnung: Dunning proposals
+  kred: Payables and\npayment orders
+}
+abschluss: Year-end closing\n(checklist, audit)
+gv2: Meeting\napproves annual accounts {style.fill: "#f8eadf"}
+ea: Individual statement\nadditional payment / credit
+
+budget -> gv1 -> laufend -> abschluss -> gv2 -> ea
+```
+
+Usually the same meeting approves the prior year's annual accounts and the new year's budget.
+
+---
+
+## 1. Creating the budget and putting it to the meeting
+
+Under **Finance › Budget** you create the budget for the financial year.
+
+![A community's budget](/screenshots/tenant-admin/desktop/finanzen-budget.png)
+*Desktop view for `tenant_admin`: approved budget with status, note on allocation keys and totals.*
+
+<Steps>
+1. **Create a version** – empty, with **“Copy budget from previous year”** or additionally with the prior year's actuals. Next to each line are the prior-year budget and prior-year actuals.
+
+2. **Enter lines** – for each expense and income account and for fund contributions an amount, optionally an allocation key (otherwise the account's default key, otherwise the value quota) and a remark. Saving happens when you leave the field. With read access to contracts you see the annual amounts of active contracts as a reference list.
+
+3. **Check** – totals, contribution requirement and **allocation per unit** (on click). The budget PDF shows the income statement, prior-year comparison, fund contributions and the amount per unit.
+
+4. **“Put to the meeting”** – you choose a meeting of the community whose agenda can still be changed (draft or invited). ResiVote creates a motion with the subject “Annual accounts and budget”, title and text in the meeting's language, and attaches the PDF. **The attachment is visible to owners.** You can withdraw it until the meeting.
+</Steps>
+
+**After the resolution:** if the motion is accepted, the budget is **approved** (a previously approved budget counts as replaced); rejection results in **rejected**. If the result remains open (not quorate, only partly accepted), the budget stays submitted and you get the task “Clarify resolution”. An approved version stays in place; a new version needs a new resolution.
+
+<Aside type="tip" title="From the meeting">
+In a meeting's “Agenda” tab, the **“Finance”** planning card shows next year's budget and last year's annual accounts for each community with their status. You can put both to the meeting directly from there.
+</Aside>
+
+---
+
+## 2. Advance payments and QR invoices
+
+### Contribution plan
+
+Under **Finance › Contribution plan** you choose the rhythm (monthly, quarterly, half-yearly, yearly) and the due day (1st to 28th). Optionally all of the year's instalments go out in one letter with several QR payment parts. The basis is the **approved budget**; as long as none is approved, the prior year's instalments continue and the page shows “Basis: prior year, budget not approved”. Rhythm and day are locked as soon as an instalment has been charged.
+
+### Invoice recipients
+
+There is **one invoice** per unit. Under **Finance › Invoice recipients** you see who it goes to: by default the primary voter; you can choose another owner of the unit or a free address (e.g. a fiduciary). The debtors are always all owners of the unit, **never usufructuaries**. If the chosen owner no longer holds the unit, the default applies again.
+
+### Charge run
+
+Under **Finance › Charge runs** there are three types:
+
+![Charge runs](/screenshots/tenant-admin/desktop/finanzen-belastungslauf.png)
+*Desktop view for `tenant_admin`: calculate a new run with a preview, below it the posted runs of the financial year.*
+
+| Type | Purpose |
+|---|---|
+| **Regular instalment** | The next open instalment of the plan for all units. |
+| **Correction run** | After the budget is approved: the difference between budget and instalments charged so far, positive or negative per unit. |
+| **Special contribution** | An amount outside the plan, e.g. a fund contribution after a resolution; with key, fund and optionally agenda item. A negative amount is a **credit note**. |
+
+Each run first shows a **preview** (amount per unit, debtor, recipient, notes such as missing addresses). Only “Book the run” posts. If anything has changed since the preview, ResiVote recalculates and shows the new figures; it never posts amounts you have not seen. A posted run is never deleted; errors are corrected with a credit note.
+
+### Issuing invoices
+
+Under **Finance › Invoices** you issue the invoices of a run. The confirmation lists the channels beforehand:
+
+- **Portal:** always.
+- **Email** with PDF: if the owner has an address and accepts emails.
+- **Letter:** everyone else; the **print package** contains these invoices as one PDF.
+
+The QR invoice is made out to the **community's** contribution account, with a QR reference (QR-IBAN) or Creditor Reference (IBAN). Existing credit is offset against new charges; the invoice shows “Credit offset” and “To pay”.
+
+Under **Finance › Open items** you see charges, payments, credits and the highest dunning level per unit. There is deliberately no manual “Mark as paid”: payments come in through incoming payments.
+
+![Open items](/screenshots/tenant-admin/desktop/finanzen-offene-posten.png)
+*Desktop view for `tenant_admin`: totals and open amounts per unit with credit and dunning level.*
+
+---
+
+## 3. Incoming payments
+
+Under **Finance › Payments** you upload the bank file from e-banking without opening or converting it. ResiVote recognises the format from its content:
+
+| Format | Files | Note |
+|---|---|---|
+| **camt.054** (credit or debit advice), **camt.053** (account statement) | `.xml` | recommended, with structured reference |
+| **MT940** (account statement), **MT942** (account movements) | `.sta`, `.mt940`, `.940`, `.942`, `.txt` | for banks or exports without camt |
+| **ZIP** containing several such files | `.zip` | e.g. all statements of a month at once |
+
+Uploading the same file twice does no harm; each payment is posted only once.
+
+![Incoming payments](/screenshots/tenant-admin/desktop/finanzen-zahlungseingang.png)
+*Desktop view for `tenant_admin`: upload a camt file, below it the bank transactions “To book”.*
+
+- A credit carrying the reference of an invoice or reminder is **matched automatically**. It settles the open items, oldest first; any excess becomes credit.
+- Everything else stays **“To book”**: without or with an unknown reference, debits, fees, foreign currency. For each line you choose: match it to an **invoice**, a **unit** or specific open items, post it to an **account** (e.g. bank fees), match it to a **supplier invoice** (same amount) or **ignore** it with a reason.
+- **Undo** is possible at any time with a reason: ResiVote posts a reversal and the line is open again.
+
+**MT940 and MT942:** these formats have no dedicated reference field. ResiVote looks for the QR reference or Creditor Reference (RF) in the booking text and checks its check digit; on a match the payment is matched automatically as with camt, otherwise it appears under “To book”. ResiVote reads the account from the IBAN in the statement; a file without an IBAN or for another account is rejected.
+
+**ZIP with several files:** ResiVote reads the files in the order of their names, each as a separate import. Files without bank content or for another bank account are skipped; the note after the import states the number of files read and the skipped ones (“not a bank file”, “file of another bank account”). If a bank file in the ZIP contains a value the accounting cannot take over, **the whole ZIP** is rejected and nothing is imported; the message names the file. Limits: at most 500 files, 50 MB compressed, 200 MB uncompressed and 20 MB per file.
+
+<Aside type="caution" title="One format per account and day">
+camt and MT940 share no common identifier for a payment. Therefore import a bank account for the same days in **one** format only, otherwise the same payment would be posted twice. ResiVote rejects a file if a file in the other format has already been imported for those days (“Days already imported in another format”). Switching format from one day to the next is possible.
+</Aside>
+
+<Aside type="note" title="Insurance payments">
+If you post a credit from an insurer to an account, you can name the damage case from technical management. The damage case then shows the payment.
+</Aside>
+
+---
+
+## 4. Dunning
+
+ResiVote **never sends reminders on its own**. A daily run creates **dunning proposals**, which you review under **Finance › Dunning**.
+
+<Steps>
+1. **Review proposals** – per unit and level, with the overdue items, fee and interest. In the review dialog you deselect items, override the fee or waive the interest. If payments are still “To book”, the proposal shows a note.
+
+2. **Confirm** – the reminder goes out immediately: portal, email or letter in the print package. Fee and interest are posted as a charge. A payment with the reminder's reference settles its items including the fee.
+
+3. **Defer** – with a reason, e.g. for an instalment agreement.
+</Steps>
+
+**Dunning rules** (changeable only with “Approve finances”): by default three levels after 10, 30 and 45 days, fee 0 francs, payment deadline 10 days; at most five levels. Default interest is off by default (if on: 5%, Art. 104 Code of Obligations). Reminders go level by level: even a long-overdue item starts with the first reminder.
+
+<Aside type="caution" title="Last level to all co-owners">
+The invoice and early reminder levels go to the invoice recipient. The **last level** refers to the statutory lien (Art. 712i Swiss Civil Code) and also goes to every co-owner of the unit, each receiving a personal copy. ResiVote does not start debt collection and reports nothing to the land register; after the last level you decide on further steps yourself.
+</Aside>
+
+---
+
+## 5. Payables and payment orders
+
+### Recording an invoice
+
+Under **Finance › Payables** you record invoices from tradespeople and suppliers.
+
+![Payables](/screenshots/tenant-admin/desktop/finanzen-kreditoren.png)
+*Desktop view for `tenant_admin`: counters for approval, due and overdue; for each invoice its status and notes such as new payment details.*
+
+<Steps>
+1. **“Record from QR invoice”** – drag the PDF onto the area. ResiVote reads the QR code and prefills IBAN, amount, reference and partner; the PDF is filed as the receipt. Without a QR code you enter the details by hand.
+
+2. **Expense lines** – for each line an expense account, amount and optionally an allocation key. The invoice can only be submitted once the lines add up to the invoice amount. If AI is switched on, ResiVote suggests account and key; you accept the suggestion or not.
+
+3. **Link to technical management** (optional) – name the work order or renewal measure. For an approved measure, the invoice takes over the resolution as the basis for a withdrawal from the fund. If the work order has the owner as cost bearer, you can **recharge** the costs to them.
+
+4. **“Save and submit”** – the invoice goes for approval.
+</Steps>
+
+**Approving, rejecting and cancelling** require “Approve finances” and a second person, unless the amount is below the approval limit (see [Four-eyes approval](/verwaltung/finanzen/#vier-augen-freigabe-mit-betragsgrenze)). On approval ResiVote posts the expense. Notes such as “new IBAN”, “IBAN changed” or “possible duplicate” appear on the line.
+
+### Payment order (pain.001)
+
+Under **Finance › Payment orders** you choose the bank account and execution date. The preview shows approved, due invoices; you select and create the order. After **approval** (again four eyes) you download the **pain.001** file and upload it to e-banking. An invoice only counts as paid once the debit in the bank file matches.
+
+The global **Payables** page (`/admin/payables`) shows the invoices of all communities within your scope; editing happens in the workspace.
+
+---
+
+## 6. Change of ownership during the year
+
+When you record a change of ownership (see [Properties & owners](/verwaltung/liegenschaften-eigentuemer/)), for communities with finances in ResiVote the dialog asks how the year's costs are split:
+
+- **Pro rata by days** (default): costs and advance payments per ownership according to the days of ownership.
+- **All to the buyer**: settlement is governed by the purchase contract.
+
+Existing items stay with the previous owner. Instalments falling due from the transfer date go to the new owners. Instalments already sent but not yet due are shown under **Finance › Changes of owner** for a decision: “Rewrite” or “Keep”. The share in the renewal fund stays with the unit.
+
+---
+
+## 7. Year-end closing
+
+Under **Finance › Year-end closing**, once the financial year has ended and all earlier years are closed.
+
+![Year-end closing](/screenshots/tenant-admin/desktop/finanzen-jahresabschluss.png)
+*Desktop view for `tenant_admin`: closed financial year with a completed checklist.*
+
+<Steps>
+1. **Start closing** – the year changes to “closing”. While closing, the year only accepts closing, accrual and reversal entries; current postings belong to the following year.
+
+2. **Work through the checklist** – trial balance balanced, all incoming payments matched, all supplier invoices decided, no open payment orders, fund accounts cover the fund capital, and for each bank account the **balance according to the bank statement** (even 0.00). Open draft entries are only a note.
+
+3. Post **accruals and fund interest**. ResiVote reverses accruals automatically on the first day of the following year.
+
+4. **Close** – ResiVote posts the result to retained earnings, creates the following year, posts the balance carried forward and generates the **annual accounts** (PDF in the community's language: balance sheet, income statement with prior year, fund statement, outstanding contributions with unit numbers only).
+
+5. **Audit** – give the **audit package** (ZIP with annual accounts, journal, trial balance, account sheets and all receipts) to the auditor. Upload the **audit report** with “audited on / by”.
+
+6. **Put to the meeting** – like the budget. With acceptance the annual accounts are approved.
+</Steps>
+
+<Aside type="caution" title="Reopening only until approval">
+Only the **tenant administrator** can set a closed year back to “closing”, with a reason, and only as long as the annual accounts have been neither submitted nor approved and the following year is not closed. Result and carry-forward entries are reversed; nothing is deleted.
+</Aside>
+
+<Aside type="note" title="Later year with its own opening balance sheet">
+If the [opening balance sheet was posted in a later year](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten), the empty years before it cannot be closed; the “Year-end closing” page shows a note about this. Delete the empty earlier years or reverse the opening balance sheet in the journal. You close the opening year itself normally; the empty earlier years do not hold it up.
+</Aside>
+
+**Renewal fund and planning:** if you use technical management, the **Renewal need** card compares the fund balances with the planned renewal measures of the next ten years.
+
+---
+
+## 8. Individual statement
+
+The individual statement shows, per unit and ownership, the year's costs by key, the fund contributions and income, less the advance payments: the result is an **additional payment** or a **credit**. You create it under **Finance › Individual statements** once the year is closed.
+
+**Timing** – configurable per community (company default, see [Setup](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten)):
+
+| Setting | Process | Claim arises |
+|---|---|---|
+| **Draft with the invitation** (default) | After closing as a draft; you can send it with the invitation and show it in the portal, marked “Draft, subject to approval”. | when the annual accounts are approved |
+| **After approval** | After closing as a draft for the property manager only; sent only after approval. | when the annual accounts are approved |
+| **Immediately at year-end closing** | Final immediately with the year-end closing, invoiced, sent and in the portal, i.e. before the meeting; note “subject to approval by the meeting”. | at the year-end closing, **before the resolution** |
+
+The setting is fixed on the year when closing starts; a later change applies from the next closing, never retroactively.
+
+<Aside type="caution" title="“Immediately at year-end closing”: the property manager's responsibility">
+With this setting, the claim arises before the meeting has decided on the accounts and allocation (Art. 712m Swiss Civil Code). Whether this is permissible depends on the regulations or an earlier resolution of the community; the responsibility for the choice lies with the property manager. ResiVote shows this note when you choose it. If the meeting rejects the annual accounts, ResiVote suggests cancelling the individual statements (only with “Approve finances”). The legal assessment is to be confirmed by the law firm.
+</Aside>
+
+**Credits:** for each statement, **offset** against the next advance payment or **pay out**. What a new draft suggests is set per community under **Finance › Settings › Credits from the individual statement** (default: offset). The setting only applies to new drafts; existing drafts and final statements remain, and a manual choice is kept even when regenerating. If “Pay out” is set but no IBAN is recorded for the owner, the draft suggests “offset”; “Create drafts” reports how many this affects. For a payout the owner needs a payout IBAN (card in the owner detail); ResiVote creates a pain.001 file per bank account, after which you mark the credits as paid out. An additional payment goes out with a QR payment part.
+
+---
+
+## 9. Corrections, retention, export
+
+- **Nothing is overwritten:** a posted entry, run or charge is never changed or deleted, only reversed (with a reason). A closed year accepts no more postings.
+- **10-year retention:** a financial year with postings can only be deleted ten years after it ended, only by the tenant administrator and only the oldest year (Art. 958f Code of Obligations). An empty year created by mistake can be deleted as long as no later year depends on it; the oldest empty year also when later years exist.
+- **Export:** the tenant export contains a `finanzen/` folder per community with master data, journal, bank data, payables, receipts and annual accounts.
+
+---
+
+<CardGrid>
+  <LinkCard title="Setting up the finance module" href="/verwaltung/finanzen/" description="Finance system, roles, approval limit, bank accounts and opening balance sheet." />
+  <LinkCard title="Contributions & invoices (owners)" href="/eigentuemer/finanzen/" description="What owners see in the portal." />
+</CardGrid>

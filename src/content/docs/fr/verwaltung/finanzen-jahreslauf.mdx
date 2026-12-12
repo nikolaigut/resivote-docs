@@ -1,0 +1,268 @@
+---
+title: Finances au fil de l’exercice
+description: L’exercice d’une PPE dans le module Finances : budget et assemblée, acomptes et facture QR, encaissements, rappels, fournisseurs, transfert de propriété, bouclement annuel et décompte individuel.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Cette page vous guide à travers un exercice d’une communauté dont vous tenez les finances dans ResiVote. La configuration (système financier, comptes bancaires, rôles, bilan d’ouverture) est décrite dans [Configurer le module Finances](/verwaltung/finanzen/).
+
+**Rôle responsable :** comptabilité ou gestion avec « Modifier les finances » ; validations avec « Approuver les finances »
+*Appareil : ordinateur*
+
+Toutes les pages se trouvent dans l’espace de travail de la communauté sous **« Finances »**. En haut, vous choisissez l’exercice ; il indique aussi son état (ouvert, en bouclement, bouclé).
+
+---
+
+## L’année en un coup d’œil
+
+```d2
+direction: right
+
+budget: Établir le budget\n(exercice précédent, contrats)
+gv1: Assemblée\napprouver le budget {style.fill: "#f8eadf"}
+laufend: Exercice en cours {
+  direction: down
+  akonto: Acomptes et\nfactures QR
+  bank: Encaissements\n(fichier bancaire)
+  mahnung: Propositions de rappel
+  kred: Fournisseurs et\nordres de paiement
+}
+abschluss: Bouclement annuel\n(liste de contrôle, révision)
+gv2: Assemblée\napprouver les comptes {style.fill: "#f8eadf"}
+ea: Décompte individuel\npaiement complémentaire / avoir
+
+budget -> gv1 -> laufend -> abschluss -> gv2 -> ea
+```
+
+Le plus souvent, la même assemblée approuve les comptes annuels de l’exercice précédent et le budget du nouvel exercice.
+
+---
+
+## 1. Établir le budget et le soumettre à l’assemblée
+
+Sous **Finances › Budget**, vous établissez le budget de l’exercice.
+
+![Budget d’une communauté](/screenshots/tenant-admin/desktop/finanzen-budget.png)
+*Vue ordinateur pour `tenant_admin` : budget approuvé avec état, remarque sur les clés de répartition et totaux.*
+
+<Steps>
+1. **Créer une version** – vide, avec **« Reprendre le budget de l’année précédente »** ou en plus avec le réel de l’exercice précédent. À côté de chaque poste figurent le budget et le réel de l’exercice précédent.
+
+2. **Saisir les postes** – pour chaque compte de charges et de produits et pour les versements aux fonds un montant, en option une clé de répartition (sinon la clé standard du compte, sinon la quote-part) et une remarque. L’enregistrement se fait en quittant le champ. Avec le droit de lecture des contrats, vous voyez les montants annuels des contrats actifs comme liste indicative.
+
+3. **Vérifier** – totaux, besoin en contributions et **répartition par unité** (sur clic). Le PDF du budget montre le compte de résultat, la comparaison avec l’exercice précédent, les versements aux fonds et le montant par unité.
+
+4. **« Soumettre à l’assemblée »** – vous choisissez une assemblée de la communauté dont l’ordre du jour est encore modifiable (brouillon ou convoquée). ResiVote crée une proposition avec l’objet « Comptes annuels et budget », titre et texte dans la langue de l’assemblée, et joint le PDF en annexe. **L’annexe est visible pour les propriétaires.** Jusqu’à l’assemblée, vous pouvez retirer la soumission.
+</Steps>
+
+**Après la décision :** si la proposition est acceptée, le budget est **approuvé** (un budget approuvé antérieurement est considéré comme remplacé) ; un refus donne **refusé**. Si le résultat reste ouvert (quorum non atteint, accepté seulement en partie), le budget reste soumis et vous recevez la tâche « Clarifier la décision ». Une version approuvée reste en place ; une nouvelle version nécessite une nouvelle décision.
+
+<Aside type="tip" title="Depuis l’assemblée">
+Dans l’onglet « Ordre du jour » d’une assemblée, la carte de planification **« Finances »** montre pour chaque communauté le budget de l’exercice suivant et les comptes annuels du dernier exercice avec leur état. De là, vous soumettez directement les deux.
+</Aside>
+
+---
+
+## 2. Acomptes et factures QR
+
+### Plan des acomptes
+
+Sous **Finances › Plan des acomptes**, vous choisissez le rythme (mensuel, trimestriel, semestriel, annuel) et le jour d’échéance (du 1er au 28). En option, tous les acomptes de l’année partent dans un seul courrier avec plusieurs sections de paiement QR. La base est le **budget approuvé** ; tant qu’aucun n’est approuvé, les acomptes de l’exercice précédent continuent, et la page indique « Base : exercice précédent, budget non approuvé ». Le rythme et le jour sont verrouillés dès qu’un acompte a été facturé.
+
+### Destinataires de facture
+
+Il y a **une facture** par unité. Sous **Finances › Destinataires de facture**, vous voyez à qui elle est adressée : par défaut au titulaire principal du droit de vote ; vous pouvez choisir un autre propriétaire de l’unité ou une adresse libre (p. ex. une fiduciaire). Les débiteurs sont toujours tous les propriétaires de l’unité, **jamais les usufruitiers**. Si le propriétaire choisi ne détient plus l’unité, le standard s’applique à nouveau.
+
+### Facturation
+
+Sous **Finances › Facturations**, il existe trois types :
+
+![Facturations](/screenshots/tenant-admin/desktop/finanzen-belastungslauf.png)
+*Vue ordinateur pour `tenant_admin` : calculer une nouvelle facturation avec aperçu, en dessous les facturations comptabilisées de l’exercice.*
+
+| Type | Usage |
+|---|---|
+| **Acompte régulier** | Le prochain acompte ouvert du plan pour toutes les unités. |
+| **Facturation rectificative** | Après l’approbation du budget : la différence entre le budget et les acomptes facturés jusque-là, positive ou négative par unité. |
+| **Contribution spéciale** | Montant hors plan, p. ex. un versement au fonds après décision ; avec clé, fonds et en option point de l’ordre du jour. Un montant négatif est un **crédit**. |
+
+Chaque facturation montre d’abord un **aperçu** (montant par unité, débiteur, destinataire, remarques comme des adresses manquantes). Seul « Comptabiliser la facturation » comptabilise. Si quelque chose a changé depuis l’aperçu, ResiVote recalcule et affiche les nouveaux chiffres ; il ne comptabilise jamais de montants non vus. Une facturation comptabilisée n’est jamais supprimée ; les erreurs se compensent par un crédit.
+
+### Émettre les factures
+
+Sous **Finances › Factures**, vous émettez les factures d’une facturation. La confirmation indique au préalable les canaux :
+
+- **Portail :** toujours.
+- **E-mail** avec PDF : si le propriétaire a une adresse et accepte les e-mails.
+- **Courrier :** tous les autres ; le **paquet d’impression** contient ces factures dans un seul PDF.
+
+La facture QR est libellée au nom du compte des cotisations de la **communauté**, avec référence QR (QR-IBAN) ou Creditor Reference (IBAN). Un avoir existant est imputé sur les nouveaux débits ; la facture indique « Avoir imputé » et « À payer ».
+
+Sous **Finances › Postes ouverts**, vous voyez par unité les débits, paiements, avoirs et le niveau de rappel le plus élevé. Il n’existe délibérément pas de « Marquer comme payée » manuel : les paiements arrivent par les encaissements.
+
+![Postes ouverts](/screenshots/tenant-admin/desktop/finanzen-offene-posten.png)
+*Vue ordinateur pour `tenant_admin` : totaux et montants ouverts par unité avec avoir et niveau de rappel.*
+
+---
+
+## 3. Encaissements
+
+Sous **Finances › Encaissements**, vous téléversez le fichier bancaire de l’e-banking sans l’ouvrir ni le convertir. ResiVote reconnaît le format à son contenu :
+
+| Format | Fichiers | Remarque |
+|---|---|---|
+| **camt.054** (avis de crédit ou de débit), **camt.053** (relevé de compte) | `.xml` | recommandé, avec référence structurée |
+| **MT940** (relevé de compte), **MT942** (mouvements) | `.sta`, `.mt940`, `.940`, `.942`, `.txt` | pour les banques ou exportations sans camt |
+| **ZIP** contenant plusieurs de ces fichiers | `.zip` | p. ex. tous les relevés d’un mois en une fois |
+
+Téléverser deux fois le même fichier ne pose pas de problème ; chaque paiement n’est comptabilisé qu’une fois.
+
+![Encaissements](/screenshots/tenant-admin/desktop/finanzen-zahlungseingang.png)
+*Vue ordinateur pour `tenant_admin` : téléverser un fichier camt, en dessous les mouvements bancaires « À comptabiliser ».*
+
+- Est **attribué automatiquement** un crédit portant la référence d’une facture ou d’un rappel. Il solde les postes ouverts, les plus anciens d’abord ; un excédent devient un avoir.
+- Tout le reste reste **« À comptabiliser »** : sans référence ou avec une référence inconnue, débits, frais, monnaie étrangère. Pour chaque ligne, vous choisissez : attribuer à une **facture**, à une **unité** ou à certains postes ouverts, comptabiliser sur un **compte** (p. ex. frais bancaires), attribuer à une **facture fournisseur** (même montant) ou **ignorer** avec justification.
+- **Annuler** est possible à tout moment avec justification : ResiVote passe une contre-écriture et la ligne est de nouveau ouverte.
+
+**MT940 et MT942 :** ces formats n’ont pas de champ de référence propre. ResiVote cherche la référence QR ou la Creditor Reference (RF) dans le texte de l’écriture et vérifie son chiffre de contrôle ; en cas de correspondance, le paiement est attribué automatiquement comme pour camt, sinon il apparaît sous « À comptabiliser ». ResiVote lit le compte à partir de l’IBAN du relevé ; un fichier sans IBAN ou d’un autre compte est refusé.
+
+**ZIP avec plusieurs fichiers :** ResiVote lit les fichiers dans l’ordre de leurs noms, chacun comme une importation distincte. Les fichiers sans contenu bancaire ou d’un autre compte bancaire sont ignorés ; le message après l’importation indique le nombre de fichiers lus et ceux ignorés (« pas un fichier bancaire », « fichier d’un autre compte bancaire »). Si un fichier bancaire du ZIP contient une valeur que la comptabilité ne peut pas reprendre, **tout le ZIP** est refusé et rien n’est importé ; le message nomme le fichier. Limites : au maximum 500 fichiers, 50 Mo compressés, 200 Mo décompressés et 20 Mo par fichier.
+
+<Aside type="caution" title="Un format par compte et par jour">
+camt et MT940 n’ont pas d’identifiant commun pour un paiement. Importez donc un compte bancaire pour les mêmes jours dans **un seul** format, sinon le même paiement serait comptabilisé deux fois. ResiVote refuse un fichier si un fichier dans l’autre format a déjà été importé pour ces jours (« Jours déjà importés dans un autre format »). Un changement de format d’un jour à l’autre est possible.
+</Aside>
+
+<Aside type="note" title="Prestations d’assurance">
+Si vous comptabilisez sur un compte un crédit d’une assurance, vous pouvez indiquer le sinistre de la gestion technique. Le sinistre affiche alors le paiement.
+</Aside>
+
+---
+
+## 4. Rappels
+
+ResiVote **n’envoie jamais de rappel de lui-même**. Un traitement quotidien crée des **propositions de rappel** que vous examinez sous **Finances › Rappels**.
+
+<Steps>
+1. **Examiner les propositions** – par unité et niveau, avec les postes échus, les frais et les intérêts. Dans la boîte de dialogue d’examen, vous désélectionnez des postes, modifiez les frais ou renoncez aux intérêts. S’il reste des paiements « À comptabiliser », la proposition le signale.
+
+2. **Confirmer** – le rappel part immédiatement : portail, e-mail ou courrier dans le paquet d’impression. Les frais et les intérêts sont comptabilisés comme débit. Un paiement portant la référence du rappel solde ses postes, frais compris.
+
+3. **Mettre de côté** – avec un motif, p. ex. en cas d’accord de paiement échelonné.
+</Steps>
+
+**Règles de rappel** (modifiables uniquement avec « Approuver les finances ») : par défaut trois niveaux après 10, 30 et 45 jours, frais de 0 franc, délai de paiement de 10 jours ; au maximum cinq niveaux. L’intérêt moratoire est désactivé par défaut (si activé : 5 %, art. 104 CO). Les rappels se font niveau par niveau : même un poste échu depuis longtemps commence par le premier rappel.
+
+<Aside type="caution" title="Dernier niveau à tous les copropriétaires">
+La facture et les premiers niveaux de rappel vont au destinataire de facture. Le **dernier niveau** mentionne le droit de gage (art. 712i CC) et est envoyé en plus à chaque copropriétaire de l’unité, chacun recevant un exemplaire personnel. ResiVote n’engage pas de poursuites et n’annonce rien au registre foncier ; après le dernier niveau, vous décidez vous-même de la suite.
+</Aside>
+
+---
+
+## 5. Fournisseurs et ordres de paiement
+
+### Saisir une facture
+
+Sous **Finances › Fournisseurs**, vous saisissez les factures des artisans et des fournisseurs.
+
+![Fournisseurs](/screenshots/tenant-admin/desktop/finanzen-kreditoren.png)
+*Vue ordinateur pour `tenant_admin` : compteurs à valider, échues et en retard ; pour chaque facture son état et des remarques comme de nouvelles coordonnées de paiement.*
+
+<Steps>
+1. **« Saisir depuis une facture QR »** – faites glisser le PDF sur la zone. ResiVote lit le code QR et préremplit IBAN, montant, référence et partenaire ; le PDF est classé comme pièce justificative. Sans code QR, vous saisissez les données à la main.
+
+2. **Postes de charges** – pour chaque poste compte de charges, montant et en option clé de répartition. La facture ne peut être soumise que lorsque les postes atteignent le montant de la facture. Si l’IA est activée, ResiVote propose compte et clé ; vous reprenez la proposition ou non.
+
+3. **Lien avec la gestion technique** (facultatif) – indiquer le mandat ou la mesure de renouvellement. Pour une mesure approuvée, la facture reprend la décision comme base d’un prélèvement sur le fonds. Si le mandat a le propriétaire comme porteur des coûts, vous pouvez lui **refacturer** les coûts.
+
+4. **« Enregistrer et soumettre »** – la facture part en validation.
+</Steps>
+
+**Valider, refuser, annuler** nécessite « Approuver les finances » et une seconde personne, sauf si le montant est inférieur à la limite de validation (voir [Validation à quatre yeux](/verwaltung/finanzen/#vier-augen-freigabe-mit-betragsgrenze)). Avec la validation, ResiVote comptabilise la charge. Des remarques comme « nouvel IBAN », « IBAN modifié » ou « doublon possible » figurent sur la ligne.
+
+### Ordre de paiement (pain.001)
+
+Sous **Finances › Ordres de paiement**, vous choisissez le compte bancaire et la date d’exécution. L’aperçu montre les factures validées et échues ; vous sélectionnez et créez l’ordre. Après la **validation** (à nouveau à quatre yeux), vous téléchargez le fichier **pain.001** et le chargez dans l’e-banking. Une facture n’est considérée comme payée que lorsque le débit correspondant figure dans le fichier bancaire.
+
+La page globale **Fournisseurs** (`/admin/payables`) montre les factures de toutes les communautés de votre périmètre ; le traitement se fait dans l’espace de travail.
+
+---
+
+## 6. Transfert de propriété en cours d’année
+
+Lorsque vous saisissez un transfert de propriété (voir [Immeubles et propriétaires](/verwaltung/liegenschaften-eigentuemer/)), la boîte de dialogue demande, pour les communautés dont les finances sont dans ResiVote, comment répartir les coûts de l’année :
+
+- **Au prorata des jours** (par défaut) : coûts et acomptes par propriétaire selon les jours de propriété.
+- **Entièrement à l’acquéreur** : la compensation est réglée par le contrat de vente.
+
+Les postes existants restent chez l’ancien propriétaire. Les acomptes échus à partir de la date de référence vont aux nouveaux propriétaires. Les acomptes déjà envoyés mais pas encore échus apparaissent sous **Finances › Changements de propriétaire** pour décision : « Réécrire » ou « Conserver ». La part du fonds de rénovation reste attachée à l’unité.
+
+---
+
+## 7. Bouclement annuel
+
+Sous **Finances › Clôture annuelle**, dès que l’exercice est terminé et que tous les exercices antérieurs sont bouclés.
+
+![Bouclement annuel](/screenshots/tenant-admin/desktop/finanzen-jahresabschluss.png)
+*Vue ordinateur pour `tenant_admin` : exercice bouclé avec liste de contrôle remplie.*
+
+<Steps>
+1. **Commencer le bouclement** – l’exercice passe à « en bouclement ». Pendant le bouclement, l’exercice n’accepte plus que les écritures de bouclement, de régularisation et d’extourne ; les écritures courantes appartiennent à l’exercice suivant.
+
+2. **Traiter la liste de contrôle** – balance d’essai équilibrée, tous les encaissements attribués, toutes les factures fournisseurs décidées, aucun ordre de paiement ouvert, les comptes des fonds couvrent le capital des fonds, et pour chaque compte bancaire le **solde selon le relevé bancaire** (même 0.00). Les brouillons d’écritures ouverts ne sont qu’une remarque.
+
+3. Comptabiliser les **régularisations et intérêts des fonds**. ResiVote extourne automatiquement les régularisations le premier jour de l’exercice suivant.
+
+4. **Clôturer** – ResiVote comptabilise le résultat sur le report de bénéfice/perte, crée l’exercice suivant, comptabilise le report des soldes et génère les **comptes annuels** (PDF dans la langue de la communauté : bilan, compte de résultat avec exercice précédent, compte des fonds, contributions dues uniquement avec numéros d’unité).
+
+5. **Révision** – vous remettez le **dossier de révision** (ZIP avec comptes annuels, journal, balance, fiches de compte et toutes les pièces) à la réviseuse ou au réviseur. Vous téléversez le **rapport de révision** avec « révisé le / par ».
+
+6. **Soumettre à l’assemblée** – comme le budget. Avec l’approbation, les comptes annuels sont approuvés.
+</Steps>
+
+<Aside type="caution" title="Annulation seulement jusqu’à l’approbation">
+Seul l’**administrateur du mandant** peut, avec justification, ramener un exercice bouclé à « en bouclement », et seulement tant que les comptes annuels n’ont été ni soumis ni approuvés et que l’exercice suivant n’est pas bouclé. Les écritures de résultat et de report sont alors extournées, rien n’est supprimé.
+</Aside>
+
+<Aside type="note" title="Exercice ultérieur avec son propre bilan d’ouverture">
+Si le [bilan d’ouverture a été comptabilisé dans un exercice ultérieur](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten), les exercices vides précédents ne peuvent pas être bouclés ; la page « Clôture annuelle » l’indique. Supprimez les exercices antérieurs vides ou extournez le bilan d’ouverture dans le journal. L’exercice d’ouverture lui-même se boucle normalement, les exercices antérieurs vides ne le bloquent pas.
+</Aside>
+
+**Fonds de rénovation et planification :** si vous utilisez la gestion technique, la carte **Besoin de renouvellement** compare l’état des fonds aux mesures de renouvellement prévues pour les dix prochaines années.
+
+---
+
+## 8. Décompte individuel
+
+Le décompte individuel montre, par unité et par propriétaire, les coûts de l’année selon la clé, les versements aux fonds et les produits, déduction faite des acomptes : il en résulte un **paiement complémentaire** ou un **avoir**. Vous le générez sous **Finances › Décomptes individuels** dès que l’exercice est bouclé.
+
+**Moment** – réglable par communauté (standard de l’administration, voir [Configuration](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten)) :
+
+| Réglage | Déroulement | Naissance de la créance |
+|---|---|---|
+| **Projet avec la convocation** (par défaut) | Après le bouclement comme brouillon ; vous pouvez l’envoyer avec la convocation et l’afficher dans le portail, marqué « Brouillon, sous réserve de l’approbation ». | à l’approbation des comptes annuels |
+| **Après l’approbation** | Après le bouclement comme brouillon réservé à l’administration ; envoi seulement après l’approbation. | à l’approbation des comptes annuels |
+| **Dès la clôture** | Définitif dès le bouclement annuel, facturé, envoyé et visible dans le portail, donc avant l’assemblée ; mention « sous réserve de l’approbation par l’assemblée ». | au bouclement annuel, **avant la décision** |
+
+Le réglage est fixé sur l’exercice au début du bouclement ; une modification ultérieure s’applique à partir du bouclement suivant, jamais rétroactivement.
+
+<Aside type="caution" title="« Dès la clôture » : responsabilité de l’administration">
+Avec ce réglage, la créance naît avant que l’assemblée ait décidé des comptes et de la répartition (art. 712m CC). Sa licéité dépend du règlement ou d’une décision antérieure de la communauté ; la responsabilité du choix incombe à l’administration. ResiVote affiche cet avertissement lors du choix. Si l’assemblée refuse les comptes annuels, ResiVote propose d’annuler les décomptes individuels (uniquement avec « Approuver les finances »). Le cadre juridique doit être confirmé par le cabinet d’avocats.
+</Aside>
+
+**Avoirs :** pour chaque décompte, **imputer** sur le prochain acompte ou **verser**. Ce que propose un nouveau brouillon se règle par communauté sous **Finances › Paramètres › Avoirs du décompte individuel** (par défaut : imputer). Le réglage ne vaut que pour les nouveaux brouillons ; les brouillons existants et les décomptes définitifs restent inchangés, et un choix manuel est conservé même lors d’une nouvelle génération. Si « Verser » est réglé mais qu’aucun IBAN n’est saisi pour le propriétaire, le brouillon propose « imputer » ; « Créer les brouillons » indique combien de décomptes sont concernés. Pour le versement, le propriétaire a besoin d’un IBAN de versement (carte dans le détail du propriétaire) ; ResiVote crée un fichier pain.001 par compte bancaire, puis vous marquez les avoirs comme versés. Un paiement complémentaire part avec une section de paiement QR.
+
+---
+
+## 9. Corrections, conservation, exportation
+
+- **Rien n’est écrasé :** une écriture comptabilisée, une facturation ou un débit ne sont jamais modifiés ni supprimés, seulement extournés (avec justification). Un exercice bouclé n’accepte plus d’écritures.
+- **Conservation 10 ans :** un exercice avec écritures ne peut être supprimé que dix ans après sa fin, uniquement par l’administrateur du mandant et uniquement l’exercice le plus ancien (art. 958f CO). Un exercice vide créé par erreur peut être supprimé tant qu’aucun exercice ultérieur n’en dépend ; l’exercice vide le plus ancien aussi lorsque des exercices ultérieurs existent.
+- **Exportation :** l’exportation du mandant contient pour chaque communauté un dossier `finanzen/` avec les données de base, le journal, les données bancaires, les fournisseurs, les pièces et les comptes annuels.
+
+---
+
+<CardGrid>
+  <LinkCard title="Configurer le module Finances" href="/verwaltung/finanzen/" description="Système financier, rôles, limite de validation, comptes bancaires et bilan d’ouverture." />
+  <LinkCard title="Cotisations et factures (propriétaires)" href="/eigentuemer/finanzen/" description="Ce que les propriétaires voient dans le portail." />
+</CardGrid>
