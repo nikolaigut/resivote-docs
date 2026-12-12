@@ -1,6 +1,6 @@
 ---
-title: Configurare il modulo Finanze
-description: Finanze della PPP in ResiVote (modulo aggiuntivo): cosa copre il modulo, sistema finanziario per comunità, ruoli e approvazioni, configurazione in sei passi e delimitazione rispetto ad Abacus.
+title: "Configurare il modulo Finanze"
+description: "Finanze della PPP in ResiVote (modulo aggiuntivo): cosa copre il modulo, sistema finanziario per comunità, ruoli e approvazioni, configurazione in sei passi e delimitazione rispetto ad Abacus."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ Con il **modulo Finanze** tenete la contabilità di una comunione di proprietà 
 Il modulo Finanze è un **modulo aggiuntivo per amministrazione** e viene attivato da ResiVote. Comporta un supplemento per unità soggetta a licenza, ma solo per le comunioni di cui gestite le finanze in ResiVote. Senza il modulo non vedete pagine finanziarie; le chiavi di ripartizione restano comunque disponibili.
 </Aside>
 
-Come si svolge l’esercizio passo dopo passo è descritto in [Finanze nel corso dell’esercizio](/verwaltung/finanzen-jahreslauf/). Cosa vedono i comproprietari nel portale si trova in [Contributi e fatture](/eigentuemer/finanzen/).
+Come si svolge l’esercizio passo dopo passo è descritto in [Finanze nel corso dell’esercizio](/it/verwaltung/finanzen-jahreslauf/). Cosa vedono i comproprietari nel portale si trova in [Contributi e fatture](/it/eigentuemer/finanzen/).
 
 ---
 
@@ -54,7 +54,7 @@ Per ogni comunità stabilite dove vengono gestite le sue finanze. C’è esattam
 |---|---|
 | **Nessuno** | Predefinito. ResiVote non gestisce finanze per questa comunità; l’ambito «Finanze» manca nell’area di lavoro. |
 | **ResiVote** | Piano dei conti, preventivo, acconti, fornitori e chiusura si svolgono in ResiVote. I comproprietari vedono contributi e fatture nel portale. |
-| **Abacus** | Abacus tiene la contabilità; ResiVote mostra ai comproprietari solo l’estratto conto da Abacus (vedi [Collegamento Abacus](/verwaltung/abacus/)). Una comunità collegata ad Abacus che non ha ancora un sistema riceve automaticamente «Abacus». |
+| **Abacus** | Abacus tiene la contabilità; ResiVote mostra ai comproprietari solo l’estratto conto da Abacus (vedi [Collegamento Abacus](/it/verwaltung/abacus/)). Una comunità collegata ad Abacus che non ha ancora un sistema riceve automaticamente «Abacus». |
 
 <Aside type="caution" title="Cambio solo prima della prima registrazione">
 Il sistema finanziario lo cambia solo l’**amministratore del mandante**. Appena è stato registrato qualcosa in ResiVote, non si può più lasciare «ResiVote». Cambiate quindi all’inizio di un esercizio e riprendete il bilancio di apertura (passo 5 sotto).
@@ -72,7 +72,7 @@ Per le finanze esistono tre autorizzazioni. Valgono sempre solo per le comunità
 | **Modificare le finanze** | Registrare, modificare il preventivo, fatturazioni, registrare e inoltrare fatture fornitori, importare file bancari, confermare solleciti | Contabilità; gestione, assistenza e gestione tecnica tramite l’interruttore |
 | **Approvare le finanze** | Approvare fatture fornitori e ordini di pagamento, modificare limite di approvazione e momento del conteggio individuale, modificare le regole di sollecito | Amministratore dell’organizzazione; contabilità e gestione tramite l’interruttore «Approvare le finanze» |
 
-Solo l’**amministratore del mandante** sceglie il sistema finanziario, annulla una chiusura annuale, elimina esercizi dopo la scadenza del termine di conservazione e cura gli standard dell’amministrazione (momento del conteggio individuale, modello di piano dei conti). Gli interruttori li impostate nel pannello del collaboratore o già nella finestra d’invito (vedi [Amministrazione e team](/verwaltung/administration/)).
+Solo l’**amministratore del mandante** sceglie il sistema finanziario, annulla una chiusura annuale, elimina esercizi dopo la scadenza del termine di conservazione e cura gli standard dell’amministrazione (momento del conteggio individuale, modello di piano dei conti). Gli interruttori li impostate nel pannello del collaboratore o già nella finestra d’invito (vedi [Amministrazione e team](/it/verwaltung/administration/)).
 
 ### Approvazione a quattro occhi con limite d’importo
 
@@ -94,13 +94,13 @@ All’inoltro ResiVote avvisa tutti coloro che possono approvare, e la panoramic
 *Vista computer per `tenant_admin`: standard per il momento del conteggio individuale e sistema finanziario per comunità.*
 
 <Steps>
-1. **Standard dell’amministrazione** – In **Impostazioni › Finanze** (`/admin/settings/finance`) stabilite lo standard per il [momento del conteggio individuale](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung). Le nuove comunità lo riprendono; ogni comunità può modificarlo. Facoltativamente curate qui un vostro **modello di piano dei conti**, modificato come tabella o ripreso dal piano dei conti di una comunità esistente. Senza modello proprio vale il piano dei conti integrato.
+1. **Standard dell’amministrazione** – In **Impostazioni › Finanze** (`/admin/settings/finance`) stabilite lo standard per il [momento del conteggio individuale](/it/verwaltung/finanzen-jahreslauf/#8-conteggio-individuale). Le nuove comunità lo riprendono; ogni comunità può modificarlo. Facoltativamente curate qui un vostro **modello di piano dei conti**, modificato come tabella o ripreso dal piano dei conti di una comunità esistente. Senza modello proprio vale il piano dei conti integrato.
 
 2. **Scegliere il sistema finanziario** – Nella stessa pagina impostate per ogni comunità il sistema finanziario su **ResiVote**. ResiVote crea allora il piano dei conti dal modello (nella lingua della comunità). In seguito nell’area di lavoro della comunità compare l’ambito **«Finanze»**.
 
 3. **Conti bancari e fondi** – In **Finanze › Impostazioni** registrate i conti bancari della comunità (IBAN o QR-IBAN, verificato) con conto contabile e scopo; uno di essi è il conto dei contributi per le fatture QR. Create i fondi, p. es. il fondo di rinnovazione, ciascuno con conto del capitale e conto patrimoniale.
 
-4. **Beneficiario, limite, momento, averi** – Sempre in Impostazioni: il **beneficiario** della sezione di pagamento QR (nome della comunità «c/o» amministrazione), il **limite di approvazione**, se diverso dallo standard il momento del conteggio individuale e, in **«Saldi a credito del conteggio individuale»**, cosa propongono le nuove bozze con un avere: **compensare con la prossima rata d’acconto** (predefinito) o **versare** (vedi [Conteggio individuale](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung)). Questi valori li modifica solo chi ha «Approvare le finanze».
+4. **Beneficiario, limite, momento, averi** – Sempre in Impostazioni: il **beneficiario** della sezione di pagamento QR (nome della comunità «c/o» amministrazione), il **limite di approvazione**, se diverso dallo standard il momento del conteggio individuale e, in **«Saldi a credito del conteggio individuale»**, cosa propongono le nuove bozze con un avere: **compensare con la prossima rata d’acconto** (predefinito) o **versare** (vedi [Conteggio individuale](/it/verwaltung/finanzen-jahreslauf/#8-conteggio-individuale)). Questi valori li modifica solo chi ha «Approvare le finanze».
 
 5. **Esercizio e bilancio di apertura** – Create il primo esercizio (anno civile o p. es. dal 1.7 al 30.6). Il **bilancio di apertura** lo registrate a mano o lo importate con **«Importa da tabella»**: un bilancio di verifica (CSV o XLSX) e facoltativamente le partite aperte per unità. L’anteprima mostra i riscontri per riga e i totali; la registrazione avviene solo quando dare e avere concordano. L’apertura è possibile una sola volta, nel primo esercizio con registrazioni: tutti gli esercizi precedenti devono essere aperti e senza registrazioni (anche stornate). I libri iniziano allora in quell’esercizio; gli esercizi successivi li apre la chiusura con il riporto dei saldi.
 
@@ -129,7 +129,7 @@ Per poter pagare i fornitori, il partner deve avere coordinate di pagamento. Le 
 
 ## 6. Finanze e Abacus
 
-Se una comunità gestisce le sue finanze in Abacus, tutto resta come descritto in [Collegamento Abacus](/verwaltung/abacus/): i comproprietari vedono l’estratto conto in tempo reale da Abacus, conto annuale e preventivo arrivano in PDF dal dossier Abacus. Il modulo Finanze è pensato per le comunità che lavorano senza Abacus o che lasciano Abacus. Un’esportazione delle registrazioni in formato Abacus non è prevista.
+Se una comunità gestisce le sue finanze in Abacus, tutto resta come descritto in [Collegamento Abacus](/it/verwaltung/abacus/): i comproprietari vedono l’estratto conto in tempo reale da Abacus, conto annuale e preventivo arrivano in PDF dal dossier Abacus. Il modulo Finanze è pensato per le comunità che lavorano senza Abacus o che lasciano Abacus. Un’esportazione delle registrazioni in formato Abacus non è prevista.
 
 <Aside type="note" title="Inquadramento giuridico">
 L’implementazione segue il quadro svizzero (contributi secondo la quota di valore, art. 712h CC; fondo di rinnovazione, art. 712l CC; approvazione di preventivo e conto da parte dell’assemblea, art. 712m CC; conservazione 10 anni, art. 958f CO). Singoli punti, come la responsabilità dei comproprietari di un’unità o il conteggio individuale prima della decisione dell’assemblea, vanno confermati da uno studio legale o da una fiduciaria.
@@ -138,6 +138,6 @@ L’implementazione segue il quadro svizzero (contributi secondo la quota di val
 ---
 
 <CardGrid>
-  <LinkCard title="Finanze nel corso dell’esercizio" href="/verwaltung/finanzen-jahreslauf/" description="Preventivo, acconti, incassi, solleciti, fornitori, chiusura e conteggio individuale passo dopo passo." />
-  <LinkCard title="Contributi e fatture (comproprietari)" href="/eigentuemer/finanzen/" description="Cosa vedono i comproprietari nel portale: partite aperte, fatture, solleciti e conteggi individuali." />
+  <LinkCard title="Finanze nel corso dell’esercizio" href="/it/verwaltung/finanzen-jahreslauf/" description="Preventivo, acconti, incassi, solleciti, fornitori, chiusura e conteggio individuale passo dopo passo." />
+  <LinkCard title="Contributi e fatture (comproprietari)" href="/it/eigentuemer/finanzen/" description="Cosa vedono i comproprietari nel portale: partite aperte, fatture, solleciti e conteggi individuali." />
 </CardGrid>

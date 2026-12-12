@@ -1,11 +1,11 @@
 ---
-title: Concept Abacus et maîtrise des données
-description: Concept d’intégration ResiVote–Abacus AbaImmo : principes, canevas, paysage des systèmes, processus sur un cycle d’assemblée, changements de logiciel, cas particuliers, étapes d’introduction et preuves du serveur de test.
+title: "Concept Abacus et maîtrise des données"
+description: "Concept d’intégration ResiVote–Abacus AbaImmo : principes, canevas, paysage des systèmes, processus sur un cycle d’assemblée, changements de logiciel, cas particuliers, étapes d’introduction et preuves du serveur de test."
 ---
 
 import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
-Cette page décrit le concept métier du [raccordement Abacus](/verwaltung/abacus/) : qui gère quelles données, comment les données circulent et quelles règles s’appliquent aux cas particuliers. L’objectif est **un travail, un lieu** : l’administration travaille dans Abacus comme d’habitude, ResiVote prend en charge l’assemblée et le portail client et va chercher lui-même dans Abacus tout ce dont il a besoin. Ce qui naît dans ResiVote et concerne Abacus, ResiVote le réécrit dans Abacus.
+Cette page décrit le concept métier du [raccordement Abacus](/fr/verwaltung/abacus/) : qui gère quelles données, comment les données circulent et quelles règles s’appliquent aux cas particuliers. L’objectif est **un travail, un lieu** : l’administration travaille dans Abacus comme d’habitude, ResiVote prend en charge l’assemblée et le portail client et va chercher lui-même dans Abacus tout ce dont il a besoin. Ce qui naît dans ResiVote et concerne Abacus, ResiVote le réécrit dans Abacus.
 
 <Aside type="note" title="État">
 Concept version 9 (après neuf tours de relecture), mis en œuvre dans la phase pilote. Ce qui n’est pas encore réalisé est marqué **prévu**. Le raccordement utilise les interfaces d’Abacus ; il n’existe pas de partenariat avec Abacus Research AG.
@@ -39,9 +39,9 @@ Concept version 9 (après neuf tours de relecture), mis en œuvre dans la phase 
 
 | Champ | Contenu |
 |---|---|
-| **A · Objectif et utilité** | Tâches courantes sans changer de logiciel : d’environ 14 à 0–1 changement par cycle d’assemblée ([section 6](#6-programmwechsel-heute-und-mit-anbindung)). Pas de double saisie des propriétaires, unités et quotes-parts. Documents et procès-verbal arrivent automatiquement dans le dossier Abacus. |
+| **A · Objectif et utilité** | Tâches courantes sans changer de logiciel : d’environ 14 à 0–1 changement par cycle d’assemblée ([section 6](#6-changements-de-logiciel--aujourdhui-et-avec-le-raccordement)). Pas de double saisie des propriétaires, unités et quotes-parts. Documents et procès-verbal arrivent automatiquement dans le dossier Abacus. |
 | **B · Utilisatrices et utilisateurs** | *Administration, comptabilité :* reste dans Abacus. *Administration, gestion :* planifie les assemblées dans ResiVote. *Propriétaires :* uniquement le portail ResiVote. *Partenaire Abacus :* configure l’accès et les rapports. |
-| **C · Maîtrise des données** | *Abacus :* immeuble, unités, personnes, adresses, coordonnées, rapports de propriété, quotes-parts, comptes annuels, budget, contributions, comptabilité, débiteurs, fournisseurs, entretien. *ResiVote :* assemblée (date, ordre du jour, date de référence, convocation, procurations, présences, vote, quorums, procès-verbal), règles du règlement, accès au portail, notifications, messages, tickets, forum. *Cas limites :* les propriétaires modifient leurs coordonnées dans le portail, elles sont enregistrées dans Abacus. ResiVote gère l’assemblée, une copie avec date, statut et procès-verbal est créée dans Abacus. ResiVote gère les demandes du portail, une tâche peut en option être créée dans Abacus. Détails à la [section 4](#4-datenhoheit-im-detail). |
+| **C · Maîtrise des données** | *Abacus :* immeuble, unités, personnes, adresses, coordonnées, rapports de propriété, quotes-parts, comptes annuels, budget, contributions, comptabilité, débiteurs, fournisseurs, entretien. *ResiVote :* assemblée (date, ordre du jour, date de référence, convocation, procurations, présences, vote, quorums, procès-verbal), règles du règlement, accès au portail, notifications, messages, tickets, forum. *Cas limites :* les propriétaires modifient leurs coordonnées dans le portail, elles sont enregistrées dans Abacus. ResiVote gère l’assemblée, une copie avec date, statut et procès-verbal est créée dans Abacus. ResiVote gère les demandes du portail, une tâche peut en option être créée dans Abacus. Détails à la [section 4](#4-maîtrise-des-données-en-détail). |
 | **D · Interfaces** | *Entity-REST-API* (OData 4, OAuth) : données de base, contrats, assemblée, dossier, débiteurs, tâches. *AbaConnect (SOAP) :* quotes-parts à partir des clés de répartition. *Subscriptions :* modifications des contacts et des documents du dossier. *AbaReport-REST :* PDF à partir d’un rapport propre au client (prévu). |
 | **E · Déclencheurs** | Synchronisation automatique toutes les 15 minutes, bouton « Synchroniser », événements dans ResiVote (assemblée créée ou modifiée, convocation envoyée, procès-verbal validé). |
 | **F · Sécurité et exploitation** | Identifiants chiffrés par mandant ResiVote. L’adresse Abacus doit être en `https` et ne pas pointer vers des réseaux internes. Les écritures vers Abacus sont journalisées. Limite de débit à partir d’Abacus 2026 : 400 requêtes par minute, 40'000 par jour. ResiVote ne supprime jamais, il marque comme inactif ou termine. Protection contre les fins en masse. |
@@ -249,6 +249,6 @@ Testé sur le serveur de test public d’Abacus (version 2026, mandant de démon
 ---
 
 <CardGrid>
-  <LinkCard title="Configurer et utiliser le raccordement Abacus" href="/verwaltung/abacus/" description="Prérequis, configuration en cinq étapes, badges et cas particuliers." />
-  <LinkCard title="Procès-verbal" href="/verwaltung/protokoll/" description="Procès-verbaux infalsifiables avec chaîne de hachage." />
+  <LinkCard title="Configurer et utiliser le raccordement Abacus" href="/fr/verwaltung/abacus/" description="Prérequis, configuration en cinq étapes, badges et cas particuliers." />
+  <LinkCard title="Procès-verbal" href="/fr/verwaltung/protokoll/" description="Procès-verbaux infalsifiables avec chaîne de hachage." />
 </CardGrid>

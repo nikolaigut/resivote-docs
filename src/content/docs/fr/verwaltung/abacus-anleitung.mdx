@@ -1,13 +1,13 @@
 ---
-title: Raccordement Abacus pas à pas
-description: Guide illustré de l’interface ResiVote ↔ Abacus : configuration dans Abacus (utilisateur de service, AbaConnect, Y11) et dans ResiVote (assistant en cinq étapes, première synchronisation), avec des captures annotées à chaque étape.
+title: "Raccordement Abacus pas à pas"
+description: "Guide illustré de l’interface ResiVote ↔ Abacus : configuration dans Abacus (utilisateur de service, AbaConnect, Y11) et dans ResiVote (assistant en cinq étapes, première synchronisation), avec des captures annotées à chaque étape."
 ---
 
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 Ce guide vous accompagne dans toute la configuration : d’abord dans Abacus, puis dans ResiVote. Chaque étape a une capture d’écran. **Les numéros rouges sur l’image correspondent à la liste numérotée en dessous** : elle indique ce que vous cliquez, saisissez ou vérifiez.
 
-Ce que fait le raccordement, qui gère quelles données et comment il fonctionne au quotidien est décrit dans [Configurer et utiliser le raccordement Abacus](/verwaltung/abacus/).
+Ce que fait le raccordement, qui gère quelles données et comment il fonctionne au quotidien est décrit dans [Configurer et utiliser le raccordement Abacus](/fr/verwaltung/abacus/).
 
 <Aside type="note" title="À propos des images">
 Toutes les images sont de vraies captures d’écran. La partie A montre le **serveur de test public d’Abacus** (version 2026, mandant de démonstration 7777) avec la PPE de test 100900 « Musterstrasse 1, 8000 Zürich » ; immeuble, objets, quotes-parts et contrats y ont été créés avec des données fictives. La partie B montre ResiVote, connecté en direct à ce même serveur de test. Le nom de l’utilisateur de test Abacus et le Client-Secret sont masqués. Les interfaces d’Abacus et de ResiVote apparaissent en allemand sur les captures.
@@ -214,7 +214,7 @@ Le test interroge Abacus en lecture seule et n’enregistre rien. N’enregistre
 *Test de connexion réussi avec le serveur de test Abacus.*
 
 1. **Cliquer :** **Tester la connexion**.
-2. **Vérifier :** le message indiquant que la connexion a réussi, qu’1 communauté de PPE a été trouvée et qu’AbaConnect (quotes-parts) fonctionne. En cas d’erreur, voir [Messages fréquents](#häufige-meldungen).
+2. **Vérifier :** le message indiquant que la connexion a réussi, qu’1 communauté de PPE a été trouvée et qu’AbaConnect (quotes-parts) fonctionne. En cas d’erreur, voir [Messages fréquents](#messages-fréquents).
 3. **Cliquer :** **Enregistrer la connexion**.
 
 ### B4 · Vérifier la connexion (Détecter)
@@ -341,7 +341,7 @@ Les deux cartes se trouvent sur la page Abacus sous la carte d’état.
 ![Carte Demandes comme tâches Abacus avec case à cocher](/screenshots/abacus-anleitung/r13-tickets.webp)
 *Demandes comme tâches Abacus.*
 
-1. **Cocher :** **Transmettre les demandes du portail à Abacus comme tâches**, puis choisir le modèle. Condition : le droit sur les tâches pour l’utilisateur de service (A2). Détails : [Demandes du portail comme tâches Abacus](/verwaltung/abacus/#5a-portal-anfragen-als-abacus-pendenz).
+1. **Cocher :** **Transmettre les demandes du portail à Abacus comme tâches**, puis choisir le modèle. Condition : le droit sur les tâches pour l’utilisateur de service (A2). Détails : [Demandes du portail comme tâches Abacus](/fr/verwaltung/abacus/#5a-demandes-du-portail-comme-tâches-abacus).
 
 ---
 
@@ -363,6 +363,6 @@ Les deux cartes se trouvent sur la page Abacus sous la carte d’état.
 ---
 
 <CardGrid>
-  <LinkCard title="Configurer et utiliser le raccordement Abacus" href="/verwaltung/abacus/" description="Prérequis, maîtrise des données, marquage dans l’interface, classements, cycle d’assemblée et cas particuliers." />
-  <LinkCard title="Concept Abacus et maîtrise des données" href="/verwaltung/abacus-konzept/" description="Principes, paysage des systèmes, processus sur un cycle d’assemblée et preuves du serveur de test." />
+  <LinkCard title="Configurer et utiliser le raccordement Abacus" href="/fr/verwaltung/abacus/" description="Prérequis, maîtrise des données, marquage dans l’interface, classements, cycle d’assemblée et cas particuliers." />
+  <LinkCard title="Concept Abacus et maîtrise des données" href="/fr/verwaltung/abacus-konzept/" description="Principes, paysage des systèmes, processus sur un cycle d’assemblée et preuves du serveur de test." />
 </CardGrid>

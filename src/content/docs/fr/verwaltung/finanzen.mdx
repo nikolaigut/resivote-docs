@@ -1,6 +1,6 @@
 ---
-title: Configurer le module Finances
-description: Finances de PPE dans ResiVote (module complémentaire) : ce que couvre le module, système financier par communauté, rôles et validations, configuration en six étapes et délimitation par rapport à Abacus.
+title: "Configurer le module Finances"
+description: "Finances de PPE dans ResiVote (module complémentaire) : ce que couvre le module, système financier par communauté, rôles et validations, configuration en six étapes et délimitation par rapport à Abacus."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ Avec le **module Finances**, vous tenez la comptabilité d’une communauté de 
 Le module Finances est un **module complémentaire par administration** et est activé par ResiVote. Il entraîne un supplément par unité soumise à licence, mais uniquement pour les communautés dont vous tenez les finances dans ResiVote. Sans le module, vous ne voyez aucune page financière ; les clés de répartition restent toutefois disponibles.
 </Aside>
 
-Le déroulement de l’exercice pas à pas est décrit dans [Finances au fil de l’exercice](/verwaltung/finanzen-jahreslauf/). Ce que les propriétaires voient dans le portail figure sous [Cotisations et factures](/eigentuemer/finanzen/).
+Le déroulement de l’exercice pas à pas est décrit dans [Finances au fil de l’exercice](/fr/verwaltung/finanzen-jahreslauf/). Ce que les propriétaires voient dans le portail figure sous [Cotisations et factures](/fr/eigentuemer/finanzen/).
 
 ---
 
@@ -54,7 +54,7 @@ Pour chaque communauté, vous définissez où ses finances sont tenues. Il y a e
 |---|---|
 | **Aucun** | Par défaut. ResiVote ne tient pas de finances pour cette communauté ; le domaine « Finances » n’apparaît pas dans l’espace de travail. |
 | **ResiVote** | Plan comptable, budget, acomptes, fournisseurs et bouclement se font dans ResiVote. Les propriétaires voient leurs cotisations et factures dans le portail. |
-| **Abacus** | Abacus tient la comptabilité ; ResiVote montre aux propriétaires uniquement le relevé de compte d’Abacus (voir [Raccordement Abacus](/verwaltung/abacus/)). Une communauté reliée à Abacus qui n’a pas encore de système reçoit automatiquement « Abacus ». |
+| **Abacus** | Abacus tient la comptabilité ; ResiVote montre aux propriétaires uniquement le relevé de compte d’Abacus (voir [Raccordement Abacus](/fr/verwaltung/abacus/)). Une communauté reliée à Abacus qui n’a pas encore de système reçoit automatiquement « Abacus ». |
 
 <Aside type="caution" title="Changement uniquement avant la première écriture">
 Seul l’**administrateur du mandant** change le système financier. Dès qu’une écriture a été passée dans ResiVote, on ne peut plus quitter « ResiVote ». Changez donc au début d’un exercice et reprenez le bilan d’ouverture (étape 5 ci-dessous).
@@ -72,7 +72,7 @@ Il existe trois autorisations pour les finances. Elles ne valent toujours que po
 | **Modifier les finances** | Comptabiliser, modifier le budget, facturations, saisir et soumettre des factures fournisseurs, importer des fichiers bancaires, confirmer des rappels | Comptabilité ; gestion, assistance et gestion technique via l’interrupteur |
 | **Approuver les finances** | Valider factures fournisseurs et ordres de paiement, modifier la limite de validation et le moment du décompte individuel, modifier les règles de rappel | Administrateur de l’organisation ; comptabilité et gestion via l’interrupteur « Approuver les finances » |
 
-Seul l’**administrateur du mandant** choisit le système financier, annule un bouclement annuel, supprime des exercices après expiration du délai de conservation et gère les standards de l’administration (moment du décompte individuel, modèle de plan comptable). Vous réglez les interrupteurs dans le panneau du collaborateur ou déjà dans la boîte de dialogue d’invitation (voir [Administration et équipe](/verwaltung/administration/)).
+Seul l’**administrateur du mandant** choisit le système financier, annule un bouclement annuel, supprime des exercices après expiration du délai de conservation et gère les standards de l’administration (moment du décompte individuel, modèle de plan comptable). Vous réglez les interrupteurs dans le panneau du collaborateur ou déjà dans la boîte de dialogue d’invitation (voir [Administration et équipe](/fr/verwaltung/administration/)).
 
 ### Validation à quatre yeux avec limite de montant
 
@@ -94,13 +94,13 @@ Lors de la soumission, ResiVote avertit toutes les personnes autorisées à vali
 *Vue ordinateur pour `tenant_admin` : standard pour le moment du décompte individuel et système financier par communauté.*
 
 <Steps>
-1. **Standards de l’administration** : sous **Paramètres › Finances** (`/admin/settings/finance`), vous fixez le standard pour le [moment du décompte individuel](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung). Les nouvelles communautés le reprennent ; chaque communauté peut le modifier. En option, vous gérez ici votre propre **modèle de plan comptable**, édité sous forme de tableau ou repris du plan comptable d’une communauté existante. Sans modèle propre, le plan comptable intégré s’applique.
+1. **Standards de l’administration** : sous **Paramètres › Finances** (`/admin/settings/finance`), vous fixez le standard pour le [moment du décompte individuel](/fr/verwaltung/finanzen-jahreslauf/#8-décompte-individuel). Les nouvelles communautés le reprennent ; chaque communauté peut le modifier. En option, vous gérez ici votre propre **modèle de plan comptable**, édité sous forme de tableau ou repris du plan comptable d’une communauté existante. Sans modèle propre, le plan comptable intégré s’applique.
 
 2. **Choisir le système financier** : sur la même page, vous réglez le système financier de chaque communauté sur **ResiVote**. ResiVote crée alors le plan comptable à partir du modèle (dans la langue de la communauté). Le domaine **« Finances »** apparaît ensuite dans l’espace de travail de la communauté.
 
 3. **Comptes bancaires et fonds** : sous **Finances › Paramètres**, vous saisissez les comptes bancaires de la communauté (IBAN ou QR-IBAN, vérifié) avec compte comptable et but ; l’un d’eux est le compte des cotisations pour les factures QR. Créez les fonds, p. ex. le fonds de rénovation, chacun avec un compte de capital et un compte d’actif.
 
-4. **Bénéficiaire, limite, moment, avoirs** : toujours sous Paramètres : le **bénéficiaire** de la section de paiement QR (nom de la communauté « c/o » administration), la **limite de validation**, si différent du standard le moment du décompte individuel et, sous **« Avoirs du décompte individuel »**, ce que les nouveaux brouillons avec un avoir proposent : **imputer sur le prochain acompte** (par défaut) ou **verser** (voir [Décompte individuel](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung)). Seules les personnes disposant de « Approuver les finances » modifient ces valeurs.
+4. **Bénéficiaire, limite, moment, avoirs** : toujours sous Paramètres : le **bénéficiaire** de la section de paiement QR (nom de la communauté « c/o » administration), la **limite de validation**, si différent du standard le moment du décompte individuel et, sous **« Avoirs du décompte individuel »**, ce que les nouveaux brouillons avec un avoir proposent : **imputer sur le prochain acompte** (par défaut) ou **verser** (voir [Décompte individuel](/fr/verwaltung/finanzen-jahreslauf/#8-décompte-individuel)). Seules les personnes disposant de « Approuver les finances » modifient ces valeurs.
 
 5. **Exercice et bilan d’ouverture** : créez le premier exercice (année civile ou p. ex. du 1.7 au 30.6). Vous comptabilisez le **bilan d’ouverture** à la main ou l’importez avec **« Importer depuis un tableau »** : une balance (CSV ou XLSX) et en option les postes ouverts par unité. L’aperçu montre les constats par ligne et les totaux ; la comptabilisation n’a lieu que lorsque débit et crédit concordent. L’ouverture n’est possible qu’une fois, dans le premier exercice comportant des écritures : tous les exercices antérieurs doivent être ouverts et sans écritures (même extournées). Les livres commencent alors dans cet exercice ; les exercices suivants sont ouverts par le bouclement avec le report des soldes.
 
@@ -129,7 +129,7 @@ Pour pouvoir payer des fournisseurs, le partenaire a besoin de coordonnées de p
 
 ## 6. Finances et Abacus
 
-Si une communauté tient ses finances dans Abacus, tout reste comme décrit dans [Raccordement Abacus](/verwaltung/abacus/) : les propriétaires voient le relevé de compte en direct depuis Abacus, les comptes annuels et le budget proviennent en PDF du dossier Abacus. Le module Finances est destiné aux communautés qui travaillent sans Abacus ou qui quittent Abacus. Une exportation des écritures au format Abacus n’est pas prévue.
+Si une communauté tient ses finances dans Abacus, tout reste comme décrit dans [Raccordement Abacus](/fr/verwaltung/abacus/) : les propriétaires voient le relevé de compte en direct depuis Abacus, les comptes annuels et le budget proviennent en PDF du dossier Abacus. Le module Finances est destiné aux communautés qui travaillent sans Abacus ou qui quittent Abacus. Une exportation des écritures au format Abacus n’est pas prévue.
 
 <Aside type="note" title="Cadre juridique">
 La mise en œuvre suit le cadre suisse (contributions selon la quote-part, art. 712h CC ; fonds de rénovation, art. 712l CC ; approbation du budget et des comptes par l’assemblée, art. 712m CC ; conservation 10 ans, art. 958f CO). Certains points, comme la responsabilité des copropriétaires d’une unité ou le décompte individuel avant la décision de l’assemblée, doivent être confirmés par un cabinet d’avocats ou une fiduciaire.
@@ -138,6 +138,6 @@ La mise en œuvre suit le cadre suisse (contributions selon la quote-part, art. 
 ---
 
 <CardGrid>
-  <LinkCard title="Finances au fil de l’exercice" href="/verwaltung/finanzen-jahreslauf/" description="Budget, acomptes, encaissements, rappels, fournisseurs, bouclement et décompte individuel pas à pas." />
-  <LinkCard title="Cotisations et factures (propriétaires)" href="/eigentuemer/finanzen/" description="Ce que les propriétaires voient dans le portail : postes ouverts, factures, rappels et décomptes individuels." />
+  <LinkCard title="Finances au fil de l’exercice" href="/fr/verwaltung/finanzen-jahreslauf/" description="Budget, acomptes, encaissements, rappels, fournisseurs, bouclement et décompte individuel pas à pas." />
+  <LinkCard title="Cotisations et factures (propriétaires)" href="/fr/eigentuemer/finanzen/" description="Ce que les propriétaires voient dans le portail : postes ouverts, factures, rappels et décomptes individuels." />
 </CardGrid>

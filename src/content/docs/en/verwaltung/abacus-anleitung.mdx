@@ -1,13 +1,13 @@
 ---
-title: Abacus connection step by step
-description: Illustrated guide to the ResiVote ↔ Abacus interface: setup in Abacus (service user, AbaConnect, Y11) and in ResiVote (five-step wizard, first sync), with annotated screenshots for every step.
+title: "Abacus connection step by step"
+description: "Illustrated guide to the ResiVote ↔ Abacus interface: setup in Abacus (service user, AbaConnect, Y11) and in ResiVote (five-step wizard, first sync), with annotated screenshots for every step."
 ---
 
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 This guide takes you through the complete setup: first in Abacus, then in ResiVote. Every step has a screenshot. **The red numbers in the image match the numbered list below it**: that is where you see what to click, enter or check.
 
-What the connection does, who maintains which data and how it works day to day is described in [Set up and use the Abacus connection](/verwaltung/abacus/).
+What the connection does, who maintains which data and how it works day to day is described in [Set up and use the Abacus connection](/en/verwaltung/abacus/).
 
 <Aside type="note" title="About the images">
 All images are real screenshots. Part A shows the **public Abacus test server** (version 2026, demo client 7777) with the test condominium 100900 «Musterstrasse 1, 8000 Zürich»; property, objects, value quotas and contracts were created with fictitious data. Part B shows ResiVote, connected live to exactly this test server. The name of the Abacus test user and the Client Secret are masked. The Abacus and ResiVote interfaces appear in German in the screenshots.
@@ -214,7 +214,7 @@ The test only reads from Abacus and saves nothing. Save only once it is green.
 *Successful connection test with the Abacus test server.*
 
 1. **Click:** **Test connection**.
-2. **Check:** the message that the connection succeeded, 1 condominium community was found and AbaConnect (value quotas) works. For errors see [Common messages](#häufige-meldungen).
+2. **Check:** the message that the connection succeeded, 1 condominium community was found and AbaConnect (value quotas) works. For errors see [Common messages](#common-messages).
 3. **Click:** **Save connection**.
 
 ### B4 · Check the connection (Detect)
@@ -341,7 +341,7 @@ Both cards are on the Abacus page below the status card.
 ![Card Requests as Abacus tasks with checkbox](/screenshots/abacus-anleitung/r13-tickets.webp)
 *Requests as Abacus tasks.*
 
-1. **Tick:** **Pass portal requests to Abacus as tasks**, then choose the template. Prerequisite: the task permission for the service user (A2). Details: [Portal requests as Abacus tasks](/verwaltung/abacus/#5a-portal-anfragen-als-abacus-pendenz).
+1. **Tick:** **Pass portal requests to Abacus as tasks**, then choose the template. Prerequisite: the task permission for the service user (A2). Details: [Portal requests as Abacus tasks](/en/verwaltung/abacus/#5a-portal-requests-as-abacus-tasks).
 
 ---
 
@@ -363,6 +363,6 @@ Both cards are on the Abacus page below the status card.
 ---
 
 <CardGrid>
-  <LinkCard title="Set up and use the Abacus connection" href="/verwaltung/abacus/" description="Prerequisites, data ownership, labels in the interface, storages, meeting cycle and special cases." />
-  <LinkCard title="Abacus concept and data ownership" href="/verwaltung/abacus-konzept/" description="Principles, system landscape, process across a meeting cycle and evidence from the test server." />
+  <LinkCard title="Set up and use the Abacus connection" href="/en/verwaltung/abacus/" description="Prerequisites, data ownership, labels in the interface, storages, meeting cycle and special cases." />
+  <LinkCard title="Abacus concept and data ownership" href="/en/verwaltung/abacus-konzept/" description="Principles, system landscape, process across a meeting cycle and evidence from the test server." />
 </CardGrid>

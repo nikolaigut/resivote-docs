@@ -1,11 +1,11 @@
 ---
-title: Concetto Abacus e sovranità dei dati
-description: Concetto d’integrazione ResiVote–Abacus AbaImmo: principi, canvas, panorama dei sistemi, processo su un ciclo assembleare, cambi di programma, casi particolari, fasi d’introduzione e prove dal server di test.
+title: "Concetto Abacus e sovranità dei dati"
+description: "Concetto d’integrazione ResiVote–Abacus AbaImmo: principi, canvas, panorama dei sistemi, processo su un ciclo assembleare, cambi di programma, casi particolari, fasi d’introduzione e prove dal server di test."
 ---
 
 import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
-Questa pagina descrive il concetto alla base del [collegamento Abacus](/verwaltung/abacus/): chi gestisce quali dati, come fluiscono i dati e quali regole valgono per i casi particolari. L’obiettivo è **un lavoro, un luogo**: l’amministrazione lavora in Abacus come di consueto, ResiVote si occupa dell’assemblea e del portale clienti e preleva da sé in Abacus tutto ciò che serve. Ciò che nasce in ResiVote e riguarda Abacus, ResiVote lo riscrive in Abacus.
+Questa pagina descrive il concetto alla base del [collegamento Abacus](/it/verwaltung/abacus/): chi gestisce quali dati, come fluiscono i dati e quali regole valgono per i casi particolari. L’obiettivo è **un lavoro, un luogo**: l’amministrazione lavora in Abacus come di consueto, ResiVote si occupa dell’assemblea e del portale clienti e preleva da sé in Abacus tutto ciò che serve. Ciò che nasce in ResiVote e riguarda Abacus, ResiVote lo riscrive in Abacus.
 
 <Aside type="note" title="Stato">
 Concetto versione 9 (dopo nove cicli di revisione), implementato nella fase pilota. Ciò che non è ancora implementato è contrassegnato come **previsto**. Il collegamento usa le interfacce di Abacus; non esiste alcun partenariato con Abacus Research AG.
@@ -39,9 +39,9 @@ Concetto versione 9 (dopo nove cicli di revisione), implementato nella fase pilo
 
 | Campo | Contenuto |
 |---|---|
-| **A · Obiettivo e benefici** | Compiti di routine senza cambiare programma: da circa 14 a 0–1 cambi per ciclo assembleare ([sezione 6](#6-programmwechsel-heute-und-mit-anbindung)). Nessuna doppia registrazione di proprietari, unità e quote di valore. Documenti e verbale arrivano automaticamente nel dossier Abacus. |
+| **A · Obiettivo e benefici** | Compiti di routine senza cambiare programma: da circa 14 a 0–1 cambi per ciclo assembleare ([sezione 6](#6-cambi-di-programma-oggi-e-con-il-collegamento)). Nessuna doppia registrazione di proprietari, unità e quote di valore. Documenti e verbale arrivano automaticamente nel dossier Abacus. |
 | **B · Utenti** | *Amministrazione, contabilità:* resta in Abacus. *Amministrazione, gestione:* pianifica le assemblee in ResiVote. *Comproprietari:* solo portale ResiVote. *Partner Abacus:* configura accesso e report. |
-| **C · Sovranità dei dati** | *Abacus:* immobile, unità, persone, indirizzi, dati di contatto, rapporti di proprietà, quote di valore, conto annuale, preventivo, contributi, contabilità, debitori, fornitori, manutenzione. *ResiVote:* assemblea (data, trattande, data di riferimento, convocazione, procure, check-in, votazione, quorum, verbale), regole del regolamento, accessi al portale, notifiche, messaggi, ticket, forum. *Casi limite:* i comproprietari modificano i dati di contatto nel portale, vengono salvati in Abacus. ResiVote gestisce l’assemblea, in Abacus nasce una copia con data, stato e verbale. ResiVote gestisce le richieste del portale, facoltativamente nasce una pendenza in Abacus. Dettagli nella [sezione 4](#4-datenhoheit-im-detail). |
+| **C · Sovranità dei dati** | *Abacus:* immobile, unità, persone, indirizzi, dati di contatto, rapporti di proprietà, quote di valore, conto annuale, preventivo, contributi, contabilità, debitori, fornitori, manutenzione. *ResiVote:* assemblea (data, trattande, data di riferimento, convocazione, procure, check-in, votazione, quorum, verbale), regole del regolamento, accessi al portale, notifiche, messaggi, ticket, forum. *Casi limite:* i comproprietari modificano i dati di contatto nel portale, vengono salvati in Abacus. ResiVote gestisce l’assemblea, in Abacus nasce una copia con data, stato e verbale. ResiVote gestisce le richieste del portale, facoltativamente nasce una pendenza in Abacus. Dettagli nella [sezione 4](#4-sovranità-dei-dati-nel-dettaglio). |
 | **D · Interfacce** | *Entity-REST-API* (OData 4, OAuth): dati di base, contratti, assemblea, dossier, debitori, pendenze. *AbaConnect (SOAP):* quote di valore dalle chiavi di ripartizione. *Subscriptions:* modifiche a contatti e documenti del dossier. *AbaReport-REST:* PDF da un report proprio del cliente (previsto). |
 | **E · Attivatori** | Sincronizzazione automatica ogni 15 minuti, pulsante «Sincronizzare ora», eventi in ResiVote (assemblea creata o modificata, convocazione inviata, verbale approvato). |
 | **F · Sicurezza ed esercizio** | Dati di accesso cifrati per mandante ResiVote. L’indirizzo Abacus deve essere `https` e non può puntare a reti interne. Le scritture verso Abacus vengono registrate. Limite di frequenza da Abacus 2026: 400 richieste al minuto, 40'000 al giorno. ResiVote non elimina mai, segna come inattivo o termina. Protezione contro cessazioni di massa. |
@@ -249,6 +249,6 @@ Testato sul server di test pubblico di Abacus (versione 2026, mandante demo) con
 ---
 
 <CardGrid>
-  <LinkCard title="Configurare e usare il collegamento Abacus" href="/verwaltung/abacus/" description="Requisiti, configurazione in cinque passi, badge e casi particolari." />
-  <LinkCard title="Verbale" href="/verwaltung/protokoll/" description="Verbali a prova di manipolazione con catena di hash." />
+  <LinkCard title="Configurare e usare il collegamento Abacus" href="/it/verwaltung/abacus/" description="Requisiti, configurazione in cinque passi, badge e casi particolari." />
+  <LinkCard title="Verbale" href="/it/verwaltung/protokoll/" description="Verbali a prova di manipolazione con catena di hash." />
 </CardGrid>

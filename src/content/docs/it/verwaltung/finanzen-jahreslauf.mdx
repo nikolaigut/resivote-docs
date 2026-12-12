@@ -1,11 +1,11 @@
 ---
-title: Finanze nel corso dell’esercizio
-description: L’esercizio di una PPP nel modulo Finanze: preventivo e assemblea, acconti e fattura QR, incassi, solleciti, fornitori, trapasso di proprietà, chiusura annuale e conteggio individuale.
+title: "Finanze nel corso dell’esercizio"
+description: "L’esercizio di una PPP nel modulo Finanze: preventivo e assemblea, acconti e fattura QR, incassi, solleciti, fornitori, trapasso di proprietà, chiusura annuale e conteggio individuale."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
-Questa pagina vi guida attraverso un esercizio di una comunità di cui gestite le finanze in ResiVote. La configurazione (sistema finanziario, conti bancari, ruoli, bilancio di apertura) è descritta in [Configurare il modulo Finanze](/verwaltung/finanzen/).
+Questa pagina vi guida attraverso un esercizio di una comunità di cui gestite le finanze in ResiVote. La configurazione (sistema finanziario, conti bancari, ruoli, bilancio di apertura) è descritta in [Configurare il modulo Finanze](/it/verwaltung/finanzen/).
 
 **Ruolo competente:** contabilità o gestione con «Modificare le finanze»; approvazioni con «Approvare le finanze»
 *Dispositivo: computer*
@@ -178,7 +178,7 @@ In **Finanze › Fornitori** registrate le fatture di artigiani e fornitori.
 4. **«Salva e invia»** – la fattura va in approvazione.
 </Steps>
 
-**Approvare, respingere, stornare** richiede «Approvare le finanze» e una seconda persona, salvo se l’importo è inferiore al limite di approvazione (vedi [Approvazione a quattro occhi](/verwaltung/finanzen/#vier-augen-freigabe-mit-betragsgrenze)). Con l’approvazione ResiVote registra il costo. Avvisi come «nuovo IBAN», «IBAN modificato» o «possibile doppione» compaiono sulla riga.
+**Approvare, respingere, stornare** richiede «Approvare le finanze» e una seconda persona, salvo se l’importo è inferiore al limite di approvazione (vedi [Approvazione a quattro occhi](/it/verwaltung/finanzen/#approvazione-a-quattro-occhi-con-limite-dimporto)). Con l’approvazione ResiVote registra il costo. Avvisi come «nuovo IBAN», «IBAN modificato» o «possibile doppione» compaiono sulla riga.
 
 ### Ordine di pagamento (pain.001)
 
@@ -190,7 +190,7 @@ La pagina globale **Fornitori** (`/admin/payables`) mostra le fatture di tutte l
 
 ## 6. Trapasso di proprietà nel corso dell’anno
 
-Quando registrate un trapasso di proprietà (vedi [Immobili e comproprietari](/verwaltung/liegenschaften-eigentuemer/)), per le comunità con finanze in ResiVote la finestra chiede come ripartire i costi dell’anno:
+Quando registrate un trapasso di proprietà (vedi [Immobili e comproprietari](/it/verwaltung/liegenschaften-eigentuemer/)), per le comunità con finanze in ResiVote la finestra chiede come ripartire i costi dell’anno:
 
 - **Pro rata per giorni** (predefinito): costi e acconti per proprietario secondo i giorni di proprietà.
 - **Interamente all’acquirente**: il conguaglio è regolato dal contratto di compravendita.
@@ -225,7 +225,7 @@ Solo l’**amministratore del mandante** può, con motivazione, riportare un ese
 </Aside>
 
 <Aside type="note" title="Esercizio successivo con proprio bilancio di apertura">
-Se il [bilancio di apertura è stato registrato in un esercizio successivo](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten), gli esercizi vuoti precedenti non possono essere chiusi; la pagina «Chiusura annuale» lo segnala. Eliminate gli esercizi precedenti vuoti o stornate il bilancio di apertura nel giornale. L’esercizio di apertura stesso lo chiudete normalmente, gli esercizi precedenti vuoti non lo bloccano.
+Se il [bilancio di apertura è stato registrato in un esercizio successivo](/it/verwaltung/finanzen/#4-configurazione-in-sei-passi), gli esercizi vuoti precedenti non possono essere chiusi; la pagina «Chiusura annuale» lo segnala. Eliminate gli esercizi precedenti vuoti o stornate il bilancio di apertura nel giornale. L’esercizio di apertura stesso lo chiudete normalmente, gli esercizi precedenti vuoti non lo bloccano.
 </Aside>
 
 **Fondo di rinnovazione e pianificazione:** se usate la gestione tecnica, la scheda **Fabbisogno di rinnovo** confronta lo stato dei fondi con le misure di rinnovo previste per i prossimi dieci anni.
@@ -236,7 +236,7 @@ Se il [bilancio di apertura è stato registrato in un esercizio successivo](/ver
 
 Il conteggio individuale mostra per unità e proprietario i costi dell’anno secondo la chiave, i versamenti ai fondi e i ricavi, dedotti gli acconti: ne risulta un **conguaglio** o un **avere**. Lo generate in **Finanze › Conteggi individuali** non appena l’esercizio è chiuso.
 
-**Momento** – regolabile per comunità (standard dell’amministrazione, vedi [Configurazione](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten)):
+**Momento** – regolabile per comunità (standard dell’amministrazione, vedi [Configurazione](/it/verwaltung/finanzen/#4-configurazione-in-sei-passi)):
 
 | Impostazione | Svolgimento | Nascita del credito |
 |---|---|---|
@@ -263,6 +263,6 @@ Con questa impostazione il credito nasce prima che l’assemblea abbia deciso su
 ---
 
 <CardGrid>
-  <LinkCard title="Configurare il modulo Finanze" href="/verwaltung/finanzen/" description="Sistema finanziario, ruoli, limite di approvazione, conti bancari e bilancio di apertura." />
-  <LinkCard title="Contributi e fatture (comproprietari)" href="/eigentuemer/finanzen/" description="Cosa vedono i comproprietari nel portale." />
+  <LinkCard title="Configurare il modulo Finanze" href="/it/verwaltung/finanzen/" description="Sistema finanziario, ruoli, limite di approvazione, conti bancari e bilancio di apertura." />
+  <LinkCard title="Contributi e fatture (comproprietari)" href="/it/eigentuemer/finanzen/" description="Cosa vedono i comproprietari nel portale." />
 </CardGrid>

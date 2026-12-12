@@ -1,11 +1,11 @@
 ---
-title: Finances au fil de l’exercice
-description: L’exercice d’une PPE dans le module Finances : budget et assemblée, acomptes et facture QR, encaissements, rappels, fournisseurs, transfert de propriété, bouclement annuel et décompte individuel.
+title: "Finances au fil de l’exercice"
+description: "L’exercice d’une PPE dans le module Finances : budget et assemblée, acomptes et facture QR, encaissements, rappels, fournisseurs, transfert de propriété, bouclement annuel et décompte individuel."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
-Cette page vous guide à travers un exercice d’une communauté dont vous tenez les finances dans ResiVote. La configuration (système financier, comptes bancaires, rôles, bilan d’ouverture) est décrite dans [Configurer le module Finances](/verwaltung/finanzen/).
+Cette page vous guide à travers un exercice d’une communauté dont vous tenez les finances dans ResiVote. La configuration (système financier, comptes bancaires, rôles, bilan d’ouverture) est décrite dans [Configurer le module Finances](/fr/verwaltung/finanzen/).
 
 **Rôle responsable :** comptabilité ou gestion avec « Modifier les finances » ; validations avec « Approuver les finances »
 *Appareil : ordinateur*
@@ -178,7 +178,7 @@ Sous **Finances › Fournisseurs**, vous saisissez les factures des artisans et 
 4. **« Enregistrer et soumettre »** – la facture part en validation.
 </Steps>
 
-**Valider, refuser, annuler** nécessite « Approuver les finances » et une seconde personne, sauf si le montant est inférieur à la limite de validation (voir [Validation à quatre yeux](/verwaltung/finanzen/#vier-augen-freigabe-mit-betragsgrenze)). Avec la validation, ResiVote comptabilise la charge. Des remarques comme « nouvel IBAN », « IBAN modifié » ou « doublon possible » figurent sur la ligne.
+**Valider, refuser, annuler** nécessite « Approuver les finances » et une seconde personne, sauf si le montant est inférieur à la limite de validation (voir [Validation à quatre yeux](/fr/verwaltung/finanzen/#validation-à-quatre-yeux-avec-limite-de-montant)). Avec la validation, ResiVote comptabilise la charge. Des remarques comme « nouvel IBAN », « IBAN modifié » ou « doublon possible » figurent sur la ligne.
 
 ### Ordre de paiement (pain.001)
 
@@ -190,7 +190,7 @@ La page globale **Fournisseurs** (`/admin/payables`) montre les factures de tout
 
 ## 6. Transfert de propriété en cours d’année
 
-Lorsque vous saisissez un transfert de propriété (voir [Immeubles et propriétaires](/verwaltung/liegenschaften-eigentuemer/)), la boîte de dialogue demande, pour les communautés dont les finances sont dans ResiVote, comment répartir les coûts de l’année :
+Lorsque vous saisissez un transfert de propriété (voir [Immeubles et propriétaires](/fr/verwaltung/liegenschaften-eigentuemer/)), la boîte de dialogue demande, pour les communautés dont les finances sont dans ResiVote, comment répartir les coûts de l’année :
 
 - **Au prorata des jours** (par défaut) : coûts et acomptes par propriétaire selon les jours de propriété.
 - **Entièrement à l’acquéreur** : la compensation est réglée par le contrat de vente.
@@ -225,7 +225,7 @@ Seul l’**administrateur du mandant** peut, avec justification, ramener un exer
 </Aside>
 
 <Aside type="note" title="Exercice ultérieur avec son propre bilan d’ouverture">
-Si le [bilan d’ouverture a été comptabilisé dans un exercice ultérieur](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten), les exercices vides précédents ne peuvent pas être bouclés ; la page « Clôture annuelle » l’indique. Supprimez les exercices antérieurs vides ou extournez le bilan d’ouverture dans le journal. L’exercice d’ouverture lui-même se boucle normalement, les exercices antérieurs vides ne le bloquent pas.
+Si le [bilan d’ouverture a été comptabilisé dans un exercice ultérieur](/fr/verwaltung/finanzen/#4-configuration-en-six-étapes), les exercices vides précédents ne peuvent pas être bouclés ; la page « Clôture annuelle » l’indique. Supprimez les exercices antérieurs vides ou extournez le bilan d’ouverture dans le journal. L’exercice d’ouverture lui-même se boucle normalement, les exercices antérieurs vides ne le bloquent pas.
 </Aside>
 
 **Fonds de rénovation et planification :** si vous utilisez la gestion technique, la carte **Besoin de renouvellement** compare l’état des fonds aux mesures de renouvellement prévues pour les dix prochaines années.
@@ -236,7 +236,7 @@ Si le [bilan d’ouverture a été comptabilisé dans un exercice ultérieur](/v
 
 Le décompte individuel montre, par unité et par propriétaire, les coûts de l’année selon la clé, les versements aux fonds et les produits, déduction faite des acomptes : il en résulte un **paiement complémentaire** ou un **avoir**. Vous le générez sous **Finances › Décomptes individuels** dès que l’exercice est bouclé.
 
-**Moment** – réglable par communauté (standard de l’administration, voir [Configuration](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten)) :
+**Moment** – réglable par communauté (standard de l’administration, voir [Configuration](/fr/verwaltung/finanzen/#4-configuration-en-six-étapes)) :
 
 | Réglage | Déroulement | Naissance de la créance |
 |---|---|---|
@@ -263,6 +263,6 @@ Avec ce réglage, la créance naît avant que l’assemblée ait décidé des co
 ---
 
 <CardGrid>
-  <LinkCard title="Configurer le module Finances" href="/verwaltung/finanzen/" description="Système financier, rôles, limite de validation, comptes bancaires et bilan d’ouverture." />
-  <LinkCard title="Cotisations et factures (propriétaires)" href="/eigentuemer/finanzen/" description="Ce que les propriétaires voient dans le portail." />
+  <LinkCard title="Configurer le module Finances" href="/fr/verwaltung/finanzen/" description="Système financier, rôles, limite de validation, comptes bancaires et bilan d’ouverture." />
+  <LinkCard title="Cotisations et factures (propriétaires)" href="/fr/eigentuemer/finanzen/" description="Ce que les propriétaires voient dans le portail." />
 </CardGrid>

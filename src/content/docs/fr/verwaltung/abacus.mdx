@@ -1,6 +1,6 @@
 ---
-title: Configurer et utiliser le raccordement Abacus
-description: Raccordement facultatif à Abacus AbaImmo (phase pilote) : prérequis, configuration en cinq étapes, maîtrise des données, marquage dans l’interface et cas particuliers.
+title: "Configurer et utiliser le raccordement Abacus"
+description: "Raccordement facultatif à Abacus AbaImmo (phase pilote) : prérequis, configuration en cinq étapes, maîtrise des données, marquage dans l’interface et cas particuliers."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ Les administrations qui gèrent leurs communautés de PPE dans **Abacus AbaImmo*
 Le raccordement est **facultatif**. ResiVote fonctionne entièrement sans Abacus : sans connexion, assemblées, portail et importation fonctionnent comme avant, et rien n’en apparaît dans l’interface. Le raccordement utilise les interfaces d’Abacus ; il n’existe pas de partenariat avec Abacus Research AG.
 </Aside>
 
-Le concept métier avec processus, diagrammes et preuves de test se trouve sous [Concept Abacus et maîtrise des données](/verwaltung/abacus-konzept/). Un guide illustré avec des captures d’écran d’Abacus et de ResiVote à chaque étape figure sous [Raccordement Abacus pas à pas](/verwaltung/abacus-anleitung/).
+Le concept métier avec processus, diagrammes et preuves de test se trouve sous [Concept Abacus et maîtrise des données](/fr/verwaltung/abacus-konzept/). Un guide illustré avec des captures d’écran d’Abacus et de ResiVote à chaque étape figure sous [Raccordement Abacus pas à pas](/fr/verwaltung/abacus-anleitung/).
 
 ---
 
@@ -26,7 +26,7 @@ Le concept métier avec processus, diagrammes et preuves de test se trouve sous 
 | Mandant activé pour l’API Abacus (programme Q910 ou Q926) | Accès de l’extérieur | oui |
 | Utilisateur de service avec Client-ID et Client-Secret (Q910, « Abacus API-Verbindung ») | Connexion de ResiVote (OAuth) | oui |
 | Droit `realestate.readwrite` pour l’utilisateur de service | Réécrire assemblée, dossier et coordonnées ; avec seulement `read`, la lecture fonctionne | recommandé |
-| Droit `issue.readwrite` pour l’utilisateur de service | Transmettre les demandes du portail comme tâches ([section 5a](#5a-portal-anfragen-als-abacus-pendenz)) | seulement pour cela |
+| Droit `issue.readwrite` pour l’utilisateur de service | Transmettre les demandes du portail comme tâches ([section 5a](#5a-demandes-du-portail-comme-tâches-abacus)) | seulement pour cela |
 | Option AbaConnect et un utilisateur AbaConnect avec mot de passe | Lire les **quotes-parts** (l’API REST ne les connaît pas) | facultatif |
 | Exercice configuré dans Abacus | Créer des assemblées **ordinaires** dans Abacus | pour les assemblées ordinaires |
 
@@ -42,7 +42,7 @@ La configuration se trouve sous **Paramètres › Abacus** (`/admin/settings/aba
 *Vue ordinateur pour `tenant_admin` : saisir et tester les identifiants avant d’enregistrer quoi que ce soit.*
 
 <Aside type="tip" title="Avec des images à chaque clic">
-Le [guide pas à pas](/verwaltung/abacus-anleitung/) montre la configuration dans Abacus (utilisateur de service, AbaConnect, Y11) et dans ResiVote avec des captures annotées, prises sur le serveur de test Abacus.
+Le [guide pas à pas](/fr/verwaltung/abacus-anleitung/) montre la configuration dans Abacus (utilisateur de service, AbaConnect, Y11) et dans ResiVote avec des captures annotées, prises sur le serveur de test Abacus.
 </Aside>
 
 <Steps>
@@ -50,7 +50,7 @@ Le [guide pas à pas](/verwaltung/abacus-anleitung/) montre la configuration dan
 
 2. **Détecter** – ResiVote lit (en lecture seule) quels immeubles sont en propriété par étages, quel type de contrat ont les contrats de PPE et si la somme des quotes-parts est correcte. Chaque mandant Abacus définit lui-même les codes du type de contrat ; ResiVote propose celui qui convient, vous le reprenez en un clic.
 
-3. **Classements** – pour chaque type de document, vous choisissez dossier, classement et en option dossier dans Abacus (voir [section 5](#5-ablagen-im-abacus-dossier)). S’il n’y a qu’un classement adapté, il est présélectionné. **« Vérifier les classements »** contrôle en lecture seule que tout existe.
+3. **Classements** – pour chaque type de document, vous choisissez dossier, classement et en option dossier dans Abacus (voir [section 5](#5-classements-dans-le-dossier-abacus)). S’il n’y a qu’un classement adapté, il est présélectionné. **« Vérifier les classements »** contrôle en lecture seule que tout existe.
 
 4. **Essai à blanc** – montre ce qui serait créé, relié, modifié ou terminé. **Rien n’est écrit**.
 
@@ -88,7 +88,7 @@ Chaque information a exactement un système de référence. L’autre système n
 | Ordre du jour, procurations, présences, votes, quorums | ResiVote | ResiVote uniquement | Pas de synchronisation ; la liste des participants Abacus reste vide. Présences et résultats figurent dans le procès-verbal. |
 | Convocation et procès-verbal (PDF) | ResiVote | ResiVote → Abacus | Arrivent automatiquement dans le dossier de l’assemblée. |
 | Comptes annuels, budget (PDF) | Abacus | Abacus → ResiVote | Classer comme d’habitude dans le dossier Abacus ; ResiVote les propose comme documents d’assemblée. |
-| Relevé de compte (débits, paiements) | Abacus | Abacus → portail, lecture seule | Les propriétaires le voient en direct sous « Mon compte ». Vaut pour les communautés avec système financier « Abacus » ; si vous tenez les finances d’une communauté dans le [module Finances](/verwaltung/finanzen/), Abacus ne fournit pas de relevé pour elle. |
+| Relevé de compte (débits, paiements) | Abacus | Abacus → portail, lecture seule | Les propriétaires le voient en direct sous « Mon compte ». Vaut pour les communautés avec système financier « Abacus » ; si vous tenez les finances d’une communauté dans le [module Finances](/fr/verwaltung/finanzen/), Abacus ne fournit pas de relevé pour elle. |
 | Demandes du portail (tickets) | ResiVote | ResiVote → Abacus, facultatif | Sur demande comme tâche dans Abacus, avec titre, description et statut. Les réponses restent dans ResiVote. |
 | Accès au portail, communications, forum | ResiVote | ResiVote uniquement | Pas de synchronisation. |
 
@@ -146,7 +146,7 @@ Abacus définit par dossier quels classements sont autorisés, et chez le client
 | Procès-verbal | ResiVote → Abacus | Assemblée | `Protokoll_<Datum>_<Hash 8>.pdf` |
 | Convocation avec documents | ResiVote → Abacus | Assemblée | `Einladung_<Datum>.pdf` |
 
-C’est la **version ResiVote du procès-verbal** avec son hash qui fait foi (voir [Procès-verbal](/verwaltung/protokoll/)) ; la copie Abacus porte le hash dans son nom de fichier.
+C’est la **version ResiVote du procès-verbal** avec son hash qui fait foi (voir [Procès-verbal](/fr/verwaltung/protokoll/)) ; la copie Abacus porte le hash dans son nom de fichier.
 
 ---
 
@@ -173,7 +173,7 @@ En option, ResiVote crée en plus chaque nouvelle demande du portail des propri�
 | Ouvert, avec réponse de l’administration | InProgress |
 | Résolu ou fermé | Closed |
 
-Vous continuez à écrire les réponses au propriétaire dans ResiVote ([Tickets et tâches](/verwaltung/tickets-pendenzen/)). Chaque demande transmise porte le badge **« Vers Abacus »** avec le numéro de la tâche.
+Vous continuez à écrire les réponses au propriétaire dans ResiVote ([Tickets et tâches](/fr/verwaltung/tickets-pendenzen/)). Chaque demande transmise porte le badge **« Vers Abacus »** avec le numéro de la tâche.
 
 ![Badge « Vers Abacus » sur une demande](/screenshots/tenant-admin/desktop/abacus-ticket-badge.png)
 *Vue ordinateur pour `tenant_admin` : la demande est dans Abacus la tâche TASK-27.*
@@ -192,7 +192,7 @@ Vous continuez à écrire les réponses au propriétaire dans ResiVote ([Tickets
 <Steps>
 1. **En continu :** vous saisissez les transferts de propriété, changements d’adresse, nouvelles unités et quotes-parts comme d’habitude dans Abacus. ResiVote les reprend automatiquement ; les nouveaux propriétaires reçoivent sur demande l’invitation au portail.
 2. **Bouclement annuel :** classer les comptes annuels et le budget en PDF dans le dossier Abacus. ResiVote les propose, vous les reprenez en un clic.
-3. **Préparation :** créer l’assemblée dans ResiVote ([Préparer une assemblée](/verwaltung/versammlung-erstellen/)). ResiVote la crée dans Abacus et transmet les changements ultérieurs de date ou de lieu. La convocation arrive dans le dossier.
+3. **Préparation :** créer l’assemblée dans ResiVote ([Préparer une assemblée](/fr/verwaltung/versammlung-erstellen/)). ResiVote la crée dans Abacus et transmet les changements ultérieurs de date ou de lieu. La convocation arrive dans le dossier.
 4. **Tenue :** présences, votes et quorums se font uniquement dans ResiVote.
 5. **Suivi :** après la validation, ResiVote transmet le PDF du procès-verbal dans le dossier de l’assemblée et la passe à « terminée » dans Abacus.
 6. **Toute l’année :** les propriétaires modifient leurs coordonnées dans le portail (cela arrive dans Abacus) et voient leur relevé de compte d’Abacus. Leurs demandes apparaissent sur demande comme tâches dans Abacus.
@@ -237,6 +237,6 @@ Pour que les propriétaires n’aient pas deux portails, réglez dans Abacus le 
 ---
 
 <CardGrid>
-  <LinkCard title="Concept Abacus et maîtrise des données" href="/verwaltung/abacus-konzept/" description="Principes, paysage des systèmes, processus sur un cycle d’assemblée et preuves du serveur de test." />
-  <LinkCard title="Immeubles et propriétaires" href="/verwaltung/liegenschaften-eigentuemer/" description="Données de base, quotes-parts et modèles de droit de vote dans ResiVote." />
+  <LinkCard title="Concept Abacus et maîtrise des données" href="/fr/verwaltung/abacus-konzept/" description="Principes, paysage des systèmes, processus sur un cycle d’assemblée et preuves du serveur de test." />
+  <LinkCard title="Immeubles et propriétaires" href="/fr/verwaltung/liegenschaften-eigentuemer/" description="Données de base, quotes-parts et modèles de droit de vote dans ResiVote." />
 </CardGrid>

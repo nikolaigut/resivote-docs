@@ -1,6 +1,6 @@
 ---
-title: Setting up the finance module
-description: Condominium finances in ResiVote (add-on module): what the module covers, one finance system per community, roles and approvals, setup in six steps and how it relates to Abacus.
+title: "Setting up the finance module"
+description: "Condominium finances in ResiVote (add-on module): what the module covers, one finance system per community, roles and approvals, setup in six steps and how it relates to Abacus."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ With the **finance module** you keep the accounts of a condominium ownership com
 The finance module is an **add-on module per property management company** and is enabled by ResiVote. It costs a surcharge per licensed unit, but only for communities whose finances you keep in ResiVote. Without the module you see no finance pages; allocation keys are available nonetheless.
 </Aside>
 
-How the financial year runs step by step is described in [Finances through the financial year](/verwaltung/finanzen-jahreslauf/). What owners see in the portal is under [Contributions & invoices](/eigentuemer/finanzen/).
+How the financial year runs step by step is described in [Finances through the financial year](/en/verwaltung/finanzen-jahreslauf/). What owners see in the portal is under [Contributions & invoices](/en/eigentuemer/finanzen/).
 
 ---
 
@@ -54,7 +54,7 @@ For each community you decide where its finances are kept. There is exactly one 
 |---|---|
 | **None** | Default. ResiVote keeps no finances for this community; the “Finance” area is missing from the workspace. |
 | **ResiVote** | Chart of accounts, budget, advance payments, payables and closing run in ResiVote. Owners see their contributions and invoices in the portal. |
-| **Abacus** | Abacus keeps the accounts; ResiVote only shows owners the account statement from Abacus (see [Abacus connection](/verwaltung/abacus/)). A community linked to Abacus that has no system yet automatically gets “Abacus”. |
+| **Abacus** | Abacus keeps the accounts; ResiVote only shows owners the account statement from Abacus (see [Abacus connection](/en/verwaltung/abacus/)). A community linked to Abacus that has no system yet automatically gets “Abacus”. |
 
 <Aside type="caution" title="Switching only before the first posting">
 Only the **tenant administrator** changes the finance system. Once anything has been posted in ResiVote, “ResiVote” can no longer be left. Therefore switch at the start of a financial year and take over the opening balance sheet (step 5 below).
@@ -72,7 +72,7 @@ There are three permissions for finances. They always apply only to the communit
 | **Edit finances** | Post entries, edit the budget, charge runs, record and submit supplier invoices, import bank files, confirm reminders | Accounting; property management, assistants and technical management via the switch |
 | **Approve finances** | Approve supplier invoices and payment orders, change the approval limit and the timing of the individual statement, change dunning rules | Organization admin; accounting and property management via the switch “Approve finances” |
 
-Only the **tenant administrator** chooses the finance system, reopens a year-end closing, deletes financial years after the retention period and maintains the company's defaults (timing of the individual statement, chart of accounts template). You set the switches in the staff drawer or already in the invitation dialog (see [Administration & team](/verwaltung/administration/)).
+Only the **tenant administrator** chooses the finance system, reopens a year-end closing, deletes financial years after the retention period and maintains the company's defaults (timing of the individual statement, chart of accounts template). You set the switches in the staff drawer or already in the invitation dialog (see [Administration & team](/en/verwaltung/administration/)).
 
 ### Four-eyes approval with an amount limit
 
@@ -94,13 +94,13 @@ On submission, ResiVote notifies everyone allowed to approve, and the overview c
 *Desktop view for `tenant_admin`: default timing of the individual statement and finance system per community.*
 
 <Steps>
-1. **Company defaults** – Under **Settings › Finance** (`/admin/settings/finance`) you set the default for the [timing of the individual statement](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung). New communities take it over; each community can override it. Optionally you maintain your own **chart of accounts template** here, edited as a table or copied from the chart of accounts of an existing community. Without your own template, the built-in chart of accounts applies.
+1. **Company defaults** – Under **Settings › Finance** (`/admin/settings/finance`) you set the default for the [timing of the individual statement](/en/verwaltung/finanzen-jahreslauf/#8-individual-statement). New communities take it over; each community can override it. Optionally you maintain your own **chart of accounts template** here, edited as a table or copied from the chart of accounts of an existing community. Without your own template, the built-in chart of accounts applies.
 
 2. **Choose the finance system** – On the same page you set the finance system of each community to **ResiVote**. ResiVote then creates the chart of accounts from the template (in the community's language). The **“Finance”** area then appears in the community's workspace.
 
 3. **Bank accounts and funds** – Under **Finance › Settings** you enter the community's bank accounts (IBAN or QR-IBAN, validated) with ledger account and purpose; one of them is the contribution account for QR invoices. Create the funds, e.g. the renewal fund, each with a capital and an asset account.
 
-4. **Payee, limit, timing, credits** – Also under Settings: the **payee** of the QR payment part (community name “c/o” property manager), the **approval limit**, the timing of the individual statement if it differs from the default, and under **“Credits from the individual statement”** what new drafts with a credit suggest: **offset against the next advance payment** (default) or **pay out** (see [Individual statement](/verwaltung/finanzen-jahreslauf/#8-einzelabrechnung)). Only people with “Approve finances” change these values.
+4. **Payee, limit, timing, credits** – Also under Settings: the **payee** of the QR payment part (community name “c/o” property manager), the **approval limit**, the timing of the individual statement if it differs from the default, and under **“Credits from the individual statement”** what new drafts with a credit suggest: **offset against the next advance payment** (default) or **pay out** (see [Individual statement](/en/verwaltung/finanzen-jahreslauf/#8-individual-statement)). Only people with “Approve finances” change these values.
 
 5. **Financial year and opening balance sheet** – Create the first financial year (calendar year or e.g. 1 July to 30 June). Post the **opening balance sheet** by hand or import it with **“Import from table”**: a trial balance (CSV or XLSX) and optionally the open items per unit. The preview shows findings per row and the totals; nothing is posted until debit and credit match. Opening is only possible once, in the first financial year with postings: all earlier years must be open and without postings (including reversed ones). The books then start in that year; later years are opened by the closing with the balance carried forward.
 
@@ -129,7 +129,7 @@ To pay suppliers, the partner needs payment details. You enter them in the partn
 
 ## 6. Finances and Abacus
 
-If a community keeps its finances in Abacus, everything stays as described in [Abacus connection](/verwaltung/abacus/): owners see the account statement live from Abacus, and the annual accounts and budget come as PDFs from the Abacus dossier. The finance module is intended for communities that work without Abacus or move away from Abacus. An export of postings in Abacus format is not planned.
+If a community keeps its finances in Abacus, everything stays as described in [Abacus connection](/en/verwaltung/abacus/): owners see the account statement live from Abacus, and the annual accounts and budget come as PDFs from the Abacus dossier. The finance module is intended for communities that work without Abacus or move away from Abacus. An export of postings in Abacus format is not planned.
 
 <Aside type="note" title="Legal framework">
 The implementation follows the Swiss framework (contributions by value quota, Art. 712h Swiss Civil Code; renewal fund, Art. 712l Swiss Civil Code; approval of budget and accounts by the meeting, Art. 712m Swiss Civil Code; 10-year retention, Art. 958f Code of Obligations). Individual points, such as the liability of co-owners of a unit or the individual statement before the meeting's resolution, are to be confirmed by a law firm or fiduciary.
@@ -138,6 +138,6 @@ The implementation follows the Swiss framework (contributions by value quota, Ar
 ---
 
 <CardGrid>
-  <LinkCard title="Finances through the financial year" href="/verwaltung/finanzen-jahreslauf/" description="Budget, advance payments, incoming payments, dunning, payables, closing and individual statement step by step." />
-  <LinkCard title="Contributions & invoices (owners)" href="/eigentuemer/finanzen/" description="What owners see in the portal: open items, invoices, reminders and individual statements." />
+  <LinkCard title="Finances through the financial year" href="/en/verwaltung/finanzen-jahreslauf/" description="Budget, advance payments, incoming payments, dunning, payables, closing and individual statement step by step." />
+  <LinkCard title="Contributions & invoices (owners)" href="/en/eigentuemer/finanzen/" description="What owners see in the portal: open items, invoices, reminders and individual statements." />
 </CardGrid>

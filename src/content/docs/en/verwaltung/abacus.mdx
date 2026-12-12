@@ -1,6 +1,6 @@
 ---
-title: Setting up & using the Abacus connection
-description: Optional connection to Abacus AbaImmo (pilot phase): requirements, setup in five steps, data ownership, marking in the interface and special cases.
+title: "Setting up & using the Abacus connection"
+description: "Optional connection to Abacus AbaImmo (pilot phase): requirements, setup in five steps, data ownership, marking in the interface and special cases."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ Property management companies that manage their condominium communities in **Aba
 The connection is **optional**. ResiVote works fully without Abacus: without a connection, meetings, portal and import run as before, and none of it appears in the interface. The connection uses Abacus's interfaces; there is no partnership with Abacus Research AG.
 </Aside>
 
-The business concept with process, diagrams and test evidence is under [Abacus concept & data ownership](/verwaltung/abacus-konzept/). An illustrated guide with screenshots from Abacus and ResiVote at every step is under [Abacus connection step by step](/verwaltung/abacus-anleitung/).
+The business concept with process, diagrams and test evidence is under [Abacus concept & data ownership](/en/verwaltung/abacus-konzept/). An illustrated guide with screenshots from Abacus and ResiVote at every step is under [Abacus connection step by step](/en/verwaltung/abacus-anleitung/).
 
 ---
 
@@ -26,7 +26,7 @@ The business concept with process, diagrams and test evidence is under [Abacus c
 | Client enabled for the Abacus API (program Q910 or Q926) | Access from outside | yes |
 | Service user with client ID and client secret (Q910, “Abacus API-Verbindung”) | ResiVote sign-in (OAuth) | yes |
 | Right `realestate.readwrite` for the service user | Write back meeting, dossier and contact details; with only `read`, reading works | recommended |
-| Right `issue.readwrite` for the service user | Transfer portal requests as tasks ([section 5a](#5a-portal-anfragen-als-abacus-pendenz)) | only for that |
+| Right `issue.readwrite` for the service user | Transfer portal requests as tasks ([section 5a](#5a-portal-requests-as-abacus-tasks)) | only for that |
 | AbaConnect option and an AbaConnect user with password | Read **value quotas** (the REST API does not know them) | optional |
 | Financial year set up in Abacus | Create **ordinary** meetings in Abacus | for ordinary meetings |
 
@@ -42,7 +42,7 @@ You find the setup under **Settings › Abacus** (`/admin/settings/abacus`). It 
 *Desktop view for `tenant_admin`: enter and test access details before anything is saved.*
 
 <Aside type="tip" title="With pictures for every click">
-The [step-by-step guide](/verwaltung/abacus-anleitung/) shows the setup in Abacus (service user, AbaConnect, Y11) and in ResiVote with annotated screenshots taken on the Abacus test server.
+The [step-by-step guide](/en/verwaltung/abacus-anleitung/) shows the setup in Abacus (service user, AbaConnect, Y11) and in ResiVote with annotated screenshots taken on the Abacus test server.
 </Aside>
 
 <Steps>
@@ -50,7 +50,7 @@ The [step-by-step guide](/verwaltung/abacus-anleitung/) shows the setup in Abacu
 
 2. **Detect** – ResiVote reads (read-only) which properties are condominium ownership, which contract type the condominium contracts have and whether the value quota total is correct. Each Abacus client defines the contract type codes itself; ResiVote suggests the right one and you accept it with one click.
 
-3. **Storages** – for each document type you choose dossier, storage and optionally folder in Abacus (see [section 5](#5-ablagen-im-abacus-dossier)). If there is only one suitable storage, it is preselected. **“Check storages”** verifies read-only that everything exists.
+3. **Storages** – for each document type you choose dossier, storage and optionally folder in Abacus (see [section 5](#5-storages-in-the-abacus-dossier)). If there is only one suitable storage, it is preselected. **“Check storages”** verifies read-only that everything exists.
 
 4. **Dry run** – shows what would be created, linked, changed or ended. **Nothing is written**.
 
@@ -88,7 +88,7 @@ Each piece of information has exactly one leading system. The other system only 
 | Agenda, proxies, check-in, votes, quorums | ResiVote | ResiVote only | No sync; the Abacus participant list stays empty. Attendance and results are in the minutes. |
 | Invitation and minutes (PDF) | ResiVote | ResiVote → Abacus | Land automatically in the meeting's dossier. |
 | Annual accounts, budget (PDF) | Abacus | Abacus → ResiVote | File them in the Abacus dossier as usual; ResiVote suggests them as meeting documents. |
-| Account statement (charges, payments) | Abacus | Abacus → portal, read-only | Owners see it live under “My account”. Applies to communities with finance system “Abacus”; if you keep a community's finances in the [finance module](/verwaltung/finanzen/), Abacus supplies no statement for it. |
+| Account statement (charges, payments) | Abacus | Abacus → portal, read-only | Owners see it live under “My account”. Applies to communities with finance system “Abacus”; if you keep a community's finances in the [finance module](/en/verwaltung/finanzen/), Abacus supplies no statement for it. |
 | Portal requests (tickets) | ResiVote | ResiVote → Abacus, optional | On request as a task in Abacus, with title, description and status. Replies stay in ResiVote. |
 | Portal access, messages, forum | ResiVote | ResiVote only | No sync. |
 
@@ -146,7 +146,7 @@ Abacus defines per dossier which storages are allowed, and a customer may have s
 | Minutes | ResiVote → Abacus | Meeting | `Protokoll_<Datum>_<Hash 8>.pdf` |
 | Invitation with documents | ResiVote → Abacus | Meeting | `Einladung_<Datum>.pdf` |
 
-The **ResiVote version of the minutes** with its hash is authoritative (see [Minutes](/verwaltung/protokoll/)); the Abacus copy carries the hash in its file name.
+The **ResiVote version of the minutes** with its hash is authoritative (see [Minutes](/en/verwaltung/protokoll/)); the Abacus copy carries the hash in its file name.
 
 ---
 
@@ -173,7 +173,7 @@ Optionally, ResiVote also creates every new request from the owner portal (defec
 | Open, answered by the property manager | InProgress |
 | Resolved or closed | Closed |
 
-You keep writing replies to the owner in ResiVote ([Tickets & tasks](/verwaltung/tickets-pendenzen/)). Every transferred request carries the badge **“To Abacus”** with the task number.
+You keep writing replies to the owner in ResiVote ([Tickets & tasks](/en/verwaltung/tickets-pendenzen/)). Every transferred request carries the badge **“To Abacus”** with the task number.
 
 ![Badge “To Abacus” on a request](/screenshots/tenant-admin/desktop/abacus-ticket-badge.png)
 *Desktop view for `tenant_admin`: in Abacus the request is task TASK-27.*
@@ -192,7 +192,7 @@ You keep writing replies to the owner in ResiVote ([Tickets & tasks](/verwaltung
 <Steps>
 1. **Ongoing:** you record changes of ownership, address changes, new units and value quotas in Abacus as usual. ResiVote takes them over automatically; new owners get the portal invitation if desired.
 2. **Year-end:** file annual accounts and budget as PDFs in the Abacus dossier. ResiVote suggests them and you accept them with one click.
-3. **Preparation:** create the meeting in ResiVote ([Preparing a meeting](/verwaltung/versammlung-erstellen/)). ResiVote creates it in Abacus and transfers later changes of date or venue. The invitation lands in the dossier.
+3. **Preparation:** create the meeting in ResiVote ([Preparing a meeting](/en/verwaltung/versammlung-erstellen/)). ResiVote creates it in Abacus and transfers later changes of date or venue. The invitation lands in the dossier.
 4. **Running the meeting:** check-in, voting and quorums run only in ResiVote.
 5. **Follow-up:** after approval, ResiVote transfers the minutes PDF to the meeting's dossier and sets it to “completed” in Abacus.
 6. **All year:** owners change their contact details in the portal (which lands in Abacus) and see their account statement from Abacus. Their requests appear as tasks in Abacus if desired.
@@ -237,6 +237,6 @@ So that owners do not have two portals, set the owners' communication channel in
 ---
 
 <CardGrid>
-  <LinkCard title="Abacus concept & data ownership" href="/verwaltung/abacus-konzept/" description="Principles, system landscape, process across a meeting cycle and evidence from the test server." />
-  <LinkCard title="Properties & owners" href="/verwaltung/liegenschaften-eigentuemer/" description="Master data, value quotas and voting models in ResiVote." />
+  <LinkCard title="Abacus concept & data ownership" href="/en/verwaltung/abacus-konzept/" description="Principles, system landscape, process across a meeting cycle and evidence from the test server." />
+  <LinkCard title="Properties & owners" href="/en/verwaltung/liegenschaften-eigentuemer/" description="Master data, value quotas and voting models in ResiVote." />
 </CardGrid>

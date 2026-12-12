@@ -1,11 +1,11 @@
 ---
-title: Finances through the financial year
-description: A condominium community's financial year in the finance module: budget and meeting, advance payments and QR invoice, incoming payments, dunning, payables, change of ownership, year-end closing and individual statement.
+title: "Finances through the financial year"
+description: "A condominium community's financial year in the finance module: budget and meeting, advance payments and QR invoice, incoming payments, dunning, payables, change of ownership, year-end closing and individual statement."
 ---
 
 import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
-This page guides you through a financial year of a community whose finances you keep in ResiVote. The setup (finance system, bank accounts, roles, opening balance sheet) is described in [Setting up the finance module](/verwaltung/finanzen/).
+This page guides you through a financial year of a community whose finances you keep in ResiVote. The setup (finance system, bank accounts, roles, opening balance sheet) is described in [Setting up the finance module](/en/verwaltung/finanzen/).
 
 **Responsible role:** accounting or property management with “Edit finances”; approvals with “Approve finances”
 *Device: desktop*
@@ -178,7 +178,7 @@ Under **Finance › Payables** you record invoices from tradespeople and supplie
 4. **“Save and submit”** – the invoice goes for approval.
 </Steps>
 
-**Approving, rejecting and cancelling** require “Approve finances” and a second person, unless the amount is below the approval limit (see [Four-eyes approval](/verwaltung/finanzen/#vier-augen-freigabe-mit-betragsgrenze)). On approval ResiVote posts the expense. Notes such as “new IBAN”, “IBAN changed” or “possible duplicate” appear on the line.
+**Approving, rejecting and cancelling** require “Approve finances” and a second person, unless the amount is below the approval limit (see [Four-eyes approval](/en/verwaltung/finanzen/#four-eyes-approval-with-an-amount-limit)). On approval ResiVote posts the expense. Notes such as “new IBAN”, “IBAN changed” or “possible duplicate” appear on the line.
 
 ### Payment order (pain.001)
 
@@ -190,7 +190,7 @@ The global **Payables** page (`/admin/payables`) shows the invoices of all commu
 
 ## 6. Change of ownership during the year
 
-When you record a change of ownership (see [Properties & owners](/verwaltung/liegenschaften-eigentuemer/)), for communities with finances in ResiVote the dialog asks how the year's costs are split:
+When you record a change of ownership (see [Properties & owners](/en/verwaltung/liegenschaften-eigentuemer/)), for communities with finances in ResiVote the dialog asks how the year's costs are split:
 
 - **Pro rata by days** (default): costs and advance payments per ownership according to the days of ownership.
 - **All to the buyer**: settlement is governed by the purchase contract.
@@ -225,7 +225,7 @@ Only the **tenant administrator** can set a closed year back to “closing”, w
 </Aside>
 
 <Aside type="note" title="Later year with its own opening balance sheet">
-If the [opening balance sheet was posted in a later year](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten), the empty years before it cannot be closed; the “Year-end closing” page shows a note about this. Delete the empty earlier years or reverse the opening balance sheet in the journal. You close the opening year itself normally; the empty earlier years do not hold it up.
+If the [opening balance sheet was posted in a later year](/en/verwaltung/finanzen/#4-setup-in-six-steps), the empty years before it cannot be closed; the “Year-end closing” page shows a note about this. Delete the empty earlier years or reverse the opening balance sheet in the journal. You close the opening year itself normally; the empty earlier years do not hold it up.
 </Aside>
 
 **Renewal fund and planning:** if you use technical management, the **Renewal need** card compares the fund balances with the planned renewal measures of the next ten years.
@@ -236,7 +236,7 @@ If the [opening balance sheet was posted in a later year](/verwaltung/finanzen/#
 
 The individual statement shows, per unit and ownership, the year's costs by key, the fund contributions and income, less the advance payments: the result is an **additional payment** or a **credit**. You create it under **Finance › Individual statements** once the year is closed.
 
-**Timing** – configurable per community (company default, see [Setup](/verwaltung/finanzen/#4-einrichtung-in-sechs-schritten)):
+**Timing** – configurable per community (company default, see [Setup](/en/verwaltung/finanzen/#4-setup-in-six-steps)):
 
 | Setting | Process | Claim arises |
 |---|---|---|
@@ -263,6 +263,6 @@ With this setting, the claim arises before the meeting has decided on the accoun
 ---
 
 <CardGrid>
-  <LinkCard title="Setting up the finance module" href="/verwaltung/finanzen/" description="Finance system, roles, approval limit, bank accounts and opening balance sheet." />
-  <LinkCard title="Contributions & invoices (owners)" href="/eigentuemer/finanzen/" description="What owners see in the portal." />
+  <LinkCard title="Setting up the finance module" href="/en/verwaltung/finanzen/" description="Finance system, roles, approval limit, bank accounts and opening balance sheet." />
+  <LinkCard title="Contributions & invoices (owners)" href="/en/eigentuemer/finanzen/" description="What owners see in the portal." />
 </CardGrid>
