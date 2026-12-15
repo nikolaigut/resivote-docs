@@ -1,0 +1,60 @@
+---
+title: Quorum & majorities
+description: Statutory quorum rules, weighting of votes by heads and value quotas, and decision control for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Determining the quorum and the required majorities precisely is one of the most demanding tasks of the chair. ResiVote performs these calculations fully automatically and tamper-proof according to the Swiss Civil Code.
+
+---
+
+## 1. Quorum at the opening (Art. 712p Swiss Civil Code)
+
+Before the chair may start on the agenda, ResiVote checks the quorum:
+
+```d2
+direction: right
+Attendance: "Count heads\nadd up value quotas"
+Check: "≥ 50% of all owners?\nAND ≥ 500/1000 value quotas?"
+Quorate: "Open the meeting"
+"Not quorate": "No decisions\npossible (Art. 712p CC)"
+
+Attendance -> Check
+Check -> Quorate: Yes
+Check -> "Not quorate": No
+```
+
+### The two statutory requirements:
+1. **Head quorum:** at least half of all condominium owners must be present or represented (with 10 owners, at least 5).
+2. **Value quota quorum:** those present must at the same time represent at least half of all co-ownership shares (at least `500 / 1000`).
+
+<Aside type="caution" title="Not quorate">
+If the quorum is not reached, the meeting cannot take valid decisions (Art. 712p para. 1 Swiss Civil Code). A new meeting must then be formally convened.
+</Aside>
+
+---
+
+## 2. The five majority levels for votes
+
+When configuring agenda items, ResiVote offers five majority levels:
+
+### 1. Simple majority (Art. 712m para. 1 Swiss Civil Code)
+- **Criterion:** more yes than no votes among the heads present or represented (`yes > no`). Abstentions are disregarded.
+- **Use:** approving the annual accounts, discharging the property manager, approving the budget, electing committee members.
+
+### 2. Qualified majority (Art. 647c / 647d Swiss Civil Code)
+- **Criterion:** yes votes of more than 50% of the heads present or represented and at the same time more than 50% of all value quotas of the whole property. Abstentions and absentees effectively count as no.
+- **Use:** useful building works (added value, energy renovations such as solar panels or facade insulation), adopting or amending the regulations.
+
+### 3. Absolute majority
+- **Criterion:** more than half (> 50%) of all votes cast by the owners present or represented. Unlike the simple majority, abstentions raise the number of votes required.
+- **Use:** special election procedures or specific requirements of the regulations.
+
+### 4. Unanimity (Art. 647e Swiss Civil Code)
+- **Criterion:** consent of all condominium owners of the community without exception (100% of heads and value quotas).
+- **Use:** luxury building works (spending purely for embellishment), change of the property's purpose, dissolving the condominium ownership.
+
+### 5. Custom
+- **Criterion:** freely configurable percentage thresholds for head votes and/or value quotas.
+- **Use:** special quorums laid down in the community's regulations (e.g. two-thirds majority of heads or 75% of value quotas).

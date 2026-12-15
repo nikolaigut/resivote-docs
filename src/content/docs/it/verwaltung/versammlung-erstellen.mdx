@@ -1,0 +1,86 @@
+---
+title: Creare e preparare un’assemblea
+description: Pianificazione delle assemblee dei comproprietari, ordine del giorno, proposte di decisione, modelli e invio delle convocazioni per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Una preparazione accurata è la chiave per un’assemblea dei comproprietari conforme al diritto ed efficiente. Questa guida spiega alle amministrazioni (`tenant_admin`) come pianificare le sedute, strutturare le trattande con proposte di decisione precise e generare le convocazioni.
+
+---
+
+## 1. Panoramica delle assemblee e creazione
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: computer*
+
+In **«Assemblee»** (`/admin/meetings`) le amministrazioni trovano tutte le sedute pianificate, in corso e archiviate:
+
+![Panoramica delle assemblee nell’area di amministrazione](/screenshots/tenant-admin/desktop/meetings-overview.png)
+*Vista computer per `tenant_admin`: panoramica cronologica di tutte le assemblee con stato, data e modalità di svolgimento.*
+
+### Modulo di creazione
+
+Il pulsante **«Nuova assemblea»** apre la maschera di inserimento:
+
+![Modulo per la creazione di un’assemblea](/screenshots/tenant-admin/desktop/meeting-create-form.png)
+*Vista computer per `tenant_admin`: inserimento di titolo, data, ora, luogo fisico dell’assemblea e scelta della modalità di svolgimento.*
+
+---
+
+## 2. Svolgimento dell’assemblea (`LIVE_MEETING`)
+
+ResiVote è concepito per lo svolgimento sincrono delle assemblee in presenza e in modalità ibrida:
+
+- **Presenza in sala:** i comproprietari votano dal vivo con smartphone o tablet o seguono lo stato attuale sul grande schermo o sulla proiezione.
+- **Collegamento ibrido:** i comproprietari a distanza sono collegati in modo sincrono nel portale dei comproprietari e votano in tempo reale con la sala.
+
+---
+
+## 3. Ordine del giorno e tipi di trattande
+
+Il cuore dell’assemblea è l’ordine del giorno. In **«Modifica trattande»** l’amministrazione registra i singoli oggetti:
+
+![Modificare l’ordine del giorno](/screenshots/tenant-admin/desktop/meeting-agenda-edit.png)
+*Vista computer per `tenant_admin`: strutturazione delle trattande con ordine, testo della proposta, maggioranza richiesta e allegati.*
+
+### Tipi di trattande flessibili
+ResiVote supporta diversi tipi di trattande a seconda dell’oggetto della decisione:
+
+- **Proposta standard:** voto *Sì*, *No* o *Astensione* su una proposta di decisione concreta.
+- **Trattanda elettorale:** per l’elezione di persone e organi (p. es. membri del comitato o ufficio di revisione) con elenco dei candidati.
+- **Trattanda libera / consultiva:** per consultazioni aperte, sondaggi d’opinione o voti indicativi senza quorum rigido.
+- **Gruppo di trattande:** raggruppamento tematico di più sotto-trattande (p. es. scelta tra varianti di un progetto di risanamento o voci di preventivo in più parti).
+
+### Indicazioni obbligatorie e livelli di maggioranza per trattanda
+<Steps>
+  1. **Numerazione e titolo:** denominazione univoca secondo la lettera di convocazione.
+  2. **Testo della proposta e spiegazioni:** la formulazione precisa della proposta di decisione e le informazioni di contesto.
+  3. **Maggioranza richiesta (quorum):**
+     - *Maggioranza semplice:* decisioni ordinarie, approvazione di rapporti ed elezioni (art. 712m cpv. 1 CC).
+     - *Maggioranza qualificata:* oltre il 50 % delle teste presenti o rappresentate e oltre il 50 % di tutte le quote di valore (art. 647c/d CC).
+     - *Maggioranza assoluta:* oltre il 50 % di tutti i voti espressi, astensioni comprese.
+     - *Unanimità:* consenso di tutti i comproprietari per piani (art. 647e CC).
+     - *Personalizzata:* quorum speciali previsti dal regolamento (p. es. 2/3 delle teste).
+  4. **Documenti allegati:** collegamento con conto annuale, preventivi o piani.
+</Steps>
+
+---
+
+## 4. Voto anticipato (pre-vote)
+
+Per i comproprietari impediti il giorno dell’assemblea, l’amministrazione può attivare un **voto anticipato** digitale:
+
+- I comproprietari esprimono i loro voti in anticipo nel portale dei comproprietari.
+- All’inizio della seduta i voti anticipati vengono trasferiti nel cockpit dal vivo in modo a prova di manipolazione.
+- Se un comproprietario si presenta comunque di persona o rilascia una procura in sala, il voto in presenza sostituisce automaticamente il voto anticipato.
+
+---
+
+## 5. Invio delle convocazioni e pacchetto di documenti
+
+Una volta completato l’ordine del giorno, l’amministrazione pubblica l’assemblea:
+
+- **Invio digitale:** invio automatico di e-mail di convocazione e notifiche push a tutti i comproprietari. Per le assemblee in presenza e ibride, ogni e-mail di convocazione contiene automaticamente il **codice di voto personale e un codice QR diretto** per il check-in rapido all’accoglienza e per il voto in sala senza login.
+- **Invio postale:** per i comproprietari senza accesso digitale al portale o su richiesta esplicita, ResiVote genera un pacchetto PDF pronto per la stampa e adatto alla stampa in serie, con lettere di accompagnamento personali recanti **codice di voto e codice QR**, ordine del giorno e schede di procura.
+- **Un unico codice QR di convocazione:** lo stesso codice QR dell’e-mail o della lettera di accompagnamento serve il giorno dell’assemblea sia per la scansione rapidissima al tablet del check-in sia come accesso diretto al voto in sala sullo smartphone del comproprietario.

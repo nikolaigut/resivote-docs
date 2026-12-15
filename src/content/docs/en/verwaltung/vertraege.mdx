@@ -1,0 +1,121 @@
+---
+title: "Managing contracts"
+description: "Contract register for service providers and suppliers: term, notice dates, reminders, review with quotes, submission to the meeting and sharing in the portal."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+The **contract register** records the property manager's contracts with service providers and suppliers: caretaking, lift, insurance, cleaning, management and more. ResiVote calculates the next notice date, reminds you in good time, runs the review with quotes through to a decision and records who decided what.
+
+<Aside type="caution" title="The contract prevails">
+ResiVote **does not terminate, renew or order anything**. The register is an aid: the clause in the contract always prevails, not the calculated date. The notice must reach the contract partner by the day shown.
+</Aside>
+
+---
+
+## 1. Where to find contracts
+
+**Responsible role: `tenant_admin` or staff with `contracts:read` / `contracts:write`**
+*Device: desktop*
+
+- **Contracts** (`/admin/contracts`): the whole register with search, filters (type, status, partner, responsible person, deadline, unchecked, without responsible person) and sorting. The entry is at the bottom of the sidebar.
+- **“Contracts” section in the workspace** of a community or development: only its contracts, with a counter of running deadlines. In a community, the contracts of its development appear first as **“Inherited from …”** (read-only).
+- **Contract partners** (`/admin/partners`): the partner register, reached via **Settings › Templates and partners**.
+
+| Role | Right |
+|---|---|
+| Tenant admin | everything, including deleting contracts |
+| Organization Admin, Property Manager | read and write |
+| Assistant, Accountant, Facility Manager, Auditor | read only |
+
+---
+
+## 2. Recording a contract
+
+A contract belongs to **one community or one development**. A management contract can also cover further communities, which see it read-only.
+
+<Steps>
+1. Choose **New contract** (in the list or as a quick action on the workspace home page).
+2. Choose the **type**. There are 17 types (e.g. management, caretaking, lift, heating and ventilation, insurance, winter service). Each type brings suitable fields, for insurance for example the policy number, sum insured, deductible and risks.
+3. Choose the **partner** from the partner register or create a new one. ResiVote warns about duplicates.
+4. Enter the **term** (see section 3), plus the first **condition** (amount, interval, VAT, valid from) and the **responsible person**.
+5. **Save as draft** or **activate** directly. Activating requires a complete term and your confirmation that the calculated date has been checked against the clause in the contract.
+</Steps>
+
+<Aside type="tip" title="Suggestion from the PDF (optional)">
+If AI is switched on for your tenant, ResiVote can suggest the fields from the contract PDF. Only the text of the PDF goes to the AI (IBANs and AHV numbers removed first), never the file itself; nothing is saved until you accept the suggestion. Deadlines are never calculated by the AI.
+</Aside>
+
+---
+
+## 3. Term and notice date
+
+| Term model | Meaning |
+|---|---|
+| **Fixed term** | The contract ends on the end date. There is no notice date, only “Expires on …”. |
+| **Automatic renewal** | Without notice, the contract renews for the chosen number of months. |
+| **Open-ended** | Can be terminated at the end of a month, quarter, half-year or year, or on the anniversary of the start. |
+
+- You enter the **notice period** in days or months, optionally with “Earliest termination on”.
+- If the last day for giving notice falls on a **weekend**, ResiVote only marks it; the date is never moved, and the calculation does not know public holidays.
+- If the rule does not reflect your contract, enter a **notice day by hand**. Once it has passed, the contract carries the note “Check notice day”.
+- Every change to the term resets the confirmation “Term checked”.
+
+---
+
+## 4. Reminders
+
+A daily run checks all contracts and reports in three stages:
+
+<Steps>
+1. **Lead time** (default 90 days before the notice day, adjustable per contract): message to the responsible person, otherwise to everyone authorised.
+2. **Last reminder** (14 days before): also to the administrators, always by email as well.
+3. **Deadline passed without a decision**: note on the contract and to the administrators. Click **“Acknowledge”** to take note of it.
+</Steps>
+
+Each recipient receives **one combined message** with all affected contracts, grouped by community. On the **overview**, the “Contracts” card shows running deadlines, last reminders, missed deadlines and contracts without a responsible person.
+
+If a contract needs a meeting resolution and no meeting is scheduled before the notice day, ResiVote points this out.
+
+---
+
+## 5. Review, quotes and decision
+
+When a notice date approaches, you start a **review** on the contract with an intention: keep, extend, terminate or replace.
+
+- You record **quotes** with supplier, amount, term and their own documents. You mark one of them as **recommended**. The comparison (current contract against quotes, difference per year) is available as a PDF.
+- **Decide without an assembly**: with a reason, if the property manager is competent. This is locked for the management contract.
+- **Put to the meeting**: in a meeting that can still be changed, ResiVote creates an agenda item (motion) with prefilled title and text and, if desired, attaches the quote comparison. You set the majority and voting rules. The meeting's planning card shows all contracts that need a resolution.
+- After the resolution, ResiVote takes over the result: acceptance creates the task **“Implement resolution”**, a partial or unclear outcome the task **“Clarify resolution”**.
+- **Confirm execution**: depending on the intention, ResiVote records the termination, the new condition or creates a draft of the follow-up contract from the quote.
+
+You create a **termination letter** as a PDF from the “Termination” template (DE, FR, IT). ResiVote neither sends nor stores it; the contract only changes with **“Record termination”**.
+
+<Aside type="note" title="Management contract">
+You can change an active management contract directly only with a **reason**, otherwise through a meeting resolution. A community without an active management contract shows “No management contract on file”.
+</Aside>
+
+---
+
+## 6. Documents, history and dossier
+
+- **Documents** (contract, addendum, policy, termination, correspondence) are stored encrypted.
+- The **history** records every change; notes complement it.
+- **Conditions** are only appended: earlier price levels remain visible.
+- **Download dossier** in the workspace delivers a ZIP with the contract list (CSV, PDF) and, for each contract, a folder with summary and documents (without quotes), e.g. for a change of property manager.
+- Owner requests can be linked to a contract (e.g. lift fault → lift contract).
+
+---
+
+## 7. Visibility in the owner portal
+
+Owners only see contracts that you **share with owners**. The active management contract is always visible. Shown are type, subject, partner (company, place, contact for owners), term, notice period, the annual amount valid today and the documents of the types contract, addendum and policy.
+
+**Never visible** are the notice day, clause, notes, history, reviews, quotes, correspondence and earlier conditions. Sharing does not notify owners automatically; with **“Inform owners”** you prepare a message.
+
+---
+
+## 8. Staff changes and retention
+
+- When you deactivate a person, you hand over their contracts and open contract tasks to someone else. Without a handover, messages go to everyone authorised.
+- An ended contract can only be deleted **10 years after it ended**, an active one never. A partner with contracts is archived instead of deleted.

@@ -1,0 +1,60 @@
+---
+title: Quorum e maggioranze
+description: Regole legali sul quorum, ponderazione dei voti per teste e quote di valore, controllo delle decisioni per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Determinare con precisione il quorum costitutivo e le maggioranze richieste è uno dei compiti più impegnativi della presidenza. ResiVote esegue questi calcoli in modo completamente automatico e a prova di manipolazione, secondo il Codice civile svizzero.
+
+---
+
+## 1. Quorum costitutivo all’apertura (art. 712p CC)
+
+Prima che la presidenza possa passare alle trattande, ResiVote verifica il quorum costitutivo:
+
+```d2
+direction: right
+Presenza: "Contare le teste\nsommare le quote di valore"
+Verifica: "≥ 50% dei comproprietari?\nE ≥ 500/1000 quote di valore?"
+"Quorum raggiunto": "Aprire l’assemblea"
+"Quorum non raggiunto": "Nessuna decisione\npossibile (art. 712p CC)"
+
+Presenza -> Verifica
+Verifica -> "Quorum raggiunto": Sì
+Verifica -> "Quorum non raggiunto": No
+```
+
+### I due requisiti legali:
+1. **Quorum per teste:** almeno la metà di tutti i comproprietari per piani deve essere presente o rappresentata (con 10 comproprietari, almeno 5).
+2. **Quorum delle quote di valore:** i presenti devono rappresentare al contempo almeno la metà di tutte le quote di comproprietà (almeno `500 / 1000`).
+
+<Aside type="caution" title="Quorum non raggiunto">
+Se il quorum non è raggiunto, l’assemblea non può prendere decisioni valide (art. 712p cpv. 1 CC). In tal caso occorre convocare formalmente una nuova assemblea.
+</Aside>
+
+---
+
+## 2. I cinque livelli di maggioranza
+
+Nella configurazione delle trattande ResiVote offre cinque livelli di maggioranza:
+
+### 1. Maggioranza semplice (art. 712m cpv. 1 CC)
+- **Criterio:** più sì che no tra le teste presenti o rappresentate (`sì > no`). Le astensioni non sono considerate.
+- **Ambito:** approvazione del conto annuale, scarico dell’amministrazione, approvazione del preventivo, elezione dei membri del comitato.
+
+### 2. Maggioranza qualificata (art. 647c / 647d CC)
+- **Criterio:** sì di oltre il 50 % delle teste presenti o rappresentate e al contempo di oltre il 50 % di tutte le quote di valore dell’immobile. Astensioni e assenti contano di fatto come no.
+- **Ambito:** opere edilizie utili (plusvalore, risanamenti energetici come impianto fotovoltaico o isolamento della facciata), adozione o modifica del regolamento.
+
+### 3. Maggioranza assoluta
+- **Criterio:** più della metà (> 50 %) di tutti i voti espressi dai comproprietari presenti o rappresentati. A differenza della maggioranza semplice, le astensioni aumentano il numero di voti necessari.
+- **Ambito:** procedure elettorali particolari o requisiti specifici del regolamento.
+
+### 4. Unanimità (art. 647e CC)
+- **Criterio:** consenso di tutti i comproprietari per piani della comunione senza eccezione (100 % delle teste e delle quote di valore).
+- **Ambito:** opere edilizie voluttuarie (spese solo di abbellimento), cambiamento di destinazione dell’immobile, scioglimento della proprietà per piani.
+
+### 5. Personalizzata
+- **Criterio:** soglie percentuali liberamente configurabili per i voti pro capite e/o le quote di valore.
+- **Ambito:** quorum speciali previsti dal regolamento della comunione (p. es. maggioranza dei due terzi delle teste o 75 % delle quote di valore).

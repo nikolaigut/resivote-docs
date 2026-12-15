@@ -1,0 +1,368 @@
+---
+title: "Abacus connection step by step"
+description: "Illustrated guide to the ResiVote ↔ Abacus interface: setup in Abacus (service user, AbaConnect, Y11) and in ResiVote (five-step wizard, first sync), with annotated screenshots for every step."
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+This guide takes you through the complete setup: first in Abacus, then in ResiVote. Every step has a screenshot. **The red numbers in the image match the numbered list below it**: that is where you see what to click, enter or check.
+
+What the connection does, who maintains which data and how it works day to day is described in [Set up and use the Abacus connection](/en/verwaltung/abacus/).
+
+<Aside type="note" title="About the images">
+All images are real screenshots. Part A shows the **public Abacus test server** (version 2026, demo client 7777) with the test condominium 100900 «Musterstrasse 1, 8000 Zürich»; property, objects, value quotas and contracts were created with fictitious data. Part B shows ResiVote, connected live to exactly this test server. The name of the Abacus test user and the Client Secret are masked. The Abacus and ResiVote interfaces appear in German in the screenshots.
+
+The system programs Q910 and Q981 are not accessible on the test server. What to do there in your own installation is shown in the note **«In your Abacus installation»**.
+</Aside>
+
+**Before you start**
+
+- Abacus from version 2024 with AbaImmo, for the value quotas with the **AbaConnect** option.
+- The client is enabled for the **Abacus API** (Q910 or Q926; already the case on the test server).
+- Abacus is reachable via a public **https address**. ResiVote rejects internal addresses unless the operator has allowed them for an on-premises installation.
+- In ResiVote an **organization admin** account (`tenant_admin`). Staff accounts do not see the Abacus page.
+
+---
+
+## Part A – Setup in Abacus
+
+**Responsibility:** Abacus administrator (A1–A3, A8–A10) and property management (A4–A7).
+**Result:** a service user for the API, an AbaConnect user for the value quotas and master data that ResiVote can read unambiguously.
+
+### A1 · Create the AbaConnect user
+
+Only the AbaConnect interface delivers value quotas, and it needs an Abacus user with a password. On the test server you create it at `/createuser`; the credentials arrive by e-mail.
+
+![Abacus Test Server Information: form for a test user with eight annotated fields](/screenshots/abacus-anleitung/ac1-createuser.webp)
+*Abacus test server, page «Test Server Information» (example values, not submitted).*
+
+1. **Enter:** first and last name.
+2. **Enter:** desired user name without spaces or special characters. Abacus puts first and last name in front (e.g. `Max_Musterresivote_wq`); the final name is in the confirmation e-mail.
+3. **Enter:** e-mail address for the credentials.
+4. **Enter:** phone or mobile (one of the two is required).
+5. **Enter:** company.
+6. **Tick:** at least **immo** (real estate), plus **adre** (addresses) and **debi** (debtors).
+7. **Enter:** password of at least 10 characters with upper case, lower case and a digit.
+8. **Click:** **Create User**. User name, password and client 7777 arrive by e-mail.
+
+<Aside type="tip" title="In your Abacus installation">
+Create this user in user management (Q981): own password without forced expiry, access to the client, permission for the AbaConnect web services for real estate. The AbaConnect option must be licensed.
+</Aside>
+
+### A2 · Get the service user’s Client ID and Client Secret
+
+For the REST API, ResiVote authenticates with a service user (OAuth Client Credentials). On the test server it is already set up; its credentials appear on the same page after double-clicking the logo.
+
+![Header of the Test Server Information page with the annotated Abacus logo](/screenshots/abacus-anleitung/ac2b-logo.webp)
+*Double-click the logo.*
+
+1. **Double-click:** the Abacus logo at the top left.
+
+![Service User details with ClientId and masked ClientSecret](/screenshots/abacus-anleitung/ac2-service-user.webp)
+*At the bottom of the page: «Service User details» (secret masked for this guide).*
+
+2. **Copy:** **ClientId** and **ClientSecret** into the password manager using the copy icons.
+
+<Aside type="tip" title="In your Abacus installation">
+The service user is set up in program **Q910** as «Abacus API-Verbindung» (Abacus API connection), access mode **user-independent**. There you choose the client and the scopes: real estate read and write (`abacus.entity.realestate.readwrite`), addresses read and write, debtors read, optionally tasks (`abacus.entity.issue.readwrite`). Abacus shows the secret only once; the connection must be approved within 21 days and activated in the overview.
+</Aside>
+
+### A3 · Log in to the Abacus browser version
+
+To check the master data, log in with the user from A1 (test server: `/portal/abacus/menu`).
+
+![Abacus ERP Login with the fields User Name and Password and the Login button](/screenshots/abacus-anleitung/ac3-login.webp)
+*Login to the browser version.*
+
+1. **Enter:** user name from the confirmation e-mail.
+2. **Enter:** password.
+3. **Click:** **Login**. The menu opens in client 7777.
+
+### A4 · Open the property in Y11
+
+Steps A5 to A9 take place in program **Y11 Immobilienstamm** (property master data).
+
+![Abacus menu: search field with Y11 and the annotated result Y11 Immobilienstamm](/screenshots/abacus-anleitung/ac4-search.webp)
+*Program search in the Abacus menu (user name masked).*
+
+1. **Enter:** `Y11` in the search field at the top.
+2. **Click:** **Y11 Immobilienstamm**.
+
+![Property search: button Alle and row 100900 Musterstrasse 1, type STWEG annotated](/screenshots/abacus-anleitung/ac5-pick.webp)
+*Property search in Y11.*
+
+1. **Click:** **Alle** (all), so that newly created properties are listed too.
+2. **Double-click:** the community’s property, here **100900**. The «Typ» column already shows STWEG (condominium ownership).
+
+### A5 · Maintain the property as condominium ownership
+
+ResiVote only imports properties of type **STWEG** (condominium ownership). Street and postcode are used in the first sync to recognise a community that already exists in ResiVote; it is then linked instead of being created twice.
+
+![Y11, Stammdaten tab: STWEG badge, street and town, field Typ with value STWEG annotated](/screenshots/abacus-anleitung/ac6-typ.webp)
+*Y11, tab «Stammdaten» (master data), section «Immobilieneinstellungen» (property settings).*
+
+1. **Check:** the **STWEG** badge next to the name.
+2. **Check:** street and town. They must match the community’s address in ResiVote if it already exists there.
+3. **Choose:** under «Immobilieneinstellungen», field **Typ**, the entry **STWEG**, then save with the disk icon at the top. Below you also find «Kopfstimme» (per-capita vote, here «Anzahl Objektstimmen») and «Vorlage der Versammlung» (meeting template).
+
+### A6 · Record the value quota as an allocation key
+
+Abacus maintains the value quota as an allocation key. The key must be assigned to the property and flagged as **Wertquote** (value quota); each object has a value valid from a date. For the meeting, ResiVote takes the most recent value valid on the record date.
+
+![Y11, Schlüsselwerte tab: row 1 WQ Wertquote with the Wertquote flag and value 1'000, button Hinzufügen](/screenshots/abacus-anleitung/ac7-keys.webp)
+*Y11, property, tab «Schlüsselwerte» (key values).*
+
+1. **Click:** the property’s **Schlüsselwerte** tab.
+2. **Check:** row **WQ Wertquote** with a tick in the **Wertquote** column; «Aktueller Wert» (current value) is the sum of all objects (here 1’000).
+3. **If the key is missing:** click **Hinzufügen** (add), choose «1. Wertquote» and save.
+
+![Y11, object 1, Schlüsselübersicht tab: value quota 350 as of 01.01.2026 with date selection and buttons](/screenshots/abacus-anleitung/ac8-object-key.webp)
+*Y11, object 1 (4.5-room flat), tab «Schlüsselübersicht» (key overview).*
+
+1. **Click:** the object’s **Schlüsselübersicht** tab. You open objects in the «Übersicht» (overview) tab via the object number or in the navigation on the right.
+2. **Check:** this object’s value quota (here 350 as of 01.01.2026).
+3. **Change:** use **+** to create a new value from a date, use the pencil to correct one. This keeps the history and ResiVote reads the value valid on the record date.
+
+### A7 · Check the ownership contracts
+
+Each unit has an active object contract of contract type **STWEG**. The contract partners are the owners; with co-ownership they are all on the same contract. Open a contract in the «Übersicht» tab via the number in the «Vertrag» (contract) column.
+
+![Y11, object contract 34: contract type STWEG, status Aktiv, two contract partners](/screenshots/abacus-anleitung/ac9-contract.webp)
+*Y11, object contract 34 with two co-owners (fictitious data).*
+
+1. **Check:** **Vertragsart STWEG** (contract type condominium ownership). The number behind it varies per client (`5` in the demo client); ResiVote suggests it in B5.
+2. **Check:** status **Aktiv**. Only active contracts count as ownership in ResiVote.
+3. **Check:** all owners under **Vertragspartner** (contract partners), with an e-mail address (for the portal invitation).
+
+The land register number and flat number on the object help ResiVote link existing units instead of creating new ones.
+
+### A8 · Assign the accounting
+
+ResiVote creates meetings in Abacus. That only works if the property is assigned to an accounting (cost centre).
+
+![Y11, Buchhaltung tab: accounting assigned, cost centre 100900](/screenshots/abacus-anleitung/ac10-accounting.webp)
+*Y11, tab «Buchhaltung» (accounting).*
+
+1. **Click:** the **Buchhaltung** tab.
+2. **Check:** «Buchhaltung zugewiesen» (accounting assigned) with a cost centre. If it says «Diese Immobilie ist keiner Kostenstelle zugewiesen» (this property is not assigned to a cost centre), click **Buchhaltung zuweisen** and save.
+
+For an **ordinary** meeting Abacus also needs a financial year; an extraordinary one does not.
+
+### A9 · Check the dossier storages
+
+ResiVote fetches the annual accounts and budget from the property dossier and files the invitation and minutes in the meeting dossier. You define the assignment per document type in B6; here you only check that the storages exist.
+
+![Y11, Dossier area of property 100900 with the storage Immobilien](/screenshots/abacus-anleitung/ac11-dossier.webp)
+*Y11, property dossier.*
+
+1. **Click:** **Dossier** on the left.
+2. **Check:** the property storage (here «Immobilien»). Folders such as «Jahresrechnung» or «Protokolle» are optional.
+
+<Aside type="caution">
+If a storage is later deleted or renamed, Abacus rejects the upload. The minutes then stay queued in ResiVote until the storage is chosen again in B6.
+</Aside>
+
+### A10 · Pass the credentials to ResiVote
+
+The organization admin needs these six details for Part B. Pass the secret and passwords via a password manager or a separate channel, not in plain text by e-mail.
+
+| Detail | Test server |
+|---|---|
+| Abacus address | `https://entity-api1-6.demo.abacus.ch` |
+| Client | `7777` |
+| Client ID | from A2 |
+| Client Secret | from A2 (password manager) |
+| AbaConnect user | from the confirmation e-mail in A1 |
+| AbaConnect password | from A1 (password manager) |
+
+---
+
+## Part B – Setup in ResiVote
+
+**Responsible role: `tenant_admin`**
+*Device: computer*
+
+The wizard leads through **Access, Detect, Storages, Dry run and Activate**. Until activation ResiVote writes nothing, neither itself nor to Abacus.
+
+### B1 · Open the Abacus page
+
+![ResiVote overview, the Abacus entry under Administration in the navigation is annotated](/screenshots/abacus-anleitung/r01-nav.webp)
+*Computer view for `tenant_admin`: overview after login.*
+
+1. **Click:** **Administration › Abacus** in the navigation on the left (`/admin/settings/abacus`). The page opens with the «Set up connection» form.
+
+### B2 · Enter the credentials
+
+Enter the values from A10. Secret and password are stored encrypted per client and never displayed again.
+
+![Set up connection form with the values of the Abacus test server and seven annotated fields](/screenshots/abacus-anleitung/r02-form.webp)
+*Form «Set up connection».*
+
+1. **Enter:** name of your choice, e.g. `Abacus Demo`.
+2. **Enter:** Abacus address, only `https://` and host, without a path (test server: `https://entity-api1-6.demo.abacus.ch`).
+3. **Enter:** client, on the test server `7777`.
+4. **Enter:** Client ID from A2.
+5. **Enter:** Client Secret from A2.
+6. **Enter:** AbaConnect user from A1 (optional, needed for value quotas; masked in the image).
+7. **Enter:** AbaConnect password.
+
+### B3 · Test and save the connection
+
+The test only reads from Abacus and saves nothing. Save only once it is green.
+
+![Green message: connection successful, one condominium community found, AbaConnect works](/screenshots/abacus-anleitung/r03-test.webp)
+*Successful connection test with the Abacus test server.*
+
+1. **Click:** **Test connection**.
+2. **Check:** the message that the connection succeeded, 1 condominium community was found and AbaConnect (value quotas) works. For errors see [Common messages](#common-messages).
+3. **Click:** **Save connection**.
+
+### B4 · Check the connection (Detect)
+
+After saving, the status card with the five steps appears. The connection is still **inactive**; «Activate» stays locked until the contract type is set.
+
+![Status card Abacus Demo, inactive, step 1 Access done, button Check connection annotated](/screenshots/abacus-anleitung/r04-saved.webp)
+*Status card after saving.*
+
+1. **Check:** step «1. Access» has a tick.
+2. **Click:** **Check connection**. ResiVote reads properties, contracts and value quotas but creates nothing.
+
+### B5 · Check the detection and accept the contract type
+
+![Card Found in Abacus: 100900 Musterstrasse 1, 8000 Zürich, 4 units, 4 contracts, value quota sum 1000 per mille, suggested contract type 5](/screenshots/abacus-anleitung/r05-detect.webp)
+*Detection result.*
+
+1. **Check:** property, number of units and contracts, **value quota sum** (here 1’000 ‰) and «Without e-mail» (owners who cannot receive a portal invitation).
+2. **Click:** **Accept** for the suggestion «Condominium contract type».
+
+![Status card: step 2 Detect done, condominium contract type 5](/screenshots/abacus-anleitung/r06-contract.webp)
+*Status card after accepting.*
+
+1. **Check:** step «2. Detect» has a tick.
+2. **Check:** the accepted number appears next to «Condominium contract type».
+
+<Aside type="tip">
+If a yellow notice such as «no allocation key flagged as „Wertquote“ assigned» appears, A6 is missing. If the sum is off, correct the object values in Abacus and check again.
+</Aside>
+
+### B6 · Assign storages
+
+For each document type, define from which Abacus storage ResiVote fetches documents or where it files them. If a dossier has only one storage, it is preselected.
+
+![Storages card: dossier Property, storage Standard, no folder, file name Jahresrechnung annotated](/screenshots/abacus-anleitung/r07-storages.webp)
+*Card «Storages».*
+
+1. **Click:** **Load storages from Abacus** so that the selection lists are filled.
+2. **Choose:** the dossier for incoming documents: **Property** or **Meeting**. Minutes and invitation always go into the meeting dossier.
+3. **Choose:** the storage (called «Standard» in the demo client).
+4. **Choose:** the folder if the storage has any (optional; none in the demo client, hence «no folder»).
+5. **Enter:** «File name contains», e.g. `Jahresrechnung`. Only matching files are suggested (optional).
+6. **Choose:** the storage for the minutes in the meeting dossier. ResiVote files them as `Protokoll_<Datum>_<Hash>.pdf`. Fill in the other rows the same way.
+
+### B7 · Save and check storages
+
+![Storages saved, the check reports storage found for all five document types](/screenshots/abacus-anleitung/r08-storages-saved.webp)
+*Storages saved and checked.*
+
+1. **Click:** **Save storages**. A confirmation appears at the top of the page.
+2. **Click:** **Check storages**. The check only reads.
+3. **Check:** every document type reports the storage as found. Red means the storage does not exist in Abacus (A9).
+
+### B8 · Dry run
+
+The dry run shows what the sync would create, link, change or end. It writes nothing.
+
+![Status card: button Dry run, step 4 Dry run done and button Activate annotated](/screenshots/abacus-anleitung/r10-before-enable.webp)
+*Status card after the dry run.*
+
+1. **Click:** **Dry run**.
+2. **Check:** step «4. Dry run» has a tick.
+3. **Continue** with **Activate** (B9) if the result is right.
+
+![History: dry run successful, new communities 1, new owners 4, new ownerships 5, new units 4](/screenshots/abacus-anleitung/r09-dryrun.webp)
+*Result in the history (further down the page).*
+
+1. **Check:** the summary, e.g. «New communities: 1 · New owners: 4 · New ownerships: 5 · New units: 4». «Show changed records» shows each record individually.
+
+<Aside type="tip" title="Already using ResiVote?">
+The dry run should then show «linked» instead of «new». If it says «new», street and postcode (community), land register or unit number (unit) or e-mail (owner) do not match. When in doubt ResiVote creates a new record rather than guessing.
+</Aside>
+
+### B9 · Activate
+
+Activation starts the automatic sync every 15 minutes, plus a nightly run as a safety net.
+
+![Status card: status Active, all five steps done, button Sync now annotated](/screenshots/abacus-anleitung/r11-enabled.webp)
+*Connection active.*
+
+1. **Check:** status **Active**; the button at the top right is now called «Deactivate».
+2. **Check:** all five steps have a tick.
+3. **Continue** with **Sync now** (B10) so you do not have to wait for the first automatic run.
+
+### B10 · Start the first sync
+
+On the status card, click **Sync now** (number 3 in the image in B9). The result appears in the history.
+
+![History: successful sync with expanded list: community, four units, four owners and five ownerships from Abacus contracts 33 to 36](/screenshots/abacus-anleitung/r14-sync.webp)
+*History with the first sync expanded.*
+
+1. **Check:** the entry «Sync» with status «Successful». «Show changed records» lists each community, unit, owner and ownership with the Abacus contract number and validity.
+
+<Aside type="caution">
+If a sync would end many ownerships at once (e.g. wrong client or missing permissions), ResiVote stops and asks for explicit confirmation. Check the dry run first in that case.
+</Aside>
+
+### B11 · Check the result in the master data
+
+Open **Master data › Communities**. Records from Abacus carry the label «From Abacus» with the time.
+
+![Community list: new row STWEG Musterstrasse 1, 8000 Zürich with the label From Abacus](/screenshots/abacus-anleitung/r15-communities.webp)
+*Communities after the first sync.*
+
+1. **Check:** the new row «STWEG Musterstrasse 1, 8000 Zürich» with 4 units and value quota 1’000. You can rename it freely in ResiVote.
+2. **Check:** the «From Abacus» label on the community.
+
+![Community, tab Units and owners: label From Abacus, data ownership notice, Value quota column with 350, 300, 250 and 100](/screenshots/abacus-anleitung/r16-community.webp)
+*Community, tab «Units and owners».*
+
+1. **Check:** the «From Abacus» label in the community header (also on units and owners).
+2. **Read:** units, value quotas and owners are maintained in Abacus. Changes in this table are overwritten by the next sync; record changes of ownership in Abacus.
+3. **Check:** the value quotas per unit from AbaConnect (350 / 300 / 250 / 100).
+
+### B12 · Portal invitations and tasks (optional)
+
+Both cards are on the Abacus page below the status card.
+
+![Card Portal access for owners from Abacus with checkbox](/screenshots/abacus-anleitung/r12-portal.webp)
+*Portal access for owners from Abacus.*
+
+1. **Tick:** **Automatically invite new owners from Abacus to the portal**. Owners already imported without access are invited with «… invite now».
+
+![Card Requests as Abacus tasks with checkbox](/screenshots/abacus-anleitung/r13-tickets.webp)
+*Requests as Abacus tasks.*
+
+1. **Tick:** **Pass portal requests to Abacus as tasks**, then choose the template. Prerequisite: the task permission for the service user (A2). Details: [Portal requests as Abacus tasks](/en/verwaltung/abacus/#5a-portal-requests-as-abacus-tasks).
+
+---
+
+## Common messages
+
+| Message or observation | Cause and fix |
+|---|---|
+| «base_url must be an https address without a path» | Enter only `https://host`, without `/portal` or similar. |
+| «The Abacus address points to an internal network and is not allowed» | Make Abacus reachable via a public https address. If ResiVote runs in the same internal network (on-premises), only the operator can allow internal addresses. |
+| Connection failed, Abacus reports 401 or «invalid client» | Wrong Client ID or secret (A2); in your own installation also: connection not approved in Q910 (21 days) or not activated. |
+| Connection successful, but 0 communities found | Property not of type STWEG (A5), wrong client or real estate scope missing (A2). |
+| «AbaConnect (value quotas) failed» | Wrong user or password, password expired, user without access to the client or AbaConnect not licensed (A1). |
+| «no allocation key flagged as „Wertquote“ assigned» | Assign the «Wertquote» key to the property and flag it as value quota (A6). |
+| «Activate» cannot be clicked | First «Check connection» and accept the contract type (B4, B5). |
+| «The storage does not exist in Abacus» | Create the storage in Abacus or choose it again on the «Storages» card and save (A9, B6). |
+| The sync is rejected because one is already running | A sync is already in progress (e.g. the automatic one). Wait a moment and start again. |
+| «Sync stopped: … ownerships would be ended» | Protection against mass terminations. Check the dry run (client, permissions, contracts in Abacus) and confirm only if the result is right. |
+
+---
+
+<CardGrid>
+  <LinkCard title="Set up and use the Abacus connection" href="/en/verwaltung/abacus/" description="Prerequisites, data ownership, labels in the interface, storages, meeting cycle and special cases." />
+  <LinkCard title="Abacus concept and data ownership" href="/en/verwaltung/abacus-konzept/" description="Principles, system landscape, process across a meeting cycle and evidence from the test server." />
+</CardGrid>

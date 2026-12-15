@@ -1,0 +1,62 @@
+---
+title: Gérer les immeubles et le registre des propriétaires
+description: Créer des communautés, structurer les unités avec leurs quotes-parts et tenir à jour le registre des propriétaires.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Des données de base précises sont le fondement de toute décision et de tout décompte corrects dans ResiVote. Ce guide explique aux administrations (`tenant_admin`) comment créer et tenir à jour les immeubles (communautés), les unités et les comptes des propriétaires.
+
+---
+
+## 1. Gérer les immeubles / communautés
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : ordinateur*
+
+Sous **« Communautés »** (`/admin/communities`), la régie gère tous les immeubles dont elle a la charge :
+
+![Liste des immeubles dans l’espace d’administration](/screenshots/tenant-admin/desktop/communities-list.png)
+*Vue ordinateur pour `tenant_admin` : vue d’ensemble de toutes les communautés avec le nombre d’unités et de propriétaires.*
+
+### Configuration de l’immeuble
+- **Forme juridique :** propriété par étages (PPE) ou copropriété.
+- **Total des quotes-parts :** en général `1000 / 1000` (millièmes) ou `10000 / 10000`.
+- **Modèles de droit de vote :** ResiVote prend en charge cinq modèles de calcul :
+  1. **Tête et valeur :** standard de la PPE suisse (combinaison de la voix par tête et de la part de copropriété / quote-part).
+  2. **Tête uniquement :** chaque propriétaire dispose d’exactement une voix, quel que soit le nombre d’unités ou de quotes-parts.
+  3. **Objet et valeur :** chaque unité (objet) compte comme une voix, combinée avec sa quote-part.
+  4. **Objet uniquement :** chaque objet ou unité donne droit à une voix (p. ex. copropriété d’un garage collectif).
+  5. **Parts personnalisées :** parts de vote saisies individuellement selon un règlement spécial.
+- **Particularités du règlement :** dérogations statutaires (p. ex. quorums spéciaux ou délais de convocation différents).
+
+---
+
+## 2. Unités et quotes-parts
+
+Chaque immeuble se compose d’unités définies juridiquement (appartements, surfaces commerciales, places de parc, locaux de bricolage) :
+
+- **Numéro d’unité et numéro cadastral :** identification selon le plan du registre foncier.
+- **Quote-part (part de copropriété) :** définit le poids économique (p. ex. `45 / 1000`) pour les clés de répartition et les majorités qualifiées.
+- **Contrôle de la somme :** lors de la validation, ResiVote vérifie que le total des quotes-parts n’est pas inférieur à la somme des quotes-parts des unités (`somme ≤ total`). Une correspondance exacte n’est pas imposée, afin que les immeubles puissent aussi être saisis progressivement.
+
+---
+
+## 3. Registre des propriétaires et droit de vote
+
+Sous **« Propriétaires »** (`/admin/owners`), l’administration tient à jour les données des propriétaires et envoie les invitations au portail :
+
+![Gestion des propriétaires sur ordinateur](/screenshots/tenant-admin/desktop/owners-management.png)
+*Vue ordinateur pour `tenant_admin` : fichier complet des propriétaires avec adresses e-mail, adresses postales et unités attribuées.*
+
+### Consultable sur tablette
+En déplacement ou pendant l’assemblée, les administrations ont aussi un accès complet au fichier des propriétaires :
+
+![Liste des propriétaires sur tablette](/screenshots/tenant-admin/tablet/owners-tablet.png)
+*Vue tablette pour `tenant_admin` : vue d’ensemble rapide de tous les propriétaires pour une vérification sur place.*
+
+### Propriété commune et communautés héréditaires
+Si une unité appartient à plusieurs personnes en commun (p. ex. couples mariés, communautés héréditaires ou copropriétaires) :
+- Selon l’**art. 712o CC**, le droit de vote pour une unité ne peut être exercé que par **un représentant commun**.
+- Dans le profil du propriétaire, l’administration désigne la personne autorisée comme **titulaire principal** (`is_primary_voter`).
+- Dans le portail des propriétaires, cette personne est signalée de manière transparente par le badge « Titulaire principal ».

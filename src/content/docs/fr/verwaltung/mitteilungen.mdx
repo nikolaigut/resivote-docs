@@ -1,0 +1,34 @@
+---
+title: Rédiger et publier des communications
+description: Panneau d’affichage numérique pour les immeubles, circulaires, niveaux de priorité et destinataires pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Avec le **système de communications**, la régie remplace les affiches papier de la cage d’escalier par un panneau d’affichage numérique, juridiquement sûr et immédiatement visible.
+
+---
+
+## 1. Aperçu des communications dans l’espace d’administration
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : desktop*
+
+Sous **« Communications »** (`/admin/messages`), la régie gère toutes les communications :
+
+![Communications dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-messages.png)
+*Vue desktop pour `tenant_admin` : aperçu central de toutes les circulaires envoyées et planifiées avec date de publication et communauté destinataire.*
+
+---
+
+## 2. Créer une nouvelle communication
+
+Lors de la rédaction, l’administration définit :
+1. **Communauté :** choix ciblé d’un immeuble ou envoi à plusieurs communautés.
+2. **Niveau de priorité :**
+   - **Normal :** informations courantes (p. ex. dates de ramassage des déchets verts, rappels du règlement de maison).
+   - **Important :** annonces pertinentes ou urgentes (p. ex. coupure d’eau à court terme, panne d’ascenseur). Elles sont mises en évidence dans le portail.
+   - **Épinglée :** communications fixées durablement en haut du panneau d’affichage numérique et toujours visibles pour tous les propriétaires.
+3. **Contenu et mise en forme :** texte formaté avec paragraphes, listes et liens.
+
+Après la publication, ResiVote envoie sur demande des notifications automatiques par e-mail et push à tous les propriétaires concernés.

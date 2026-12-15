@@ -1,0 +1,71 @@
+---
+title: Contributions & invoices
+description: Advance payment invoices, open items, reminders and individual statements in the portal, if your property manager keeps the finances in ResiVote.
+---
+
+import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+If your property manager keeps your community's accounts in ResiVote, you find everything you owe the community, or it owes you, in the portal under **“Contributions and invoices”** (`/portal/finance`).
+
+<Aside type="note" title="Not with every property manager">
+This menu item only exists if your property manager uses the finance module. If they work with Abacus, you see your account statement under [“My account”](/en/eigentuemer/portal/#5-my-account-contact-details-and-account-statement) instead.
+</Aside>
+
+---
+
+## 1. What you see
+
+![Contributions and invoices in the portal](/screenshots/owner/desktop/portal-finanzen.png)
+*Desktop view for `owner`: open amount, overdue advance payment and invoice as PDF.*
+
+<CardGrid>
+  <Card title="Open items" icon="list-format">
+    Your advance payments, special contributions and additional payments per unit, with due date, amount and state “open” or “paid”. A credit from an overpayment is shown there too.
+  </Card>
+  <Card title="Invoices" icon="document">
+    Every invoice as a PDF with a QR payment part for paying in e-banking or the banking app.
+  </Card>
+  <Card title="Reminders" icon="warning">
+    If something is overdue: number, unit, level, total and payment deadline, with PDF.
+  </Card>
+  <Card title="Individual statements" icon="pencil">
+    Your share of the year's costs less your advance payments: additional payment or credit, with PDF.
+  </Card>
+</CardGrid>
+
+You see the items of **your** units. If you own a unit together with others, all co-owners see the same items. If you have sold a unit, your previous history remains visible.
+
+---
+
+## 2. Paying invoices
+
+- **Pay with the reference:** scan the QR code or copy the reference exactly. The property manager then matches your payment automatically, and the item shows “paid” after the next bank reconciliation.
+- **The payee** is your community with its own bank account, not the property manager.
+- **Paid too much?** The excess is kept as a credit and offset against the next instalment. The next invoice shows “Credit offset” and “To pay”.
+- **Several instalments at once:** some property managers send a year's instalments in one letter with several QR payment parts. Each payment part has its own due date.
+
+The invoice also arrives by email if you have agreed to receive emails from the property manager, otherwise by post. It is always available in the portal.
+
+---
+
+## 3. Individual statement
+
+After the annual closing you receive the individual statement: the year's costs according to the allocation key (usually your [value quota](/en/eigentuemer/einheiten/)), your contributions to the renewal fund, less the advance payments you have made.
+
+- **Draft:** many property managers already show the individual statement with the invitation to the meeting, marked **“Draft”**. It only becomes binding once the meeting has approved the annual accounts.
+- **Additional payment:** the final statement has a QR payment part.
+- **Credit:** depending on the property manager's decision, it is offset against the next advance payment or paid out. For a payout the property manager needs your IBAN; please let them know.
+
+You find the budget and the annual accounts themselves attached to the agenda item of the meeting and, if the property manager files them, under [Documents & annual records](/en/eigentuemer/dokumente/).
+
+---
+
+## 4. Change of ownership
+
+If you buy or sell a unit during the year, items already due stay with the previous owner. Instalments falling due after the transfer date go to the new owners. How the year's costs are split between buyer and seller (by days or entirely to the buyer) is set by the property manager at the change of ownership; settlement between the parties is governed by the purchase contract.
+
+---
+
+<Aside type="tip" title="Questions about an item?">
+Clarify questions about an invoice or reminder directly with your property manager, e.g. via a [service ticket](/en/eigentuemer/tickets/). Please state the invoice or reminder number.
+</Aside>

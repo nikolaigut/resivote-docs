@@ -1,0 +1,78 @@
+---
+title: "Complessi e aree di lavoro"
+description: "Gestire insieme più comunità di un complesso: elenco dei complessi, area di lavoro della comunità e del complesso, cartelle e contratti comuni."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Un **complesso** riunisce più comunità che fanno parte dello stesso insieme: ad esempio quattro comunioni di proprietà per piani e la comproprietà dell’autorimessa sullo stesso fondo. Il complesso non ha dati di base propri. È la vista comune sulle sue comunità e il luogo per tutto ciò che le riguarda tutte.
+
+---
+
+## 1. Creare un complesso e assegnare le comunità
+
+**Ruolo competente: `tenant_admin` o amministratore (`structure:manage`)**
+*Dispositivo: computer*
+
+<Steps>
+1. Aprire **Complessi** nella barra laterale (ambito «Dati di base») (`/admin/developments`).
+2. Creare un **nuovo complesso** con nome e indirizzo.
+3. Assegnare le comunità: nell’area di lavoro del complesso, in **Comunità**, creare direttamente una nuova comunità, oppure modificare una comunità esistente e scegliervi il complesso (per questo basta `masterdata:write`). Una comunità appartiene al massimo a un complesso.
+</Steps>
+
+L’elenco dei complessi mostra per ogni riga il numero di comunità attive e delle loro unità. L’elenco delle comunità può essere ordinato per complesso con **«Raggruppa per complesso»**. Anche la ricerca globale (Ctrl+K) trova i complessi.
+
+<Aside type="note">
+Un complesso con cartelle, contratti o impianti non può essere eliminato. Rimuovete prima i suoi contenuti oppure mantenete il complesso.
+</Aside>
+
+---
+
+## 2. Aree di lavoro
+
+ResiVote organizza il lavoro in **aree di lavoro**. Ogni comunità e ogni complesso ne ha una. Con il **selettore** in alto nella barra laterale passate da «Tutte le comunità» (intero mandante) a un complesso o a una comunità. Le aree di lavoro usate di recente vi sono proposte per una scelta rapida.
+
+| Area di lavoro | Contenuto |
+|---|---|
+| **Comunità** (`/admin/communities/:id`) | Pagina iniziale, dati di base, unità e proprietari, collegamenti, costi, documenti, assemblee, attività, richieste, richieste di trattande, comunicazioni, forum, contratti, tecnica e manutenzione, finanze |
+| **Complesso** (`/admin/developments/:id`) | Pagina iniziale, comunità, proprietari e gli stessi ambiti di lavoro per tutte le comunità del complesso |
+
+- La **pagina iniziale** mostra ciò che c’è da fare ora: assemblee imminenti con lo stato della convocazione, verbali con scadenze, richieste aperte, attività, approvazioni e scadenze di contratti e manutenzioni.
+- Accanto alle voci della barra laterale ci sono **contatori** del lavoro in sospeso.
+- Le **azioni rapide** (assemblea, attività, richiesta, comunicazione, documento, contratto) creano direttamente nel contesto; la comunità è già preselezionata.
+- Ciò che create nell’area di lavoro di una comunità appartiene **solo a quella comunità**. Una comunicazione a più comunità la scrivete nel complesso o a livello di mandante.
+
+---
+
+## 3. Lavorare nel complesso
+
+Nell’area di lavoro del complesso ogni elenco mostra le voci di **tutte le sue comunità**. Ogni riga indica la sua comunità e un filtro permette di limitarsi a singole comunità.
+
+- **Creare un’assemblea:** tutte le comunità del complesso sono preselezionate (assemblea complessa); alcune possono essere deselezionate.
+- **Comunicazione:** va a tutte le comunità del complesso o a una selezione.
+- **Attività, richiesta, tema del forum, cartella, documento:** appartengono a esattamente una comunità, che scegliete al momento della creazione.
+- La pagina iniziale mostra le **comunità con i loro numeri in sospeso** e quali sono attualmente bloccate da un’assemblea in corso.
+
+<Aside type="tip" title="Collaboratori con un solo complesso">
+Se una collaboratrice è assegnata solo a comunità dello stesso complesso, dopo il login ResiVote apre direttamente l’area di lavoro di quel complesso. Se vede solo una parte delle comunità, l’area di lavoro lo segnala.
+</Aside>
+
+---
+
+## 4. Contenuti comuni del complesso
+
+Alcuni elementi appartengono contemporaneamente a tutte le comunità di un complesso:
+
+| Contenuto | Dove crearlo | Visibile per |
+|---|---|---|
+| **Cartelle e documenti comuni** (p. es. regolamento del comparto, piani delle aree esterne) | Area di lavoro del complesso › Documenti, radice «Comune al complesso» | Proprietari di tutte le comunità del complesso (cartelle pubbliche) |
+| **Contratti del complesso** (p. es. custodia del comparto) | Area di lavoro del complesso › Contratti | in ogni comunità come «Ereditato da …» |
+| **Impianti e chiavi** del complesso | Area di lavoro del complesso › Tecnica e manutenzione | in ogni comunità come «Ereditato dal complesso» |
+
+Solo chi è autorizzato a gestire **tutte le comunità** del complesso può modificare i contenuti comuni. Chi ne gestisce solo una parte li vede in sola lettura. Se una comunità viene aggiunta o tolta, ciò vale subito anche per i contenuti comuni.
+
+---
+
+## 5. Competenza dei collaboratori
+
+In **Impostazioni › Team › Collaboratori** assegnate a una persona comunità **o interi complessi**. Un complesso comprende sempre le sue comunità attuali; singole comunità possono essere escluse con una motivazione. Dettagli su ruoli e diritti: [Amministrazione e team](/it/verwaltung/administration/).

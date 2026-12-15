@@ -1,0 +1,78 @@
+---
+title: "Developments & workspaces"
+description: "Managing several communities of a development together: list of developments, community and development workspaces, shared folders and contracts."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+A **development** groups several communities that belong together: for example four condominium ownership communities and the co-ownership community of the underground car park on the same site. The development has no master data of its own. It is the shared view across its communities and the place for everything that concerns all of them.
+
+---
+
+## 1. Creating a development and assigning communities
+
+**Responsible role: `tenant_admin` or Organization Admin (`structure:manage`)**
+*Device: desktop*
+
+<Steps>
+1. Open **Developments** in the sidebar (section “Master data”) (`/admin/developments`).
+2. Create a **new development** with name and address.
+3. Assign communities: in the development's workspace under **Communities**, create a new community directly in it, or edit an existing community and choose the development there (`masterdata:write` is enough for this). A community belongs to at most one development.
+</Steps>
+
+The list of developments shows the number of active communities and their units on each row. The community list can be ordered by development with **“Group by development”**. The global search (Ctrl+K) also finds developments.
+
+<Aside type="note">
+A development with folders, contracts or facilities cannot be deleted. Remove its contents first or keep the development.
+</Aside>
+
+---
+
+## 2. Workspaces
+
+ResiVote organises work into **workspaces**. Every community and every development has one. The **switcher** at the top of the sidebar moves between “All communities” (tenant-wide), a development and a community. Recently used workspaces are listed there for quick selection.
+
+| Workspace | Content |
+|---|---|
+| **Community** (`/admin/communities/:id`) | Home, master data, units & owners, links, costs, documents, meetings, tasks, tickets, agenda requests, messages, forum, contracts, technical management, finance |
+| **Development** (`/admin/developments/:id`) | Home, communities, owners and the same work areas across all communities of the development |
+
+- The **home page** shows what needs doing now: upcoming meetings with the state of the invitation, minutes with deadlines, open tickets, tasks, approvals and deadlines of contracts and maintenance.
+- **Counters** for open work appear next to the sidebar entries.
+- **Quick actions** (meeting, task, ticket, message, document, contract) create items directly in context, with the community preselected.
+- Whatever you create in a community's workspace belongs **only to that community**. A message to several communities is written in the development or tenant-wide.
+
+---
+
+## 3. Working in the development
+
+In the development's workspace every list shows the entries of **all its communities**. Each row names its community, and a filter narrows the list to individual communities.
+
+- **Create a meeting:** all communities of the development are preselected (complex meeting); individual ones can be deselected.
+- **Message:** goes to all communities of the development or to a selection.
+- **Task, ticket, forum topic, folder, document:** belong to exactly one community, which you choose when creating them.
+- The home page shows the **communities with their open counts** and which are currently locked by a running meeting.
+
+<Aside type="tip" title="Staff with one development">
+If a staff member is only assigned to communities of the same development, ResiVote opens that development's workspace directly after sign-in. If she only sees some of the communities, the workspace points this out.
+</Aside>
+
+---
+
+## 4. Shared content of the development
+
+Some things belong to all communities of a development at the same time:
+
+| Content | Where to create | Visible to |
+|---|---|---|
+| **Shared folders and documents** (e.g. site regulations, plans of the surroundings) | Development workspace › Documents, root “Shared by the development” | Owners of all communities of the development (public folders) |
+| **Development contracts** (e.g. caretaking for the site) | Development workspace › Contracts | in each community as “Inherited from …” |
+| **Facilities and keys** of the development | Development workspace › Technical management | in each community as “Inherited from the development” |
+
+Only people allowed to manage **all communities** of the development can change shared content. Those who manage only some of them see it read-only. If a community is added or removed, this applies immediately to the shared content as well.
+
+---
+
+## 5. Staff responsibilities
+
+Under **Settings › Team › Staff** you assign communities **or whole developments** to a person. A development always includes its current communities; individual ones can be excluded with a reason. Details on roles and rights: [Administration & team](/en/verwaltung/administration/).

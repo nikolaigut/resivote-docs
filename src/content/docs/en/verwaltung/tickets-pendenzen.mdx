@@ -1,0 +1,69 @@
+---
+title: Managing service tickets & tasks
+description: Handle incoming defect reports, assign tradespeople, track status and prepare tasks for meetings.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+The **tickets and tasks module** of ResiVote brings together all defect notices, repair requests and administrative enquiries from owners in one central place.
+
+---
+
+## 1. Ticket overview for the property manager
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **“Tickets”** (`/admin/tickets`) the property management company monitors all reported issues:
+
+![Ticket management in the admin area](/screenshots/tenant-admin/desktop/admin-tickets.png)
+*Desktop view for `tenant_admin`: central ticket list across all properties with filters for community, status and category.*
+
+---
+
+## 2. Categories & status workflow
+
+### Categories
+Incoming reports are assigned to one of seven categories:
+- **General:** general enquiries and information.
+- **Motion:** formal motions to the property manager or the community.
+- **Defect report:** technical defects and structural damage.
+- **Tenant change:** notices about changes of tenant, moving in and moving out.
+- **Complaint:** complaints (e.g. noise, disregard of the house rules).
+- **Access:** key orders, lost badges, remote controls for the underground car park.
+- **Other:** other incidents and requests.
+
+### Status levels
+Every ticket goes through three status levels:
+
+<Steps>
+  1. **Open:** the report has arrived and is waiting to be reviewed, clarified or assigned to a service provider. The chat field in the ticket lets you ask the reporting owner questions directly.
+  2. **Resolved:** the repair has been carried out, the question answered or the measure completed.
+  3. **Closed:** the ticket has been finally accepted and archived.
+</Steps>
+
+---
+
+## 3. Turning tickets into agenda items
+
+If a reported ticket concerns a major repair to the common parts (e.g. renewing the lift control or refurbishing the playground):
+- The property manager can move the ticket into the task list (**“Tasks”**) with one click.
+- When preparing the next meeting, an official agenda item with a proposed resolution and cost estimate can be created directly from it.
+
+---
+
+## 4. Requests as tasks in Abacus (optional)
+
+If your property management company uses the optional [Abacus connection](/en/verwaltung/abacus/), ResiVote can also create every new request as a **task in Abacus**. This way, people who only work in Abacus also see what owners have reported.
+
+- **Switch on:** under **Settings › Abacus** in the card **“Requests as Abacus issues”** (details in [Abacus connection, section 5a](/en/verwaltung/abacus/#5a-portal-requests-as-abacus-tasks)).
+- **ResiVote leads:** you keep writing questions and replies to the owner here in the ticket. Abacus receives the title, description and status, linked to the property and the owner.
+- **Status in Abacus:** Open → *Open*; as soon as the property manager has replied → *InProgress*; Resolved or Closed → *Closed*.
+- **Marking:** transferred tickets carry the badge **“To Abacus”** in the list and the detail view; a click shows the task number (e.g. TASK-27) and the last transfer.
+
+![Badge “To Abacus” on a ticket](/screenshots/tenant-admin/desktop/abacus-ticket-badge.png)
+*Desktop view for `tenant_admin`: the ticket is recorded in Abacus as task TASK-27.*
+
+<Aside type="note">
+Status changes you make directly in Abacus are not sent back by Abacus. Keep the status in ResiVote; it is passed on to Abacus with the next change.
+</Aside>

@@ -1,0 +1,143 @@
+---
+title: Tecnica e manutenzione
+description: Inventario degli impianti, piani di manutenzione con giustificativo, incarichi ad artigiani tramite link, sinistri, registro delle chiavi e pianificazione pluriennale della manutenzione.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+L’ambito **Tecnica e manutenzione** gestisce gli impianti tecnici di una comunità o di un complesso e tutto ciò che vi è collegato: manutenzioni con giustificativo, incarichi ad artigiani, sinistri con l’assicurazione, registro delle chiavi e pianificazione dei rinnovi su più anni.
+
+<Aside type="caution" title="Fanno stato prescrizione e contratto">
+Modelli, intervalli e valori indicativi in ResiVote sono **proposte**. Un piano di manutenzione parte solo quando lo avete confermato espressamente rispetto alla prescrizione, al fabbricante o al contratto.
+</Aside>
+
+---
+
+## 1. Attivazione, ruoli e navigazione
+
+**Ruolo competente: `tenant_admin` o collaboratori con `maintenance:read` / `maintenance:write`**
+*Dispositivo: computer*
+
+Il modulo viene attivato per mandante. Se è disattivato, nell’interfaccia non ne compare nulla. Per l’attivazione rivolgetevi a ResiVote.
+
+| Ruolo | Diritto |
+|---|---|
+| Amministratore del mandante | tutto |
+| Amministratore, Gestore, Assistente, Custode | leggere e scrivere |
+| Contabile, Revisore | sola lettura |
+
+**Dove lavorate:**
+
+- Nel **menu principale** in «Tecnica e manutenzione»: **Manutenzione** (`/admin/maintenance`, elenco di lavoro di tutte le manutenzioni aperte) e **Incarichi** (`/admin/work-orders`).
+- Nell’**area di lavoro** di una comunità o di un complesso: **Impianti e manutenzione**, **Incarichi**, **Sinistri**, **Chiavi** e **Pianificazione della manutenzione**. Impianti e chiavi del complesso compaiono nella comunità come «Ereditato dal complesso» (sola lettura).
+- Nella **panoramica** la scheda «Manutenzione» mostra manutenzioni scadute e in ritardo, incarichi aperti e sinistri.
+
+---
+
+## 2. Registrare gli impianti
+
+Un impianto appartiene a **una comunità o a un complesso**, ad esempio ascensore, riscaldamento, protezione antincendio, tetto o autorimessa (20 tipi).
+
+- Dati: denominazione, tipo, ubicazione, fabbricante, modello, numero di serie, anno di costruzione, stato (Buono, Medio, Cattivo, Sconosciuto) con osservazione.
+- Gli **impianti subordinati** rappresentano parti (p. es. il comando sotto l’ascensore).
+- I **documenti** come piani, istruzioni e rapporti di controllo sono collegati all’impianto e archiviati in forma cifrata.
+- **Mettere fuori servizio** invece di eliminare: i piani si fermano, la cronologia resta.
+- **Diritto esclusivo:** se un impianto appartiene a un’unità (p. es. il camino di un appartamento), scegliete l’unità al momento della creazione. Il proprietario vede questi impianti nel portale (sezione 7).
+
+---
+
+## 3. Piani di manutenzione ed esecuzione
+
+Ogni impianto ha uno o più **piani di manutenzione**:
+
+| Tipo | Esempio |
+|---|---|
+| Controllo legale | controllo degli impianti di combustione, verifica di sicurezza dell’ascensore |
+| Manutenzione da contratto | servizio del riscaldamento da parte del partner contrattuale |
+| Controllo interno | giro di controllo del tetto, parco giochi |
+
+<Steps>
+1. **Creare un piano**, a mano o da un **modello** (p. es. ascensore, controllo della combustione, impianto elettrico, protezione antincendio, serbatoio, parco giochi, tetto). Intervallo in mesi, calcolo «dall’esecuzione» o «calendario fisso», prima scadenza, preavviso del promemoria, partner o contratto, persona responsabile.
+2. **Confermare**: il piano è attivo solo dopo la conferma rispetto alla prescrizione o al contratto. Ogni modifica dell’intervallo azzera la conferma.
+3. Per ogni piano c’è sempre esattamente **una manutenzione aperta**. Il controllo quotidiano ricorda la scadenza alla persona responsabile e ancora una volta in caso di ritardo. Un **controllo legale** in ritardo viene segnalato anche agli amministratori.
+4. **Eseguire**: scegliere l’esito (In ordine, Difetti riscontrati, Non possibile). Un controllo legale richiede un **giustificativo** (caricare un documento) o una motivazione per la sua assenza. ResiVote crea poi la manutenzione successiva.
+5. Se una manutenzione non viene eseguita, la si **salta** con motivazione.
+</Steps>
+
+Se un modello cambia, il piano mostra «Il modello è stato modificato». Ne prendete atto o riprendete il nuovo modello (il piano va allora confermato di nuovo).
+
+I fine settimana vengono solo segnalati, la data non viene mai spostata. I giustificativi delle manutenzioni eseguite sono protetti per **10 anni**.
+
+---
+
+## 4. Incarichi ad artigiani
+
+Da una richiesta, un’attività, una manutenzione o un sinistro conferite un **incarico** (numero `WO-anno-NNNN`).
+
+<Steps>
+1. **Registrare l’incarico**: partner, descrizione, urgenza (normale, urgente, emergenza), tetto dei costi. Se l’importo supera il **limite di competenza** della comunità, ResiVote richiede una motivazione (tranne in caso di emergenza).
+2. **Inviare**: il partner riceve la lettera d’incarico in PDF per e-mail insieme a un **link** personale. Senza indirizzo scaricate il PDF.
+3. Il partner **risponde tramite il link** senza account: accettare con data, rifiutare, cambiare la data, porre una domanda, annunciare l’esecuzione con testo, importo e file. Se risponde per telefono, registrate voi i suoi passi («registrato dall’amministrazione»).
+4. **Chiudere** quando il lavoro è collaudato. Se scade un termine (3 giorni lavorativi, 1 se urgente), ResiVote invia un promemoria.
+</Steps>
+
+Per ogni incarico scegliete se i comproprietari lo vedono: **nascondere** o **annunciare** sulla pagina del portale «Lavori» con un vostro testo. Con «Informare i proprietari» preparate una comunicazione.
+
+---
+
+## 5. Sinistri
+
+Un **sinistro** (numero `SF-anno-NNNN`) registra un danno causato da acqua, incendio, tempesta, furto con scasso, rottura vetri o un danno di responsabilità civile.
+
+- Collegate unità, impianto, **contratto d’assicurazione** (la franchigia viene ripresa), richieste dei comproprietari e incarichi.
+- **Notifica del sinistro** all’assicurazione: ResiVote crea il PDF dal modello e lo invia all’indirizzo del sinistro o dell’assicurazione. Il sinistro passa così a «denunciato».
+- Stati: Registrato → Denunciato → In accertamento → Liquidato (con la decisione dell’assicurazione: copertura totale, parziale o nessuna) → Chiuso, oppure ritirato.
+- Un sinistro aperto **senza passi da 30 giorni** viene segnalato.
+- I comproprietari non vedono mai i sinistri.
+
+---
+
+## 6. Chiavi
+
+Il **registro delle chiavi** gestisce chiavi e badge per comunità o complesso con il numero totale. ResiVote calcola la giacenza dalle consegne.
+
+- **Consegnare** a un comproprietario, un partner, una collaboratrice o un nome libero, con quantità e data di restituzione. Non si può consegnare più di quanto disponibile.
+- Creare e archiviare una **ricevuta** in PDF con campo per la firma.
+- Registrare la **restituzione**. La panoramica conta le restituzioni in ritardo.
+- In caso di **trapasso di proprietà** ResiVote mostra le chiavi ancora consegnate e gli incarichi aperti dell’unità.
+- I nomi liberi vengono rimossi automaticamente 2 anni dopo la restituzione.
+
+---
+
+## 7. Cosa vedono i comproprietari nel portale
+
+| Pagina del portale | Contenuto |
+|---|---|
+| **I miei impianti** | Impianti in diritto esclusivo delle proprie unità con piani, prossima scadenza, appuntamenti eseguiti e documenti «Manuale» e «Rapporto di controllo». Con «Segnalare una modifica» nasce una richiesta. |
+| **Lavori** | Manutenzioni annunciate che richiedono l’accesso agli appartamenti e incarichi pubblicati, ciascuno con il vostro testo. |
+| **Stato della segnalazione** | In una propria richiesta: se è stato conferito un incarico, fissato un appuntamento o eseguito il lavoro. |
+
+Non sono mai visibili importi, tetto dei costi, contatti, rapporti, osservazioni interne e ubicazioni. Se un piano di un impianto in diritto esclusivo è **di competenza del proprietario** (p. es. controllo del camino), ResiVote ricorda la scadenza direttamente al proprietario; l’amministrazione la ricorda allora solo come servizio.
+
+---
+
+## 8. Pianificazione della manutenzione
+
+La **pianificazione della manutenzione** mostra quali rinnovi sono previsti nei prossimi 10, 15 o 25 anni.
+
+<Steps>
+1. Sull’impianto registrare **durata di vita**, ultimo rinnovo e **costi di sostituzione** con l’anno di base dei prezzi. ResiVote propone valori indicativi per tipo di impianto («Valore indicativo, da adattare»).
+2. Dalle **proposte** (impianti il cui rinnovo arriva a scadenza) riprendere **misure** o registrarne di proprie: anno, costi, precisione (valore indicativo, offerta, stima dei costi), priorità e qualifica giuridica (necessaria, utile, voluttuaria).
+3. Consultare il **piano** per anno con i totali e scaricarlo in CSV o PDF. ResiVote non calcola il rincaro; la base dei prezzi è indicata.
+4. **Sottoporre** una misura all’assemblea come proposta (la maggioranza legale viene proposta in base alla qualifica) o iscrivere l’intero piano all’ordine del giorno come **informazione** con allegato PDF. ResiVote riprende l’esito dopo la chiusura della trattanda.
+</Steps>
+
+Con il [modulo Finanze](/it/verwaltung/finanzen/) il confronto dei fondi mostra il fabbisogno pianificato accanto allo stato del fondo di rinnovazione.
+
+---
+
+## 9. Conservazione ed elenco di eliminazione
+
+- Piani con manutenzioni eseguite, incarichi chiusi e sinistri restano protetti per **10 anni**. Un impianto con piani, una comunità con impianti o un partner con incarichi non possono essere eliminati.
+- Alla scadenza del termine l’**Elenco di eliminazione manutenzione** (Impostazioni › Fatturazione e dati, solo amministratore del mandante) propone le voci da eliminare consapevolmente. ResiVote non elimina mai nulla da sé.
+- L’esportazione dei dati del mandante contiene impianti, piani, incarichi, sinistri e chiavi con i relativi file.

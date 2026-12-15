@@ -1,0 +1,54 @@
+---
+title: Procès-verbal et assistance IA
+description: Procès-verbal en direct, résumés par IA, sécurité de révision par chaîne de hachage et archivage pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Le procès-verbal de l’assemblée (art. 712n CC) est le document juridique qui consigne toutes les décisions et tous les résultats d’élection. ResiVote permet de le tenir en temps réel et le protège de manière conforme aux exigences de révision.
+
+---
+
+## 1. Éditeur de procès-verbal en direct
+
+**Rôle responsable : `tenant_admin` ou secrétaire de séance**  
+*Appareil : desktop ou tablette*
+
+Pendant l’assemblée, le secrétariat de séance saisit les discussions, interventions et motifs importants directement dans l’éditeur du point de l’ordre du jour concerné :
+
+![Éditeur de procès-verbal en direct sur desktop](/screenshots/tenant-admin/desktop/live-protocol-editor.png)
+*Vue desktop pour `tenant_admin` : éditeur structuré avec reprise automatique des résultats des votes et des notes.*
+
+### Procès-verbal sur la tablette
+Si le ou la secrétaire est assis·e à côté de la présidence, tout le procès-verbal peut être saisi sur la tablette :
+
+![Procès-verbal sur la tablette](/screenshots/tenant-admin/tablet/protocol-tablet.png)
+*Vue tablette pour `tenant_admin` : saisie des notes par point avec enregistrement immédiat.*
+
+---
+
+## 2. Aide à la rédaction par IA
+
+ResiVote propose une assistance IA spécialisée et conforme à la protection des données pour mettre au propre le procès-verbal :
+
+```d2
+direction: right
+"Rassembler le contexte": "Point, quorum,\nprésence et résultat"
+"Créer la requête": "Droit suisse de la PPE\n+ notes brutes"
+"Assistant IA": "Formulation précise\ncorrection orthographique"
+"Contrôle": "L’administration valide\nle texte manuellement"
+
+"Rassembler le contexte" -> "Créer la requête" -> "Assistant IA" -> "Contrôle"
+```
+
+- **Contexte juridique de la PPE :** l’IA formule les décisions dans une langue juridique précise, conforme à la pratique suisse.
+- **Contrôle total :** chaque proposition de l’IA doit être vérifiée et confirmée manuellement par le secrétariat de séance.
+
+---
+
+## 3. Sécurité de révision et chaîne de hachage
+
+À la fin de l’assemblée, ResiVote génère un procès-verbal PDF infalsifiable :
+- **Chaîne de hachage cryptographique :** toutes les décisions, parts de voix et notes sont hachées et chaînées. Toute manipulation ultérieure est immédiatement détectable.
+- **Piste d’audit :** les horodatages de toutes les soumissions, check-ins et votes sont traçables sans lacune.
+- **Statut d’archive :** après la publication, le procès-verbal passe en mode archive en lecture seule.

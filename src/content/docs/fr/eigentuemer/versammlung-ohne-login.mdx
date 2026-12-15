@@ -1,0 +1,92 @@
+---
+title: "Participer sans connexion (salle / PIN)"
+description: "Participation physique dans la salle d’assemblée sans compte utilisateur : vote par smartphone ou tablette avec code de vote et PIN de salle."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Pour les propriétaires présents physiquement dans la salle d’assemblée qui n’ont pas de compte ResiVote ou de mot de passe (ou qui l’ont oublié), ResiVote propose le **vote en salle sans connexion**.
+
+**Rôle responsable : `owner`**  
+*Appareils recommandés : smartphone (mobile) et tablette*
+
+---
+
+## 1. Ce dont vous avez besoin pour commencer
+
+Vous n’avez besoin **d’aucune inscription**, d’aucune adresse e-mail ni d’aucun mot de passe. Deux informations suffisent :
+
+1. **Code de vote et code QR :** pour les assemblées sur place et hybrides, vous recevez automatiquement votre code de vote personnel (format p. ex. `ABCD-EFGH`) avec un code QR direct dans votre **e-mail de convocation** et sur la **lettre d’accompagnement postale**. Si vous n’avez pas la convocation sur vous, l’administration peut à tout moment vous remettre un code de vote à l’accueil.
+2. **PIN de salle :** un numéro à 4 chiffres projeté en grand sur l’écran par la présidence.
+
+<Aside type="note">
+  **Condition :** pour voter dans la salle, vous devez être enregistré comme présent à l’accueil (tablette de contrôle des présences). Il suffit de présenter à l’entrée le code QR de votre convocation.
+</Aside>
+
+---
+
+## 2. Entrer dans la salle (`/saal`)
+
+Vous pouvez rejoindre la séance de deux manières simples :
+
+- **Variante A (code QR de la convocation, recommandée) :** scannez avec l’appareil photo de votre smartphone le code QR de votre e-mail de convocation ou de votre lettre d’accompagnement. La page de la salle s’ouvre directement et votre code de vote personnel est déjà rempli ; il ne vous reste qu’à saisir le PIN de salle à 4 chiffres.
+- **Variante B (navigateur) :** ouvrez votre navigateur (Safari, Chrome) et appelez le lien de salle de votre administration (`/saal`).
+
+### Connexion dans la salle sur smartphone
+
+![Connexion dans la salle sur smartphone](/screenshots/owner/mobile/hall-login-mobile.png)
+*Vue mobile pour `owner` : masque de saisie simple pour le code de vote et le PIN de salle, sans compte utilisateur.*
+
+### Connexion sur tablette
+
+![Connexion dans la salle sur tablette](/screenshots/owner/tablet/hall-login-tablet.png)
+*Vue tablette pour `owner` : saisie du PIN et du code optimisée pour l’écran tactile sur les grands écrans.*
+
+<Steps>
+  1. Vérifiez votre **code de vote** (déjà rempli automatiquement si vous passez par le code QR de la convocation).
+  2. Saisissez le **PIN de salle** à 4 chiffres affiché à l’écran.
+  3. Touchez **« Se connecter »**.
+</Steps>
+
+---
+
+## 3. Le boîtier de vote numérique
+
+Après la saisie, votre écran se transforme en un appareil de vote tactile et rapide :
+
+### Vote sur smartphone
+
+![Vote en salle sur smartphone](/screenshots/owner/mobile/hall-voting-mobile.png)
+*Vue mobile pour `owner` : grands boutons de vote (Oui, Non, Abstention) avec minuteur.*
+
+### Vote sur tablette
+
+![Vote en salle sur tablette](/screenshots/owner/tablet/hall-voting-tablet.png)
+*Vue tablette pour `owner` : présentation claire pour les participants munis d’une tablette.*
+
+<Steps>
+  1. **Début du vote :** dès que la présidence ouvre le point, les boutons s’allument.
+  2. **Voter :**
+     - **Vert :** Oui
+     - **Rouge :** Non
+     - **Gris :** Abstention
+  3. **Minuteur :** le temps restant s’écoule sous forme de compte à rebours. Vous pouvez modifier votre voix autant de fois que vous le souhaitez jusqu’à la fin du minuteur.
+  4. **Clôture :** au gong final, le résultat est figé et apparaît immédiatement sur l’écran de projection dans la salle.
+</Steps>
+
+<Aside type="caution">
+  Si vous quittez l’assemblée avant la fin, touchez **« Se déconnecter »** ou annoncez votre départ à l’accueil. Le quorum est ainsi adapté automatiquement pour les points suivants.
+</Aside>
+
+---
+
+## 4. Comparaison : avec ou sans connexion
+
+| Caractéristique | Participation avec connexion (portail) | Participation sans connexion (salle / PIN) |
+| :--- | :--- | :--- |
+| **Compte utilisateur requis** | Oui (e-mail et mot de passe) | **Non** (aucun compte requis) |
+| **Lieu** | Partout (en ligne, hybride, sur place) | Sur place dans la salle d’assemblée |
+| **Accès par** | URL du portail (`/portal`) | Lien de salle (`/saal`) ou code QR |
+| **Données nécessaires** | Identifiants du propriétaire | Code de vote et PIN de salle |
+| **Fonctions** | Ordre du jour, documents, forum, tickets, procurations | Boîtier de vote numérique uniquement |
+| **Recommandé pour** | Participants en ligne et utilisateurs avancés | Vote rapide sur place |

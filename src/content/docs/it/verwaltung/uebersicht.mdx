@@ -1,0 +1,139 @@
+---
+title: Panoramica e modello dei ruoli per le amministrazioni
+description: Il modello dei ruoli, il quadro giuridico svizzero e l’ambiente di lavoro per le amministrazioni immobiliari (tenant_admin).
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Questo manuale si rivolge ad **amministrazioni immobiliari, gestori e presidenti d’assemblea** con il ruolo **`tenant_admin`**. ResiVote vi supporta nella preparazione, nello svolgimento e nel seguito delle assemblee di proprietà per piani (PPP) e di comproprietà in modo efficiente e giuridicamente sicuro, nonché nell’intera gestione corrente degli immobili.
+
+<Aside type="note" title="Modello dei ruoli dell’amministrazione">
+- **Amministratore del mandante (`tenant_admin`):** accesso completo a tutte le comunità gestite, configurazioni, collaboratori, contratti e branding.
+- **Collaboratori (`staff`):** le amministrazioni possono suddividere il loro team in ruoli specializzati:
+  - *Gestore (property manager):* dirige le assemblee, si occupa degli immobili e gestisce le trattande.
+  - *Assistente:* segue il check-in all’ingresso della sala, aiuta con i dati di base e i ticket operativi.
+  - *Contabile:* consultazione dei dati di conteggio, preventivi, chiavi di riparto e fatture; con il [modulo Finanze](/it/verwaltung/finanzen/) facoltativo, l’intera contabilità della comunione.
+- *(Nota: il ruolo `super_admin` serve solo all’esercizio tecnico dell’hosting e non è trattato qui.)*
+</Aside>
+
+<Aside type="tip" title="Accesso demo per le amministrazioni">
+Provate tutte le funzioni direttamente nella demo interattiva:
+- **URL:** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **Utente:** `demo.admin@resivote.ch`
+- **Password:** `Demo-Admin2026`
+</Aside>
+
+---
+
+## 1. Dispositivi di lavoro nella quotidianità
+
+ResiVote è concepito come moderna applicazione web responsive che si adatta in modo ottimale alle abitudini di lavoro dell’amministrazione:
+
+- **Computer (ufficio):** preparazione delle assemblee, inserimento di ordini del giorno complessi, caricamento di conti annuali e preventivi, cura dei dati di base di comproprietari e unità, redazione di comunicazioni e modelli.
+- **Tablet (sala dell’assemblea e in mobilità):** check-in mobile all’ingresso della sala con firma sul touchscreen, conduzione flessibile dell’assemblea e verbalizzazione dal vivo durante la seduta.
+
+![Dashboard dell’amministrazione sul tablet](/screenshots/tenant-admin/tablet/admin-dashboard-tablet.png)
+*Vista tablet per `tenant_admin`: panoramica rapida di immobili, sedute imminenti e pendenze.*
+
+---
+
+## 2. Il quadro giuridico svizzero (art. 712a segg. CC)
+
+ResiVote è stato sviluppato fin dall’inizio per il diritto svizzero della proprietà per piani e della comproprietà:
+
+<CardGrid>
+  <Card title="Quorum costitutivo (art. 712p CC)" icon="open-book">
+    Rilevamento automatico del quorum all’apertura dell’assemblea (almeno la metà di tutti i comproprietari che rappresentino almeno la metà di tutte le quote di valore).
+  </Card>
+  <Card title="Livelli di maggioranza" icon="approve-check">
+    Calcolo preciso per teste (art. 712m CC), a maggioranza qualificata (teste + quote di valore, art. 647c/d CC) e all’unanimità (art. 647e CC).
+  </Card>
+  <Card title="Tracciabilità" icon="document">
+    Log di audit completo, verbali giuridicamente sicuri e prova di tutti i voti espressi.
+  </Card>
+  <Card title="Rappresentanza" icon="laptop">
+    Registrazione e rigorosa applicazione da parte del sistema delle procure con e senza istruzioni.
+  </Card>
+</CardGrid>
+
+---
+
+## 3. I moduli del manuale dell’amministrazione
+
+<CardGrid>
+  <LinkCard
+    title="Immobili e comproprietari"
+    href="/it/verwaltung/liegenschaften-eigentuemer/"
+    description="Strutturare le comunità, creare le unità con le quote di valore e invitare i comproprietari."
+  />
+  <LinkCard
+    title="Complessi e aree di lavoro"
+    href="/it/verwaltung/ueberbauungen/"
+    description="Gestire insieme più comunità di un complesso e lavorare nell’area di lavoro."
+  />
+  <LinkCard
+    title="Preparare le assemblee"
+    href="/it/verwaltung/versammlung-erstellen/"
+    description="Definire trattande, proposte di decisione, modelli, convocazioni e termini."
+  />
+  <LinkCard
+    title="Conduzione dell’assemblea dal vivo"
+    href="/it/verwaltung/versammlungssteuerung/"
+    description="Il cockpit dal vivo, la proiezione per la sala e lo svolgimento delle votazioni."
+  />
+  <LinkCard
+    title="Check-in e presenze"
+    href="/it/verwaltung/checkin-praesenz/"
+    description="Accoglienza all’ingresso della sala, firma su tablet, codice QR e check-in con token."
+  />
+  <LinkCard
+    title="Quorum e maggioranze"
+    href="/it/verwaltung/quorum/"
+    description="Regole legali sul quorum, ponderazione dei voti e controllo delle decisioni."
+  />
+  <LinkCard
+    title="Verbale e supporto IA"
+    href="/it/verwaltung/protokoll/"
+    description="Note dal vivo, aiuto alla formulazione con IA, tracciabilità e archiviazione."
+  />
+  <LinkCard
+    title="Documenti e modelli"
+    href="/it/verwaltung/dokumente-vorlagen/"
+    description="Ordinare gli atti degli immobili, curare i modelli e gestire i diritti di accesso."
+  />
+  <LinkCard
+    title="Redigere comunicazioni"
+    href="/it/verwaltung/mitteilungen/"
+    description="Bacheca digitale per circolari e annunci importanti."
+  />
+  <LinkCard
+    title="Ticket e pendenze"
+    href="/it/verwaltung/tickets-pendenzen/"
+    description="Gestire in modo strutturato le segnalazioni di difetti e le richieste dei comproprietari."
+  />
+  <LinkCard
+    title="Moderare il forum"
+    href="/it/verwaltung/forum-moderation/"
+    description="Accompagnare e moderare le discussioni tra comproprietari e chiudere le discussioni."
+  />
+  <LinkCard
+    title="Gestire i contratti"
+    href="/it/verwaltung/vertraege/"
+    description="Registro dei contratti con termini di disdetta, promemoria, offerte e decisione assembleare."
+  />
+  <LinkCard
+    title="Tecnica e manutenzione"
+    href="/it/verwaltung/technische-bewirtschaftung/"
+    description="Impianti, manutenzione con giustificativo, incarichi, sinistri, chiavi e pianificazione della manutenzione."
+  />
+  <LinkCard
+    title="Interfacce (API e webhook)"
+    href="/it/verwaltung/schnittstellen/"
+    description="Collegare sistemi terzi con chiavi API e informarli tramite webhook."
+  />
+  <LinkCard
+    title="Amministrazione e team"
+    href="/it/verwaltung/administration/"
+    description="Ruoli dei collaboratori, gestione delle attività, fatture, branding e log di audit."
+  />
+</CardGrid>

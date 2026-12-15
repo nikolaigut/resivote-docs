@@ -1,0 +1,121 @@
+---
+title: "Gestire i contratti"
+description: "Registro dei contratti con fornitori e prestatori di servizi: durata, termini di disdetta, promemoria, verifica con offerte, presentazione all’assemblea e pubblicazione nel portale."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Il **registro dei contratti** raccoglie i contratti dell’amministrazione con prestatori di servizi e fornitori: custodia, ascensore, assicurazione, pulizia, amministrazione e altri. ResiVote calcola il prossimo termine di disdetta, lo ricorda per tempo, conduce la verifica con offerte fino alla decisione e registra chi ha deciso cosa.
+
+<Aside type="caution" title="Fa stato il contratto">
+ResiVote **non disdice, non proroga e non ordina nulla**. Il registro è uno strumento di supporto: fa sempre stato la clausola del contratto, non la data calcolata. La disdetta deve pervenire al partner contrattuale entro il giorno indicato.
+</Aside>
+
+---
+
+## 1. Dove trovare i contratti
+
+**Ruolo competente: `tenant_admin` o collaboratori con `contracts:read` / `contracts:write`**
+*Dispositivo: computer*
+
+- **Contratti** (`/admin/contracts`): l’intero registro con ricerca, filtri (tipo, stato, partner, persona responsabile, scadenza, non verificato, senza persona responsabile) e ordinamento. La voce si trova in fondo alla barra laterale.
+- **Sezione «Contratti» nell’area di lavoro** di una comunità o di un complesso: solo i suoi contratti, con contatore delle scadenze in corso. In una comunità i contratti del suo complesso compaiono per primi come **«Ereditato da …»** (sola lettura).
+- **Partner contrattuali** (`/admin/partners`): l’anagrafica dei partner, raggiungibile tramite **Impostazioni › Modelli e partner**.
+
+| Ruolo | Diritto |
+|---|---|
+| Amministratore del mandante | tutto, anche eliminare contratti |
+| Amministratore, Gestore | leggere e scrivere |
+| Assistente, Contabile, Custode, Revisore | sola lettura |
+
+---
+
+## 2. Registrare un contratto
+
+Un contratto appartiene a **una comunità o a un complesso**. Un contratto di amministrazione può inoltre coprire altre comunità, che lo vedono in sola lettura.
+
+<Steps>
+1. Scegliere **Nuovo contratto** (nell’elenco o come azione rapida nella pagina iniziale dell’area di lavoro).
+2. Scegliere il **tipo**. Esistono 17 tipi (p. es. amministrazione, custodia, ascensore, riscaldamento e ventilazione, assicurazione, servizio invernale). Ogni tipo porta i propri campi, un’assicurazione ad esempio numero di polizza, somma assicurata, franchigia e rischi.
+3. Scegliere il **partner** dall’anagrafica o crearlo. ResiVote avverte in caso di doppioni.
+4. Registrare la **durata** (vedi sezione 3), la prima **condizione** (importo, intervallo, IVA, valida dal) e la **persona responsabile**.
+5. **Salvare come bozza** o **attivare** direttamente. L’attivazione richiede una durata completa e la vostra conferma che la data calcolata è stata verificata rispetto alla clausola del contratto.
+</Steps>
+
+<Aside type="tip" title="Proposta dal PDF (facoltativo)">
+Se l’IA è attivata per il vostro mandante, ResiVote può proporre i campi a partire dal PDF del contratto. All’IA viene trasmesso solo il testo del PDF (IBAN e numeri AVS rimossi prima), mai il file stesso; nulla viene salvato finché non riprendete la proposta. I termini non li calcola mai l’IA.
+</Aside>
+
+---
+
+## 3. Durata e termine di disdetta
+
+| Modello di durata | Significato |
+|---|---|
+| **Durata determinata** | Il contratto termina alla data di fine. Non c’è un termine di disdetta, solo «Scade il …». |
+| **Rinnovo automatico** | Senza disdetta il contratto si prolunga del numero di mesi scelto. |
+| **Durata indeterminata** | Disdicibile per la fine del mese, del trimestre, del semestre o dell’anno o per l’anniversario dell’inizio. |
+
+- Il **termine di disdetta** lo registrate in giorni o mesi, facoltativamente con «Disdicibile al più presto il».
+- Se l’ultimo giorno per disdire cade in un **fine settimana**, ResiVote lo segnala soltanto; la data non viene mai spostata e il calcolo non conosce i giorni festivi.
+- Se la regola non rispecchia il vostro contratto, registrate un **ultimo giorno di disdetta a mano**. Se è superato, il contratto porta l’indicazione «Verificare la data di disdetta».
+- Ogni modifica della durata azzera la conferma «Termine verificato».
+
+---
+
+## 4. Promemoria
+
+Un controllo quotidiano verifica tutti i contratti e segnala in tre livelli:
+
+<Steps>
+1. **Preavviso** (di default 90 giorni prima dell’ultimo giorno di disdetta, regolabile per contratto): messaggio alla persona responsabile, altrimenti a tutti gli aventi diritto.
+2. **Ultimo promemoria** (14 giorni prima): in più agli amministratori, sempre anche per e-mail.
+3. **Termine scaduto senza decisione**: indicazione sul contratto e agli amministratori. Con **«Prendere atto»** ne prendete conoscenza.
+</Steps>
+
+Ogni destinatario riceve **un messaggio cumulativo** con tutti i contratti interessati, raggruppati per comunità. Nella **panoramica** la scheda «Contratti» mostra scadenze in corso, ultimi promemoria, scadenze mancate e contratti senza persona responsabile.
+
+Se un contratto richiede una decisione assembleare e prima dell’ultimo giorno di disdetta non è prevista alcuna assemblea, ResiVote lo segnala.
+
+---
+
+## 5. Verifica, offerte e decisione
+
+Quando si avvicina un termine di disdetta, avviate sul contratto una **verifica** con un’intenzione: mantenere, prolungare, disdire o sostituire.
+
+- Registrate le **offerte** con fornitore, importo, durata e documenti propri. Ne contrassegnate una come **raccomandata**. Il confronto (contratto attuale rispetto alle offerte, differenza annua) è disponibile in PDF.
+- **Decidere senza assemblea**: con motivazione, se l’amministrazione è competente. Per il contratto di amministrazione questa opzione è bloccata.
+- **Sottoporre all’assemblea**: ResiVote crea in un’assemblea ancora modificabile una trattanda (proposta) con titolo e testo precompilati e, se desiderato, allega il confronto delle offerte. Maggioranza e regole di voto le stabilite voi. La scheda di pianificazione dell’assemblea mostra tutti i contratti che richiedono una decisione.
+- Dopo la decisione ResiVote ne riprende l’esito: l’accettazione genera l’attività **«Eseguire la decisione»**, un esito parziale o poco chiaro l’attività **«Chiarire la decisione»**.
+- **Confermare l’esecuzione**: a seconda dell’intenzione, ResiVote registra la disdetta, la nuova condizione o crea dall’offerta una bozza del contratto successivo.
+
+Una **lettera di disdetta** la create in PDF dal modello «Disdetta» (DE, FR, IT). ResiVote non la invia e non la salva; il contratto cambia solo con **«Registrare la disdetta»**.
+
+<Aside type="note" title="Contratto di amministrazione">
+Un contratto di amministrazione attivo lo modificate direttamente solo con **motivazione**, altrimenti tramite una decisione dell’assemblea. Una comunità senza contratto di amministrazione attivo mostra «Nessun contratto di amministrazione registrato».
+</Aside>
+
+---
+
+## 6. Documenti, cronologia e dossier
+
+- I **documenti** (contratto, aggiunta, polizza, disdetta, corrispondenza) vengono archiviati in forma cifrata.
+- La **cronologia** registra ogni modifica; le note la completano.
+- Le **condizioni** vengono solo aggiunte: i prezzi precedenti restano visibili.
+- **Scarica il dossier** nell’area di lavoro fornisce uno ZIP con l’elenco dei contratti (CSV, PDF) e per ogni contratto una cartella con riepilogo e documenti (senza offerte), p. es. per un cambio di amministrazione.
+- Le richieste dei comproprietari possono essere collegate a un contratto (p. es. guasto all’ascensore → contratto dell’ascensore).
+
+---
+
+## 7. Visibilità nel portale dei comproprietari
+
+I comproprietari vedono solo i contratti che **rendete visibili ai comproprietari**. Il contratto di amministrazione attivo è sempre visibile. Vengono mostrati tipo, oggetto, partner (ditta, luogo, contatto per i comproprietari), durata, termine di disdetta, l’importo annuo valido oggi e i documenti di tipo contratto, aggiunta e polizza.
+
+Non sono **mai visibili** ultimo giorno di disdetta, clausola, note, cronologia, verifiche, offerte, corrispondenza e condizioni precedenti. Una pubblicazione non viene annunciata automaticamente ai comproprietari; con **«Informare i proprietari»** preparate una comunicazione.
+
+---
+
+## 8. Cambio di collaboratore e conservazione
+
+- Quando disattivate una persona, trasferite i suoi contratti e le attività contrattuali aperte a qualcun altro. Senza trasferimento i messaggi vanno a tutti gli aventi diritto.
+- Un contratto terminato può essere eliminato solo **10 anni dopo la fine**, uno attivo mai. Un partner con contratti viene archiviato invece che eliminato.

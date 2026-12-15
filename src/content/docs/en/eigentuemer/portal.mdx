@@ -1,0 +1,97 @@
+---
+title: The owner portal
+description: Dashboard overview, next meeting, quick access and navigation for condominium owners.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+The **owner portal** (`/portal`) is your personal starting point for everything about your property. As a condominium owner (`owner`) you find all information, dates, decisions and documents here, always at hand on your **tablet or smartphone (mobile)**.
+
+<Aside type="tip" title="Demo access for owners">
+You can try the owner portal without installing anything in the interactive demo environment:
+- **URL:** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **User:** `demo.owner1@resivote.ch`
+- **Password:** `Demo-Owner12026`
+- *(Second owner: `demo.owner2@resivote.ch` / `Demo-Owner22026`)*
+</Aside>
+
+---
+
+## 1. The portal on the tablet
+
+On the tablet the dashboard gives a spacious overview of all areas of the property:
+
+![Owner portal dashboard on the tablet](/screenshots/owner/tablet/portal-dashboard-tablet.png)
+*Tablet view for `owner`: welcome, next meeting with quick access, overview of your own units and tiles.*
+
+---
+
+## 2. The portal on the smartphone (mobile)
+
+On the move on a smartphone, the portal adapts to one-handed use:
+
+![Owner portal dashboard on the smartphone](/screenshots/owner/mobile/portal-dashboard-mobile.png)
+*Mobile view for `owner`: compact dashboard with appointment card and quick navigation at the bottom of the screen.*
+
+---
+
+## 3. Quick access to the next meeting
+
+If an owners' meeting is coming up or a live session is running, the portal highlights it prominently:
+
+- **Live status (“Active”):** a green live signal with the button **“Join Now”** takes you straight into the running session or in-room vote.
+- **View agenda:** opens the agenda with all proposed resolutions and attached documents (plans, quotes, reports).
+- **Calendar export:** downloads an `.ics` file with one click that adds the date to your personal calendar (Apple Calendar, Google Calendar, Outlook).
+- **Download invitation:** lets you download the formal letter of invitation as a PDF.
+
+---
+
+## 4. Quick access tiles
+
+The 5 tiles on the dashboard take you directly to the most important areas of the portal:
+
+<CardGrid>
+  <LinkCard
+    title="Meetings (with login)"
+    href="/en/eigentuemer/versammlung-mit-login/"
+    description="Active, upcoming and archived meetings with voting and minutes."
+  />
+  <LinkCard
+    title="Documents"
+    href="/en/eigentuemer/dokumente/"
+    description="All property records sorted by financial year, with ZIP download."
+  />
+  <LinkCard
+    title="Messages"
+    href="/en/eigentuemer/mitteilungen/"
+    description="The property manager's digital notice board for important circulars and outages."
+  />
+  <LinkCard
+    title="Forum"
+    href="/en/eigentuemer/forum/"
+    description="Protected exchange between neighbours and preliminary discussion of agenda items."
+  />
+  <LinkCard
+    title="Service tickets"
+    href="/en/eigentuemer/tickets/"
+    description="Report damage with a photo and clarify it in a chat with the property manager."
+  />
+</CardGrid>
+
+---
+
+## 5. My account: contact details and account statement
+
+Under **“My account”** (`/portal/account`) you change your email address and phone number yourself.
+
+If your property manager uses the optional [Abacus connection](/en/verwaltung/abacus/), you also see:
+
+- **Contact details** with the badge “ResiVote → Abacus”: your changes are also passed on to the property manager's accounting (Abacus). You do not need to report a change of address to the property manager separately.
+- **Account statement** with the badge “Abacus → ResiVote”: your charges (e.g. advance payment invoices) with date, amount and status “open” or “paid”, the total amount open and the time of the query. The data is read live from the accounting system when you open the page.
+
+![My account with account statement from Abacus](/screenshots/owner/desktop/account-abacus.png)
+*Desktop view for `owner`: change contact details and view the account statement from the property manager's accounting.*
+
+<Aside type="note">
+Without the Abacus connection, “My account” only shows the contact form. If your property manager keeps the finances in ResiVote, you find invoices, open items and individual statements under [“Contributions and invoices”](/en/eigentuemer/finanzen/). Clarify questions about individual invoices directly with your property manager, e.g. via a [service ticket](/en/eigentuemer/tickets/).
+</Aside>

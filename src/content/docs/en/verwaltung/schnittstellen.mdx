@@ -1,0 +1,90 @@
+---
+title: "Interfaces (API & webhooks)"
+description: "Connecting third-party systems such as ERP or accounting to ResiVote: create API keys, choose permissions, set up webhooks and monitor deliveries."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Through the **public API**, third-party systems (ERP, property management software, accounting) read communities, units, owners, meetings, resolutions and sealed minutes, and write units, owners and ownerships. **Webhooks** tell the third-party system when something has happened in ResiVote. The third-party system does not need a user account for this.
+
+<Aside type="note" title="For developers">
+This page describes the setup in ResiVote. The technical description of every route is in the OpenAPI specification at (link “Open the API documentation” on the Interfaces page) **`/api/public/docs`** (readable page) or `/api/public/v1/openapi.json`. Both can be reached without a key.
+</Aside>
+
+For connecting to **Abacus** there is a dedicated, ready-made integration: see [Abacus connection](/en/verwaltung/abacus/).
+
+---
+
+## 1. Creating an API key
+
+**Responsible role: `tenant_admin` only**
+*Device: desktop*
+
+<Steps>
+1. Open **Settings › Tenant › Interfaces** (`/admin/settings/integrations`).
+2. In the **API keys** card, click **Create key**.
+3. Give it a **name** (e.g. “ERP accounting”) so you can recognise the key later.
+4. Choose **permissions**, only as many as needed (table below).
+5. Optionally **restrict it to individual communities** and set a **Valid until** date.
+6. **Create key**. The secret is shown **exactly once**. Copy it and store it securely in the third-party system.
+</Steps>
+
+| Permission | Allows |
+|---|---|
+| Read communities | list and details of communities |
+| Read units | units of the communities |
+| Read owners | owners and ownerships, **without** contact data |
+| Contact data | in addition email, phone and postal address |
+| Read meetings | meetings, agenda items and resolutions (without names of voters) |
+| Read minutes | sealed minutes as PDF |
+| Write master data | create and change units, owners and ownerships |
+| Manage webhooks | set up webhooks via the API (not with a restriction to communities) |
+
+<Aside type="caution" title="Personal data">
+With “Read owners” and especially with “Contact data”, ResiVote passes personal data to the third-party system. Check beforehand whether an agreement with the provider of the third-party system is needed, and grant only the permissions the system really requires.
+</Aside>
+
+**What the API cannot do:** nothing can be deleted through the API, and notes, documents, bank details, login data and individual votes are not included. Write operations follow the same rules as the user interface (e.g. master data locked during a running meeting) and are recorded in the audit log.
+
+---
+
+## 2. Replacing and revoking keys
+
+- **Replace** issues a new key with the same permissions. The old one remains valid for another **24 hours** (“Being replaced”) and is then revoked automatically. This lets you switch the third-party system over without interruption.
+- **Revoke** takes effect immediately, for instance if a secret has fallen into the wrong hands.
+- The list shows the **last use** of each key. A key that has not been used for a long time should be revoked.
+- At most 50 keys per tenant. Each key may make 60 requests per minute.
+
+---
+
+## 3. Setting up webhooks
+
+A webhook calls an address of the third-party system when an event occurs:
+
+| Event | When |
+|---|---|
+| `meeting.closed` | a meeting has been closed |
+| `protocol.sealed` | minutes have been approved and sealed |
+| `masterdata.changed` | communities, units, owners or ownerships have changed |
+| `ping` | test call |
+
+<Steps>
+1. In the **Webhooks** card, click **Create webhook**.
+2. Choose a **name**, an **address** (only `https` on the public internet, no internal addresses) and the desired **events**.
+3. Save. The **signing secret** is shown once; the third-party system uses it to check that the call really comes from ResiVote.
+4. Use **Test** to send a `ping` and check that it arrives.
+</Steps>
+
+The message only contains identifiers (e.g. the meeting ID). The third-party system then fetches the details through the API.
+
+---
+
+## 4. Monitoring deliveries
+
+- The **delivery log** shows the latest calls with their status for each webhook. A failed delivery is retried up to 8 times at increasing intervals (from 1 minute to 24 hours) and then appears in the list as “Given up”. Use **Send again** to trigger it by hand.
+- If a webhook fails 20 times in a row over at least 24 hours, **ResiVote switches it off** and informs the tenant admins by email. Once the problem has been fixed at the receiving end, switch it back on with **Switch on**; waiting deliveries then continue.
+- **Renew secret** issues a new signing secret, for instance when you change the third-party system.
+
+<Aside type="tip">
+Webhooks are delivered “at least once” and not necessarily in order. The third-party system should recognise duplicate calls by the event ID.
+</Aside>

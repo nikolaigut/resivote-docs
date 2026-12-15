@@ -1,0 +1,62 @@
+---
+title: Conduite de l’assemblée en direct
+description: Le cockpit en direct, la vue de présentation pour le projecteur, le déroulement de l’ordre du jour et la gestion des votes pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Pendant l’assemblée des propriétaires, la présidence (`tenant_admin`) conduit la séance depuis le **cockpit en direct**. ResiVote synchronise en temps réel tous les écrans (PC de la présidence, projecteur dans la salle et smartphones des propriétaires).
+
+---
+
+## 1. Le cockpit en direct de la présidence
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : desktop (bureau/pupitre) ou tablette*
+
+Le cockpit en direct donne à la présidence le contrôle complet des points de l’ordre du jour, du minutage et des votes :
+
+![Conduite de l’assemblée en direct sur desktop](/screenshots/tenant-admin/desktop/live-meeting-control.png)
+*Vue desktop pour `tenant_admin` : déroulement de l’ordre du jour, minuteur, votes en temps réel, présences et affichage du quorum.*
+
+### Conduite mobile sur la tablette
+Si la présidence se tient au pupitre ou se déplace dans la salle, toute la séance se pilote confortablement depuis la tablette :
+
+![Conduite de l’assemblée sur la tablette](/screenshots/tenant-admin/tablet/meeting-control-tablet.png)
+*Vue tablette pour `tenant_admin` : commandes compactes pour lancer les votes, le minuteur et changer de point.*
+
+### Répartition des rôles dans l’équipe
+
+Pour un déroulement sans accroc, des collaborateurs peuvent recevoir des fonctions précises :
+
+- **Présidence (chair) :** dirige la séance, ouvre et clôt les points et libère les votes dans le cockpit.
+- **Vice-présidence (co-chair) :** soutient la présidence, suit les demandes de parole et reprend la conduite en cas de récusation ou pour le vote de décharge.
+- **Secrétaire de séance :** tient en parallèle le procès-verbal officiel, saisit les modifications de propositions et consigne les interventions.
+- **Aide au check-in :** gère l’entrée à la salle sur des tablettes séparées et enregistre les retardataires et les procurations papier de dernière minute, sans charger le pupitre principal.
+
+---
+
+## 2. Vue projecteur et présentation (`/meeting/:id/presentation`)
+
+Pour la projection sur grand écran dans la salle, ResiVote propose une **vue de présentation** dédiée sous la route `/meeting/:id/presentation` (`:id` étant l’identifiant de l’assemblée) :
+
+![Vue de présentation pour le projecteur](/screenshots/tenant-admin/desktop/meeting-presentation-view.png)
+*Vue projecteur pour la salle : affichage en grand du point en cours, du texte de la proposition et du compte à rebours du vote.*
+
+### Avantages de la projection en salle
+- **L’essentiel au centre :** aucune note interne confidentielle ni commande visible.
+- **Transparence :** dès la clôture du vote, le projecteur affiche le résultat officiel (têtes, quotes-parts, accepté/rejeté).
+
+---
+
+## 3. Le déroulement d’un point de l’ordre du jour
+
+Chaque point suit un processus structuré :
+
+<Steps>
+  1. **Présenter :** le point est activé dans la salle et sur les appareils des propriétaires. La discussion commence.
+  2. **Ouvrir le vote :** un clic sur **« Lancer le vote »** ouvre le canal de vote. Un minuteur configurable (p. ex. 60 secondes) démarre.
+  3. **Suivre la progression :** la présidence voit en temps réel combien de voix ont été exprimées (sans dévoiler le résultat avant l’heure).
+  4. **Clore le vote :** le vote est terminé, le quorum vérifié et le résultat officiel enregistré.
+  5. **Point suivant :** passage automatique à l’objet suivant.
+</Steps>

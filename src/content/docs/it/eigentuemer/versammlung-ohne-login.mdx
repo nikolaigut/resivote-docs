@@ -1,0 +1,92 @@
+---
+title: "Partecipare senza login (sala / PIN)"
+description: "Partecipazione fisica nella sala dell’assemblea senza account utente: voto tramite smartphone o tablet con codice di voto e PIN della sala."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Per i comproprietari presenti fisicamente nella sala dell’assemblea che non hanno un account ResiVote o una password (o l’hanno dimenticata), ResiVote offre il **voto in sala senza login**.
+
+**Ruolo competente: `owner`**  
+*Dispositivi consigliati: smartphone (mobile) e tablet*
+
+---
+
+## 1. Cosa vi serve per iniziare
+
+Non vi serve **nessuna registrazione**, nessun indirizzo e-mail e nessuna password. Bastano due dati:
+
+1. **Codice di voto e codice QR:** per le assemblee in presenza e ibride ricevete automaticamente il vostro codice di voto personale (formato p. es. `ABCD-EFGH`) con un codice QR diretto nella vostra **e-mail di convocazione** e sulla **lettera di accompagnamento postale**. Se non avete con voi la convocazione, l’amministrazione può rilasciarvi in qualsiasi momento un codice di voto all’accoglienza.
+2. **PIN della sala:** un numero di 4 cifre proiettato in grande sullo schermo dalla presidenza.
+
+<Aside type="note">
+  **Requisito:** per votare in sala dovete essere registrati come presenti all’accoglienza (tablet del check-in). Basta mostrare all’ingresso il codice QR della vostra convocazione.
+</Aside>
+
+---
+
+## 2. Accesso in sala (`/saal`)
+
+Potete entrare in due modi semplici:
+
+- **Variante A (codice QR della convocazione, consigliata):** scansionate con la fotocamera dello smartphone lo stesso codice QR della vostra e-mail di convocazione o della lettera di accompagnamento. La pagina della sala si apre direttamente e il vostro codice di voto personale è già compilato: dovete solo inserire il PIN della sala di 4 cifre.
+- **Variante B (browser):** aprite il browser (Safari, Chrome) e richiamate il link della sala della vostra amministrazione (`/saal`).
+
+### Accesso in sala sullo smartphone
+
+![Accesso in sala sullo smartphone](/screenshots/owner/mobile/hall-login-mobile.png)
+*Vista mobile per `owner`: semplice maschera di inserimento per codice di voto e PIN della sala, senza account utente.*
+
+### Accesso sul tablet
+
+![Accesso in sala sul tablet](/screenshots/owner/tablet/hall-login-tablet.png)
+*Vista tablet per `owner`: inserimento di PIN e codice ottimizzato per il touch sugli schermi più grandi.*
+
+<Steps>
+  1. Verificate il vostro **codice di voto** (già inserito automaticamente se accedete tramite il codice QR della convocazione).
+  2. Inserite il **PIN della sala** di 4 cifre mostrato sullo schermo.
+  3. Toccate **«Accedi»**.
+</Steps>
+
+---
+
+## 3. Il telecomando di voto digitale
+
+Dopo l’inserimento il vostro schermo si trasforma in un apparecchio di voto rapido e sensibile al tocco:
+
+### Voto sullo smartphone
+
+![Voto in sala sullo smartphone](/screenshots/owner/mobile/hall-voting-mobile.png)
+*Vista mobile per `owner`: grandi pulsanti di voto (Sì, No, Astensione) con timer.*
+
+### Voto sul tablet
+
+![Voto in sala sul tablet](/screenshots/owner/tablet/hall-voting-tablet.png)
+*Vista tablet per `owner`: presentazione chiara per i partecipanti con tablet.*
+
+<Steps>
+  1. **Inizio della votazione:** non appena la presidenza apre la trattanda, i pulsanti si illuminano.
+  2. **Esprimere il voto:**
+     - **Verde:** Sì
+     - **Rosso:** No
+     - **Grigio:** Astensione
+  3. **Timer:** il tempo rimanente scorre come conto alla rovescia. Potete modificare il vostro voto a piacimento fino allo scadere del timer.
+  4. **Chiusura:** con il gong finale il risultato viene fissato e appare subito sullo schermo di proiezione in sala.
+</Steps>
+
+<Aside type="caution">
+  Se lasciate l’assemblea prima della fine, toccate **«Esci»** o annunciate la vostra partenza all’accoglienza. In questo modo il quorum viene adattato automaticamente per le trattande successive.
+</Aside>
+
+---
+
+## 4. Confronto: con login o senza login
+
+| Caratteristica | Partecipazione con login (portale) | Partecipazione senza login (sala / PIN) |
+| :--- | :--- | :--- |
+| **Account utente necessario** | Sì (e-mail e password) | **No** (nessun account necessario) |
+| **Luogo** | Ovunque (online, ibrido, in presenza) | In presenza nella sala dell’assemblea |
+| **Accesso tramite** | URL del portale (`/portal`) | Link della sala (`/saal`) o codice QR |
+| **Dati necessari** | Dati di accesso del comproprietario | Codice di voto e PIN della sala |
+| **Funzioni** | Trattande, documenti, forum, ticket, procure | Solo telecomando di voto digitale |
+| **Consigliato per** | Partecipanti online e utenti esperti | Voto rapido in presenza |

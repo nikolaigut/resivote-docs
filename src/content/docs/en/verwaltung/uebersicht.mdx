@@ -1,0 +1,139 @@
+---
+title: Overview & role model for property managers
+description: The role model, the Swiss legal framework and the working environment for property management companies (tenant_admin).
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+This manual is aimed at **property management companies, property managers and meeting chairs** in the role **`tenant_admin`**. ResiVote helps you prepare, run and follow up meetings of condominium ownership communities and co-ownership communities efficiently and with legal certainty, as well as with all ongoing property management.
+
+<Aside type="note" title="Role model of the property manager">
+- **Tenant administrator (`tenant_admin`):** full access to all managed communities, configurations, staff, contracts and branding.
+- **Staff (`staff`):** property managers can divide their team into specialised roles:
+  - *Property Manager:* chairs meetings, looks after properties and manages agenda items.
+  - *Assistant:* supports check-in at the meeting room entrance, helps with master data and operational tickets.
+  - *Accountant:* access to statement data, budgeting, cost allocation keys and invoices; with the optional [finance module](/en/verwaltung/finanzen/), the community's entire accounting.
+- *(Note: the role `super_admin` is only used for technical hosting operations and is not covered here.)*
+</Aside>
+
+<Aside type="tip" title="Demo access for property managers">
+Try all features directly in the interactive demo:
+- **URL:** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **User:** `demo.admin@resivote.ch`
+- **Password:** `Demo-Admin2026`
+</Aside>
+
+---
+
+## 1. Devices in everyday work
+
+ResiVote is designed as a modern responsive web application that adapts to the way property managers work:
+
+- **Desktop (office):** preparing meetings, entering complex agendas, uploading annual accounts and budgets, maintaining owner and unit master data, and writing messages and templates.
+- **Tablet (meeting room & on the move):** mobile check-in at the meeting room entrance with touchscreen signature, flexible meeting control and live minutes during the session.
+
+![Property manager dashboard on the tablet](/screenshots/tenant-admin/tablet/admin-dashboard-tablet.png)
+*Tablet view for `tenant_admin`: quick overview of properties, upcoming sessions and tasks.*
+
+---
+
+## 2. The Swiss legal framework (Art. 712a ff. Swiss Civil Code)
+
+ResiVote was developed from the ground up for Swiss condominium ownership and co-ownership law:
+
+<CardGrid>
+  <Card title="Quorum (Art. 712p Swiss Civil Code)" icon="open-book">
+    Automatic determination of the quorum at the opening of the meeting (at least half of all owners holding at least half of all value quotas).
+  </Card>
+  <Card title="Majority levels" icon="approve-check">
+    Precise calculation by heads (Art. 712m Swiss Civil Code), qualified majority (heads + value quotas, Art. 647c/d Swiss Civil Code) and unanimity (Art. 647e Swiss Civil Code).
+  </Card>
+  <Card title="Audit trail" icon="document">
+    Complete audit log, legally sound minutes and proof of every vote cast.
+  </Card>
+  <Card title="Proxy voting" icon="laptop">
+    Recording and strict enforcement by the system of voting proxies with and without instructions.
+  </Card>
+</CardGrid>
+
+---
+
+## 3. The modules of the property manager manual
+
+<CardGrid>
+  <LinkCard
+    title="Properties & owners"
+    href="/en/verwaltung/liegenschaften-eigentuemer/"
+    description="Structure communities, create units with value quotas and invite owners."
+  />
+  <LinkCard
+    title="Developments & workspaces"
+    href="/en/verwaltung/ueberbauungen/"
+    description="Manage several communities of a development together and work in the workspace."
+  />
+  <LinkCard
+    title="Preparing meetings"
+    href="/en/verwaltung/versammlung-erstellen/"
+    description="Set agenda items, proposed resolutions, templates, invitations and deadlines."
+  />
+  <LinkCard
+    title="Live meeting control"
+    href="/en/verwaltung/versammlungssteuerung/"
+    description="The live cockpit, projector presentation for the room and running votes."
+  />
+  <LinkCard
+    title="Check-in & attendance"
+    href="/en/verwaltung/checkin-praesenz/"
+    description="Reception at the room entrance, tablet signature, QR code and token check-in."
+  />
+  <LinkCard
+    title="Quorum & majorities"
+    href="/en/verwaltung/quorum/"
+    description="Statutory quorum rules, vote weighting and decision control."
+  />
+  <LinkCard
+    title="Minutes & AI support"
+    href="/en/verwaltung/protokoll/"
+    description="Live notes, AI wording assistance, audit trail and archiving."
+  />
+  <LinkCard
+    title="Documents & templates"
+    href="/en/verwaltung/dokumente-vorlagen/"
+    description="Organise property records, maintain templates and manage access rights."
+  />
+  <LinkCard
+    title="Writing messages"
+    href="/en/verwaltung/mitteilungen/"
+    description="Digital notice board for circulars and important announcements."
+  />
+  <LinkCard
+    title="Tickets & tasks"
+    href="/en/verwaltung/tickets-pendenzen/"
+    description="Handle defect reports and owner requests in a structured way."
+  />
+  <LinkCard
+    title="Moderating the forum"
+    href="/en/verwaltung/forum-moderation/"
+    description="Accompany and moderate discussions between owners and close threads."
+  />
+  <LinkCard
+    title="Managing contracts"
+    href="/en/verwaltung/vertraege/"
+    description="Contract register with notice dates, reminders, quotes and meeting resolution."
+  />
+  <LinkCard
+    title="Technical management"
+    href="/en/verwaltung/technische-bewirtschaftung/"
+    description="Facilities, maintenance with proof, work orders, damage cases, keys and maintenance planning."
+  />
+  <LinkCard
+    title="Interfaces (API & webhooks)"
+    href="/en/verwaltung/schnittstellen/"
+    description="Connect third-party systems with API keys and notify them via webhooks."
+  />
+  <LinkCard
+    title="Administration & team"
+    href="/en/verwaltung/administration/"
+    description="Staff roles, task management, invoices, branding and audit logs."
+  />
+</CardGrid>

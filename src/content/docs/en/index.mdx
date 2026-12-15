@@ -1,37 +1,49 @@
 ---
 title: ResiVote Documentation
-description: Public documentation for ResiVote – simple, digital owners' meetings.
+description: Public documentation and user manual for ResiVote – simple, legally sound digital owners' meetings.
 template: splash
 hero:
-  tagline: Conduct owners' meetings digitally — simply, securely, and in compliance with the law.
+  tagline: Run owners' meetings digitally – simply, securely and in line with the Swiss Civil Code.
   actions:
-    - text: How ResiVote Works
-      link: /guides/so-funktioniert/
+    - text: Manual for property managers
+      link: /en/verwaltung/uebersicht/
       icon: right-arrow
-    - text: To Landing Page
-      link: https://resivote.ch
+      variant: primary
+    - text: Manual for owners
+      link: /en/eigentuemer/portal/
+      icon: right-arrow
+    - text: Open the live demo
+      link: https://demo.resivote.ch
       icon: external
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, Aside, LinkCard } from '@astrojs/starlight/components';
 import TopicRedirect from '../../../components/TopicRedirect.astro';
 
 <TopicRedirect />
 
-## Overview
+<Aside type="tip" title="Live demo credentials">
+You can try every feature in the live demo:
+- **Demo URL:** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **Property manager (`tenant_admin`):** `demo.admin@resivote.ch` / `Demo-Admin2026` *(desktop & tablet)*
+- **Owner (`owner`):** `demo.owner1@resivote.ch` / `Demo-Owner12026` *(tablet & mobile)*
+- *(Second owner:* `demo.owner2@resivote.ch` / `Demo-Owner22026`*)*
+</Aside>
 
-<CardGrid stagger>
-	<Card title="Quick Setup" icon="rocket">
-		Reach your first digital owners' meeting in just a few steps.
-	</Card>
-	<Card title="Legally Compliant" icon="open-book">
-		All key processes and documents are documented in an auditable manner.
-	</Card>
-	<Card title="Participant-Friendly" icon="laptop">
-		Owners can participate via their browser — no additional software required.
-	</Card>
-	<Card title="Everything at a Glance" icon="setting">
-		Minutes, votes, and resolutions centralized in one place.
-	</Card>
+## Two separate manuals
+
+Choose your area:
+
+<CardGrid>
+  <LinkCard
+    title="🏢 Manual for property managers (tenant_admin)"
+    href="/en/verwaltung/uebersicht/"
+    description="Set up properties and units, prepare meetings, run the live cockpit and projector view, tablet check-in, quorum under the Swiss Civil Code, minutes, templates, messages, tickets and, optionally, the community's finances."
+  />
+  <LinkCard
+    title="🏡 Manual for owners (owner)"
+    href="/en/eigentuemer/portal/"
+    description="Personal dashboard, your units and value quotas, condominium glossary, voting in the hall by smartphone, managing proxies, document archive, contributions and invoices, messages and tickets."
+  />
 </CardGrid>

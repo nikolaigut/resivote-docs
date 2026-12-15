@@ -1,0 +1,29 @@
+---
+title: Forum moderation
+description: Monitoring the owners' forum, closing topics and netiquette for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+The community forum is for neighbourly dialogue among the condominium owners. This guide shows property managers (`tenant_admin`) how to moderate and structure discussions.
+
+---
+
+## 1. Moderation cockpit
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **"Forum"** (`/admin/forum`) the property manager sees all discussion threads of the communities it manages:
+
+![Forum moderation in the admin area](/screenshots/tenant-admin/desktop/admin-forum.png)
+*Desktop view for `tenant_admin`: moderation overview, managing posts and closing finished discussions.*
+
+---
+
+## 2. Moderation tools
+
+- **Pin posts (`is_pinned`):** important or recurring topics (e.g. house rules discussions or advance notices) can be fixed at the top of the forum overview.
+- **Close a topic (`is_locked`):** once a question is settled or taken up as an agenda item for the meeting, the property manager closes the thread with one click. Owners can still read it but no longer reply.
+- **Delete posts:** if a post seriously breaches netiquette or contains inadmissible personal attacks, the property manager can remove it.
+- **Choose community:** switch quickly between the properties you manage.

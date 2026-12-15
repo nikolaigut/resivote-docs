@@ -1,0 +1,254 @@
+---
+title: "Concept Abacus et maîtrise des données"
+description: "Concept d’intégration ResiVote–Abacus AbaImmo : principes, canevas, paysage des systèmes, processus sur un cycle d’assemblée, changements de logiciel, cas particuliers, étapes d’introduction et preuves du serveur de test."
+---
+
+import { Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Cette page décrit le concept métier du [raccordement Abacus](/fr/verwaltung/abacus/) : qui gère quelles données, comment les données circulent et quelles règles s’appliquent aux cas particuliers. L’objectif est **un travail, un lieu** : l’administration travaille dans Abacus comme d’habitude, ResiVote prend en charge l’assemblée et le portail client et va chercher lui-même dans Abacus tout ce dont il a besoin. Ce qui naît dans ResiVote et concerne Abacus, ResiVote le réécrit dans Abacus.
+
+<Aside type="note" title="État">
+Concept version 9 (après neuf tours de relecture), mis en œuvre dans la phase pilote. Ce qui n’est pas encore réalisé est marqué **prévu**. Le raccordement utilise les interfaces d’Abacus ; il n’existe pas de partenariat avec Abacus Research AG.
+</Aside>
+
+---
+
+## 1. Principes
+
+<CardGrid>
+  <Card title="Chaque information a exactement un système de référence">
+    Abacus pour les données de base, la propriété, les quotes-parts et les finances. ResiVote pour l’assemblée et le portail. L’autre système ne fait que refléter.
+  </Card>
+  <Card title="Saisir là où l’on travaille de toute façon">
+    L’administration classe les comptes annuels et le budget là où elle les classe déjà aujourd’hui : dans le dossier Abacus. ResiVote va les y chercher.
+  </Card>
+  <Card title="Des exceptions plutôt que des contrôles">
+    L’administration ne contrôle pas de listes. ResiVote signale seulement les écarts, p. ex. une somme des quotes-parts différente de 1000 ‰.
+  </Card>
+  <Card title="L’argent ne bouge qu’après validation">
+    Tout ce qui a un effet financier, ResiVote ne l’écrit dans Abacus qu’après une validation expresse, avec aperçu et inscription au journal.
+  </Card>
+  <Card title="L’assemblée fonctionne aussi sans Abacus">
+    Pendant le contrôle des présences et le vote, ResiVote n’accède pas à Abacus. Si Abacus est inaccessible, ResiVote continue avec le dernier état.
+  </Card>
+</CardGrid>
+
+---
+
+## 2. Canevas d’intégration
+
+| Champ | Contenu |
+|---|---|
+| **A · Objectif et utilité** | Tâches courantes sans changer de logiciel : d’environ 14 à 0–1 changement par cycle d’assemblée ([section 6](#6-changements-de-logiciel--aujourdhui-et-avec-le-raccordement)). Pas de double saisie des propriétaires, unités et quotes-parts. Documents et procès-verbal arrivent automatiquement dans le dossier Abacus. |
+| **B · Utilisatrices et utilisateurs** | *Administration, comptabilité :* reste dans Abacus. *Administration, gestion :* planifie les assemblées dans ResiVote. *Propriétaires :* uniquement le portail ResiVote. *Partenaire Abacus :* configure l’accès et les rapports. |
+| **C · Maîtrise des données** | *Abacus :* immeuble, unités, personnes, adresses, coordonnées, rapports de propriété, quotes-parts, comptes annuels, budget, contributions, comptabilité, débiteurs, fournisseurs, entretien. *ResiVote :* assemblée (date, ordre du jour, date de référence, convocation, procurations, présences, vote, quorums, procès-verbal), règles du règlement, accès au portail, notifications, messages, tickets, forum. *Cas limites :* les propriétaires modifient leurs coordonnées dans le portail, elles sont enregistrées dans Abacus. ResiVote gère l’assemblée, une copie avec date, statut et procès-verbal est créée dans Abacus. ResiVote gère les demandes du portail, une tâche peut en option être créée dans Abacus. Détails à la [section 4](#4-maîtrise-des-données-en-détail). |
+| **D · Interfaces** | *Entity-REST-API* (OData 4, OAuth) : données de base, contrats, assemblée, dossier, débiteurs, tâches. *AbaConnect (SOAP) :* quotes-parts à partir des clés de répartition. *Subscriptions :* modifications des contacts et des documents du dossier. *AbaReport-REST :* PDF à partir d’un rapport propre au client (prévu). |
+| **E · Déclencheurs** | Synchronisation automatique toutes les 15 minutes, bouton « Synchroniser », événements dans ResiVote (assemblée créée ou modifiée, convocation envoyée, procès-verbal validé). |
+| **F · Sécurité et exploitation** | Identifiants chiffrés par mandant ResiVote. L’adresse Abacus doit être en `https` et ne pas pointer vers des réseaux internes. Les écritures vers Abacus sont journalisées. Limite de débit à partir d’Abacus 2026 : 400 requêtes par minute, 40'000 par jour. ResiVote ne supprime jamais, il marque comme inactif ou termine. Protection contre les fins en masse. |
+| **G · Prérequis** | Abacus à partir de la version 2024 avec module immobilier, mandant activé pour l’API (Q910/Q926), utilisateur de service. En option utilisateur AbaConnect pour les quotes-parts. |
+| **H · Indicateurs** | Changements de logiciel par cycle d’assemblée (objectif ≤ 1), messages dans la boîte de synchronisation par mois, part des assemblées avec comptes annuels joints automatiquement, transmissions échouées (objectif : 0 ouverte après 24 h). |
+| **I · Limites et risques** | Quote-part lisible uniquement via AbaConnect. Chaque mandant définit lui-même les codes du type de contrat ; ResiVote les détecte, l’administration confirme. Une assemblée ordinaire nécessite un exercice dans Abacus. La liste des participants Abacus ne peut pas être remplie par l’API. Subscriptions : au maximum 10 par utilisateur, supprimées après 3 jours sans consultation. |
+| **J · Délimitation** | Aucune comptabilisation depuis ResiVote. Pas de générateur de rapport annuel propre : comptes annuels et budget sont des documents d’Abacus. Pas de portail AbaImmo en parallèle : canal de communication des propriétaires dans Abacus sur « E-mail ». |
+
+---
+
+## 3. Paysage des systèmes
+
+Tous les transferts passent par l’adaptateur d’intégration dans ResiVote. Les quotes-parts sont les seules données à passer par AbaConnect, car l’API REST ne les connaît pas.
+
+```d2
+direction: down
+
+resivote: ResiVote {
+  direction: right
+  portal: Portail client\n(propriétaires)
+  versammlung: Assemblée\n(ordre du jour, votes)
+  postfach: Boîte de synchronisation\n(écarts uniquement)
+}
+
+adapter: Adaptateur d’intégration dans ResiVote\n(journal des écritures, synchro toutes les 15 min, règles de conflit)
+
+abacus: Abacus (installation du client) {
+  direction: right
+  rest: Entity-REST-API\n(OData 4, OAuth)
+  subs: Subscriptions\n(événements avec ID)
+  soap: AbaConnect (SOAP)\n(quotes-parts)
+  report: AbaReport-REST\n(prévu) {style.stroke-dash: 4}
+}
+
+resivote.portal -> adapter: Changement de coordonnées
+resivote.versammlung -> adapter: Assemblée,\nconvocation, procès-verbal
+adapter -> resivote.postfach: Message
+
+abacus.rest -> adapter: Données de base, contrats,\ndébiteurs
+adapter -> abacus.rest: Assemblée, dossier,\ncontacts
+abacus.subs -> adapter: ID d’événements
+abacus.soap -> adapter: Quotes-parts
+abacus.report -> adapter: PDF {style.stroke-dash: 4}
+```
+
+---
+
+## 4. Maîtrise des données en détail
+
+| Objet | Référence | Sens | Interface | Règle de conflit |
+|---|---|---|---|---|
+| PPE / communauté | Abacus | Abacus → ResiVote | `RealEstates` avec `LevelOwner = true` | Abacus l’emporte. Modifier nom et adresse dans Abacus. |
+| Unités | Abacus | Abacus → ResiVote | `Objects`, clé mandant + immeuble + n° d’objet | Si une unité manque dans Abacus, elle devient inactive dans ResiVote, jamais supprimée. |
+| Personnes, adresses, contacts | Abacus | dans les deux sens | `Subjects`, `Addresses`, `Communications` | Abacus l’emporte. ResiVote écrit immédiatement dans Abacus les modifications du portail. |
+| Rapport de propriété | Abacus | Abacus → ResiVote | `ObjectContracts` (type de contrat PPE) + `ObjectContractPartners` | Validité selon début et fin du contrat. Transfert : terminer l’ancienne propriété, créer la nouvelle. |
+| Quote-part | Abacus | Abacus → ResiVote | AbaConnect : clés de répartition avec `ValueRatio`, valeurs des clés par objet | Valeur avec le « Valable dès » le plus récent ≤ date de référence. Somme ≠ total → message. |
+| Droit de vote et quorums | ResiVote | – | – | Le règlement dans ResiVote s’applique. |
+| Assemblée (date, type, lieu, statut) | ResiVote | ResiVote → Abacus | `CondoOwnersAssemblies` | ResiVote écrase. Si l’assemblée manque dans Abacus, ResiVote la recrée. |
+| Ordre du jour, procurations, votes, présences | ResiVote | ResiVote uniquement | – | Pas de synchronisation. La liste des participants Abacus reste vide. |
+| Convocation, procès-verbal | ResiVote | ResiVote → Abacus | `CondoOwnersAssemblyDocuments`, classement et dossier selon le réglage | C’est la version ResiVote avec hash qui fait foi ; la copie Abacus porte le hash dans le nom de fichier. |
+| Comptes annuels, budget (document) | Abacus | Abacus → ResiVote | Documents du dossier dans le classement configuré | Nouveau fichier → proposition comme document d’assemblée. |
+| Contributions (prévision budgétaire, fonds de rénovation) | Abacus | ResiVote → Abacus, après validation | `RentComponents` | **Prévu.** Validation à quatre yeux dans ResiVote ; d’ici là, saisir dans Abacus. |
+| Demandes du portail (tickets) | ResiVote | ResiVote → Abacus, facultatif | `Issues` (tâche) avec contexte immeuble et propriétaire | ResiVote écrase titre et statut à chaque modification. Abacus n’a pas d’abonnement pour les tâches ; les modifications faites là-bas ne reviennent pas. Les réponses restent dans ResiVote. |
+| Accès au portail, notifications | ResiVote | ResiVote uniquement | – | Pas de synchronisation. |
+| Comptabilité, débiteurs | Abacus | Abacus → portail, lecture seule | `CustomerInvoices`, `CustomerPayments` | Affichage uniquement dans le portail, lu en direct à l’ouverture. |
+
+---
+
+## 5. Processus sur un cycle d’assemblée
+
+Chaque ligne est un rôle dans un logiciel, chaque colonne une phase. L’intégration se charge de tous les transferts.
+
+| Phase | Administration · Abacus | Intégration (automatique) | Administration · ResiVote | Propriétaires · portail |
+|---|---|---|---|---|
+| **P0 Configuration** (unique) | Connexion API (Q910), activer le mandant (Q926), attribuer les droits, en option utilisateur AbaConnect | Détecte PPE, type de contrat et clé des quotes-parts. Essai à blanc avec aperçu, n’écrit rien. | Saisir la connexion, confirmer le type de contrat, choisir les classements, vérifier l’essai à blanc, activer | – |
+| **P1 Données de base** (en continu) | Transfert, changement d’adresse, nouvelle unité, nouvelle quote-part comme d’habitude | Synchronisation toutes les 15 minutes, Abacus l’emporte. Changements de coordonnées du portail vers Abacus. Les propres écritures reviennent comme événement et sont ignorées. | Traite uniquement les messages de la boîte de synchronisation | Les nouveaux propriétaires reçoivent l’invitation au portail ; on modifie soi-même ses coordonnées |
+| **P2 Bouclement annuel** (janv.–mars) | Établir comptes annuels et budget, classer le PDF dans le dossier | Récupère les nouveaux PDF du dossier et propose l’attribution | Confirme la proposition en un clic | – |
+| **P3 Préparation** (dès 6 semaines avant) | Voit l’assemblée dans Y11. Aucune action nécessaire. | Crée l’assemblée dans Abacus, transmet les modifications et la convocation dans le dossier | Créer l’assemblée, envoyer la convocation | Convocation, documents y c. comptes annuels et budget, procuration |
+| **P4 Tenue** (jour de l’assemblée) | – | Aucun accès à Abacus | Dirige l’assemblée, quorums en direct | Contrôle des présences, vote, par procuration ou par écrit |
+| **P5 Suivi** (jusqu’à 2 semaines après) | Comptabilise comme d’habitude ; le procès-verbal est déjà là | PDF du procès-verbal dans le dossier, statut « terminé » | Valider le procès-verbal | Procès-verbal et décisions dans le portail |
+| **P6 Portail** (toute l’année) | Factures et rappels comme avant ; voit les demandes comme tâches (facultatif) | Lit débits et paiements à l’ouverture, en lecture seule. Transmet les demandes comme tâches avec statut (facultatif). | Répond aux tickets et messages | Documents, messages, tickets, forum, relevé de compte d’Abacus |
+
+### États d’une assemblée et leur effet dans Abacus
+
+```d2
+direction: right
+
+draft: Brouillon\nDRAFT
+published: Convoquée\nPUBLISHED
+checkin: Contrôle des présences\nCHECK_IN
+progress: En cours\nIN_PROGRESS
+closed: Fermée\nCLOSED
+archived: Archivée\nARCHIVED
+
+draft -> published -> checkin -> progress -> closed -> archived
+
+anlegen: Abacus : créer l’assemblée,\ntransmettre les modifications {style.fill: "#f8eadf"}
+einladung: Abacus : convocation\ndans le dossier {style.fill: "#f8eadf"}
+offline: Aucun accès à Abacus {style.stroke-dash: 4}
+protokoll: Abacus : procès-verbal dans le dossier,\nstatut terminé {style.fill: "#f8eadf"}
+
+draft -> anlegen
+published -> einladung
+checkin -> offline
+progress -> offline
+archived -> protokoll
+```
+
+### Déroulement d’une modification venant d’Abacus
+
+Voici le déroulement du test avec des comptes annuels classés dans le dossier Abacus. L’étape 4 est le filtre contre l’écho : si ResiVote a lui-même écrit l’enregistrement, l’événement est seulement confirmé. Cela fonctionne de la même manière pour les coordonnées modifiées et les documents d’assemblée.
+
+```d2
+shape: sequence_diagram
+verwaltung: Administration (Abacus)
+api: API Abacus
+adapter: Adaptateur ResiVote
+resivote: ResiVote
+
+verwaltung -> api: 1. classe les comptes annuels dans le dossier
+adapter -> api: 2. récupérer les modifications (toutes les 15 min)
+api -> adapter: 3. événement avec ID du document
+adapter -> adapter: 4. ID dans le journal ? (oui : écho, seulement 8)
+adapter -> api: 5. charger le document
+api -> adapter: 6. PDF
+adapter -> resivote: 7. proposition pour l’assemblée
+adapter -> api: 8. confirmer l’événement
+```
+
+---
+
+## 6. Changements de logiciel : aujourd’hui et avec le raccordement
+
+| Tâche | Aujourd’hui sans raccordement | Changements | Avec raccordement | Changements |
+|---|---|---|---|---|
+| Liste des propriétaires pour la convocation | Export depuis Abacus, import dans ResiVote | 2 | Automatique | 0 |
+| Vérifier les quotes-parts | Comparer les listes dans les deux logiciels | 2 | Message dans ResiVote seulement en cas d’écart | 0 |
+| Joindre comptes annuels et budget | Exporter dans Abacus, téléverser dans ResiVote | 2 | Proposés depuis le dossier Abacus, un clic | 0 |
+| Inscrire l’assemblée dans Abacus | Reporter la date dans Y11 | 1 | Automatique | 0 |
+| Archiver le procès-verbal | Télécharger depuis ResiVote, classer dans Abacus | 2 | Automatiquement dans le dossier | 0 |
+| Mettre en œuvre la décision sur le budget | Saisir les contributions par unité dans Abacus | 1 | Aujourd’hui toujours dans Abacus ; prévu : validation de la liste de mise en œuvre dans ResiVote | 1 (prévu 0) |
+| Changement d’adresse d’un propriétaire | Lire le courriel, saisir dans Abacus et ResiVote | 2 | Le propriétaire modifie dans le portail, cela arrive dans Abacus | 0 |
+| Reporter une déclaration de dommage dans Abacus | Saisir la demande de ResiVote comme tâche dans Abacus | 1 | Automatiquement comme tâche (facultatif) | 0 |
+| Transfert de propriété | Saisir dans Abacus, créer dans ResiVote, inviter au portail | 1 | Uniquement dans Abacus, le reste est automatique | 0 |
+| **Total par cycle d’assemblée** | | **14** | | **0–1** |
+
+Les changements uniques lors de la configuration ne sont pas comptés. Les chiffres sont des estimations par immeuble et par cycle.
+
+---
+
+## 7. Règles pour les cas particuliers
+
+| Cas | Règle |
+|---|---|
+| **Transfert avant l’assemblée** | La quote-part vaut à la date de référence. Le nouveau propriétaire apparaît après la synchronisation suivante ; le vendeur peut être représenté par procuration. |
+| **Copropriété d’une unité** | Plusieurs partenaires contractuels deviennent plusieurs propriétaires de la même unité. Vote selon le règlement, p. ex. une voix commune. |
+| **Plusieurs unités par personne** | ResiVote regroupe les unités sous une personne, voix par tête selon le règlement. |
+| **Places de parc et objets annexes** | S’ils ont leurs propres quotes-parts, ce sont des unités à part entière. |
+| **Abacus inaccessible** | ResiVote continue avec le dernier état ; les transmissions sont répétées au passage suivant, les erreurs apparaissent dans la boîte de synchronisation. |
+| **Client sans AbaConnect** | Continuer à gérer les quotes-parts dans ResiVote (manuellement ou par importation). Tout le reste fonctionne de la même manière. |
+| **Écho de ses propres modifications** | Les événements contiennent uniquement l’ID, pas l’auteur. ResiVote mémorise chacune de ses écritures et ignore l’événement correspondant. Ainsi, aucune boucle ne se forme. |
+| **Classement supprimé ou modifié** | Abacus refuse le téléversement. L’administration reçoit un message ; après correction du réglage, l’envoi est rattrapé. |
+| **Exercice manquant dans Abacus** | L’assemblée reste entièrement utilisable dans ResiVote. La copie Abacus est créée dès que l’exercice existe. |
+| **Immeuble plus visible** | ResiVote ne termine rien et le signale ; s’il réapparaît, le message se ferme. |
+| **Fin en masse** | Si un passage devait terminer plus de la moitié des rapports de propriété reliés (et plus de 3), il s’arrête. Applicable manuellement seulement après vérification. |
+
+---
+
+## 8. Introduction en trois étapes
+
+<CardGrid>
+  <Card title="Étape 1 · Lire (réalisée)">
+    Connexion, détection, essai à blanc. Données de base et propriété, quotes-parts via AbaConnect. Boîte de synchronisation. Droits : lecture seule. Bénéfice : la double saisie disparaît.
+  </Card>
+  <Card title="Étape 2 · Réécrire (réalisée)">
+    Créer, modifier et clôturer l’assemblée dans Abacus. Convocation et procès-verbal dans le dossier. Récupérer comptes annuels et budget du dossier. Changements de coordonnées du portail vers Abacus. Droits : lecture et écriture.
+  </Card>
+  <Card title="Étape 3 · Finances (partielle)">
+    Relevé de compte dans le portail, en lecture seule (réalisé). Liste de mise en œuvre des contributions avec validation à quatre yeux et PDF AbaReport pour comptes annuels et budget (prévu, seulement après un pilote avec une vraie comptabilité).
+  </Card>
+</CardGrid>
+
+---
+
+## 9. Preuves du serveur de test
+
+Testé sur le serveur de test public d’Abacus (version 2026, mandant de démonstration) avec des données fictives, en novembre 2026. En outre, une année complète de gestion a été jouée en tant qu’administration et en tant que propriétaire.
+
+| Élément | Résultat |
+|---|---|
+| Détecter la PPE | Immeuble avec `LevelOwner = true`, type de contrat PPE, clé des quotes-parts avec `ValueRatio = true` détectés |
+| Lire les quotes-parts | Via AbaConnect : 300 / 400 / 280 / 20 = 1000 ‰ |
+| Propriétaires avec contact | En une requête via contrats, partenaires, personne et communication |
+| Transfert de propriété | Saisi uniquement dans Abacus ; ResiVote termine l’ancienne propriété et crée la nouvelle |
+| Créer, modifier, clôturer une assemblée | Assemblée extraordinaire créée, changement de lieu transmis, statut « terminé ». Une assemblée ordinaire nécessite un exercice. |
+| Convocation et procès-verbal dans le dossier | Téléversement dans le dossier de l’assemblée, téléchargement identique, propre téléversement reconnu comme écho |
+| Comptes annuels et budget | PDF classés dans le dossier, reconnus comme 2 propositions et joints à l’assemblée |
+| S’abonner aux modifications | Nouvel e-mail et PDF téléversés reçus comme événements, PDF chargés via l’ID, confirmés |
+| Changement de coordonnées depuis le portail | E-mail et téléphone modifiés dans le portail, enregistrés dans Abacus |
+| Relevé de compte | Débits avec statut ouvert/payé et date de paiement dans le portail |
+| Classements | Listes de choix lisibles depuis Abacus ; dossiers d’immeuble et d’assemblée acceptent chacun le classement adapté |
+| Demandes du portail comme tâches | Demande d’une propriétaire créée comme tâche (avec immeuble, propriétaire, description), « InProgress » après la réponse de l’administration, « Closed » après la clôture ; tâches de test supprimées ensuite |
+| Robustesse | Serveur de test réinitialisé : pas de fin en masse, message au lieu de perte de données, rétablissement à la synchronisation suivante |
+
+---
+
+<CardGrid>
+  <LinkCard title="Configurer et utiliser le raccordement Abacus" href="/fr/verwaltung/abacus/" description="Prérequis, configuration en cinq étapes, badges et cas particuliers." />
+  <LinkCard title="Procès-verbal" href="/fr/verwaltung/protokoll/" description="Procès-verbaux infalsifiables avec chaîne de hachage." />
+</CardGrid>

@@ -1,0 +1,42 @@
+---
+title: Service tickets & reporting damage
+description: Report defects with your smartphone camera, track their status and chat directly with your property manager.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+The underground garage door no longer works, or you have a question about the service charge statement? With the **ticket system** under **"Tickets"** (`/portal/tickets`) you send requests directly to your property manager.
+
+---
+
+## 1. Creating a new ticket on the smartphone
+
+Reporting a defect is optimised for the smartphone on site:
+
+![Creating a ticket on the smartphone](/screenshots/owner/mobile/portal-ticket-create-mobile.png)
+*Mobile view for `owner`: dialog with community selection, subject, category, description and photo upload.*
+
+<Steps>
+  1. **Choose a category:** pick the right one (*General*, *Request*, *Damage report*, *Change of tenant*, *Complaint*, *Access* or *Other*).
+  2. **Describe the problem:** briefly and precisely.
+  3. **Attach a photo:** take a picture of the damage on site with your phone and add it to the ticket.
+  4. **Send:** the property manager is notified immediately.
+</Steps>
+
+---
+
+## 2. Status tracking and history on the tablet
+
+On the tablet you see the whole conversation with the property manager:
+
+![Ticket detail on the tablet](/screenshots/owner/tablet/portal-ticket-detail-tablet.png)
+*Tablet view for `owner`: ticket detail with chat history, follow-up questions from the property manager and reply field.*
+
+### Status levels
+- **Open:** the report has reached the property manager and is being handled.
+- **Resolved:** the repair has been done or the request answered.
+- **Closed:** the case is archived for good.
+
+<Aside type="note">
+If your property manager works with Abacus, your ticket can be recorded there automatically as a pending task. Nothing changes for you: you keep writing here in the portal and receive the property manager's replies here as well.
+</Aside>

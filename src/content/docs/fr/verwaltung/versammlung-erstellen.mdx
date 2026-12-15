@@ -1,0 +1,86 @@
+---
+title: Créer et préparer une assemblée
+description: Planification des assemblées des propriétaires, ordre du jour, propositions, modèles et envoi des convocations pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Une préparation soignée est la clé d’une assemblée des propriétaires conforme au droit et efficace. Ce guide explique aux administrations (`tenant_admin`) comment planifier les séances, structurer l’ordre du jour avec des propositions précises et générer les convocations.
+
+---
+
+## 1. Vue d’ensemble des assemblées et création
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : ordinateur*
+
+Sous **« Assemblées »** (`/admin/meetings`), les administrations trouvent toutes les séances planifiées, en cours et archivées :
+
+![Vue d’ensemble des assemblées dans l’espace d’administration](/screenshots/tenant-admin/desktop/meetings-overview.png)
+*Vue ordinateur pour `tenant_admin` : vue chronologique de toutes les assemblées avec statut, date et mode de tenue.*
+
+### Formulaire de création
+
+Le bouton **« Nouvelle assemblée »** ouvre le masque de saisie :
+
+![Formulaire de création d’une assemblée](/screenshots/tenant-admin/desktop/meeting-create-form.png)
+*Vue ordinateur pour `tenant_admin` : saisie du titre, de la date, de l’heure, du lieu physique de l’assemblée et choix du mode de tenue.*
+
+---
+
+## 2. Tenue de l’assemblée (`LIVE_MEETING`)
+
+ResiVote est conçu pour la tenue synchrone des assemblées sur place et en mode hybride :
+
+- **Présence dans la salle :** les propriétaires votent en direct sur smartphone ou tablette ou suivent l’état actuel sur un grand écran ou une projection.
+- **Participation hybride :** les propriétaires à distance sont connectés en synchronisation dans le portail des propriétaires et votent en temps réel avec la salle.
+
+---
+
+## 3. Ordre du jour et types de points
+
+Le cœur de l’assemblée est l’ordre du jour. Sous **« Modifier l’ordre du jour »**, l’administration saisit les différents objets :
+
+![Modifier l’ordre du jour](/screenshots/tenant-admin/desktop/meeting-agenda-edit.png)
+*Vue ordinateur pour `tenant_admin` : structuration des points avec ordre, texte de la proposition, majorité requise et pièces jointes.*
+
+### Types de points flexibles
+ResiVote prend en charge différents types de points selon l’objet de la décision :
+
+- **Proposition standard :** vote *Oui*, *Non* ou *Abstention* sur une proposition concrète.
+- **Point d’élection :** pour l’élection de personnes et d’organes (p. ex. membres du comité ou organe de révision) avec une liste de candidats.
+- **Point libre / consultatif :** pour des consultations ouvertes, des sondages d’opinion ou des votes indicatifs sans quorum fixe.
+- **Groupe de points :** regroupement thématique de plusieurs sous-points (p. ex. choix entre variantes d’un projet de rénovation ou postes budgétaires en plusieurs parties).
+
+### Indications obligatoires et niveaux de majorité par point
+<Steps>
+  1. **Numérotation et titre :** désignation univoque selon la lettre de convocation.
+  2. **Texte de la proposition et explications :** la formulation exacte de la proposition et les informations de fond.
+  3. **Majorité requise (quorum) :**
+     - *Majorité simple :* décisions courantes, approbation de rapports et élections (art. 712m al. 1 CC).
+     - *Majorité qualifiée :* plus de 50 % des têtes présentes ou représentées et plus de 50 % de toutes les quotes-parts (art. 647c/d CC).
+     - *Majorité absolue :* plus de 50 % de toutes les voix exprimées, abstentions comprises.
+     - *Unanimité :* accord de tous les propriétaires d’étages (art. 647e CC).
+     - *Personnalisée :* quorums spéciaux prévus par le règlement (p. ex. 2/3 des têtes).
+  4. **Documents joints :** lien avec les comptes annuels, les devis ou les plans.
+</Steps>
+
+---
+
+## 4. Vote anticipé (pre-vote)
+
+Pour les propriétaires empêchés à la date de l’assemblée, l’administration peut activer un **vote anticipé** numérique :
+
+- Les propriétaires votent à l’avance dans le portail des propriétaires.
+- Au début de la séance, les votes anticipés sont transférés de manière infalsifiable dans le cockpit en direct.
+- Si un propriétaire vient finalement en personne ou donne une procuration sur place, son vote en présence remplace automatiquement le vote anticipé.
+
+---
+
+## 5. Envoi des convocations et dossier de documents
+
+Une fois l’ordre du jour terminé, l’administration publie l’assemblée :
+
+- **Envoi numérique :** envoi automatique d’e-mails de convocation et de notifications push à tous les propriétaires. Pour les assemblées sur place et hybrides, chaque e-mail de convocation contient automatiquement le **code de vote personnel et un code QR direct** pour un contrôle rapide à l’accueil et pour le vote en salle sans connexion.
+- **Envoi postal :** pour les propriétaires sans accès numérique au portail ou sur demande expresse, ResiVote génère un dossier PDF prêt à imprimer, adapté au publipostage, avec lettres d’accompagnement personnelles portant le **code de vote et le code QR**, l’ordre du jour et des cartes de procuration.
+- **Un seul code QR de convocation :** le même code QR, tiré de l’e-mail ou de la lettre d’accompagnement, sert le jour de l’assemblée aussi bien au scan éclair à la tablette d’accueil que d’accès direct au vote en salle sur le smartphone du propriétaire.

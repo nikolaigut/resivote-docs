@@ -1,0 +1,90 @@
+---
+title: "Interfaces (API et webhooks)"
+description: "Raccorder des systèmes tiers comme un ERP ou une comptabilité à ResiVote : créer des clés API, choisir les droits, configurer des webhooks et surveiller les envois."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Grâce à l’**API publique**, des systèmes tiers (ERP, logiciel de gérance, comptabilité) lisent les communautés, unités, propriétaires, assemblées, décisions et procès-verbaux scellés, et écrivent des unités, des propriétaires et des rapports de propriété. Les **webhooks** signalent au système tiers qu’un événement s’est produit dans ResiVote. Le système tiers n’a pas besoin de compte utilisateur pour cela.
+
+<Aside type="note" title="Pour les développeuses et développeurs">
+Cette page décrit la configuration dans ResiVote. La description technique de chaque route figure dans la spécification OpenAPI sous (lien « Ouvrir la documentation de l'API » sur la page Interfaces) **`/api/public/docs`** (page lisible) ou `/api/public/v1/openapi.json`. Les deux sont accessibles sans clé.
+</Aside>
+
+Pour le raccordement à **Abacus**, il existe une intégration propre, prête à l’emploi : voir [Raccordement Abacus](/fr/verwaltung/abacus/).
+
+---
+
+## 1. Créer une clé API
+
+**Rôle responsable : uniquement `tenant_admin`**
+*Appareil : ordinateur*
+
+<Steps>
+1. Ouvrir **Paramètres › Mandant › Interfaces** (`/admin/settings/integrations`).
+2. Dans la carte **Clés d'API**, cliquer sur **Créer une clé**.
+3. Donner un **nom** (p. ex. « ERP comptabilité ») pour reconnaître la clé plus tard.
+4. Choisir les **droits**, seulement ceux qui sont nécessaires (tableau ci-dessous).
+5. En option, **limiter à certaines communautés** et fixer une date **Valable jusqu’au**.
+6. **Créer une clé**. Le secret est affiché **une seule fois**. Copiez-le et enregistrez-le en lieu sûr dans le système tiers.
+</Steps>
+
+| Droit | Permet |
+|---|---|
+| Lire les communautés | liste et données des communautés |
+| Lire les unités | unités des communautés |
+| Lire les propriétaires | propriétaires et rapports de propriété, **sans** coordonnées |
+| Coordonnées | en plus e-mail, téléphone et adresse postale |
+| Lire les assemblées | assemblées, ordres du jour et décisions (sans noms des votants) |
+| Lire les procès-verbaux | procès-verbaux scellés en PDF |
+| Écrire les données de base | créer et modifier unités, propriétaires et rapports de propriété |
+| Gérer les webhooks | configurer des webhooks via l’API (pas avec une limitation à certaines communautés) |
+
+<Aside type="caution" title="Données personnelles">
+Avec « Lire les propriétaires » et surtout avec « Coordonnées », ResiVote transmet des données personnelles au système tiers. Vérifiez au préalable si un accord avec le fournisseur du système tiers est nécessaire, et n’accordez que les droits dont le système a réellement besoin.
+</Aside>
+
+**Ce que l’API ne peut pas faire :** l’API ne permet aucune suppression, et elle ne contient ni notes, ni documents, ni données bancaires, ni données de connexion, ni votes individuels. Les écritures suivent les mêmes règles que l’interface (p. ex. données de base verrouillées pendant une assemblée en cours) et figurent dans le journal d’audit.
+
+---
+
+## 2. Remplacer et révoquer une clé
+
+- **Remplacer** émet une nouvelle clé avec les mêmes droits. L’ancienne reste valable encore **24 heures** (« En cours de remplacement ») puis est révoquée automatiquement. Vous pouvez ainsi basculer le système tiers sans interruption.
+- **Révoquer** agit immédiatement, par exemple si un secret est tombé entre de mauvaises mains.
+- La liste indique pour chaque clé sa **dernière utilisation**. Une clé inutilisée depuis longtemps devrait être révoquée.
+- Au maximum 50 clés par mandant. Chaque clé peut effectuer 60 requêtes par minute.
+
+---
+
+## 3. Configurer des webhooks
+
+Un webhook appelle une adresse du système tiers lorsqu’un événement se produit :
+
+| Événement | Quand |
+|---|---|
+| `meeting.closed` | une assemblée a été clôturée |
+| `protocol.sealed` | un procès-verbal a été validé et scellé |
+| `masterdata.changed` | des communautés, unités, propriétaires ou rapports de propriété ont changé |
+| `ping` | appel de test |
+
+<Steps>
+1. Dans la carte **Webhooks**, cliquer sur **Créer un webhook**.
+2. Choisir le **nom**, l’**adresse** (uniquement `https` sur l’internet public, pas d’adresses internes) et les **événements** souhaités.
+3. Enregistrer. Le **secret de signature** est affiché une fois ; le système tiers l’utilise pour vérifier que l’appel provient bien de ResiVote.
+4. Avec **Tester**, envoyer un `ping` et vérifier qu’il arrive.
+</Steps>
+
+Le message ne contient que des identifiants (p. ex. l’ID de l’assemblée). Le système tiers récupère ensuite les détails via l’API.
+
+---
+
+## 4. Surveiller les envois
+
+- Le **journal des envois** montre pour chaque webhook les derniers appels avec leur statut. Un envoi échoué est répété jusqu’à 8 fois à intervalles croissants (de 1 minute à 24 heures), puis apparaît comme « Abandonné » dans la liste. Avec **Renvoyer**, vous le relancez manuellement.
+- Si un webhook échoue 20 fois de suite sur au moins 24 heures, **ResiVote le désactive** et en informe les administrateurs du mandant par e-mail. Une fois le problème corrigé chez le destinataire, vous le réactivez avec **Activer** ; les envois en attente reprennent alors.
+- **Renouveler le secret** émet un nouveau secret de signature, par exemple lors d’un changement de système tiers.
+
+<Aside type="tip">
+Les webhooks sont livrés « au moins une fois » et pas forcément dans l’ordre. Le système tiers devrait reconnaître les appels en double grâce à l’ID de l’événement.
+</Aside>

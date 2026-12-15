@@ -1,0 +1,34 @@
+---
+title: Writing & publishing messages
+description: Digital notice board for properties, circulars, priority levels and recipients for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+With the **messaging system**, the property manager replaces paper notices in the stairwell with a legally sound, instantly visible digital notice board.
+
+---
+
+## 1. Message overview in the admin area
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **"Messages"** (`/admin/messages`) the property manager controls all messages:
+
+![Messages in the admin area](/screenshots/tenant-admin/desktop/admin-messages.png)
+*Desktop view for `tenant_admin`: central overview of all sent and scheduled circulars with publication date and target community.*
+
+---
+
+## 2. Creating a new message
+
+When writing a new message, the property manager defines:
+1. **Community:** a specific property or several communities at once.
+2. **Priority level:**
+   - **Normal:** routine information (e.g. green waste collection dates, general reminders about house rules).
+   - **Important:** relevant or time-critical announcements (e.g. short-notice water shut-off, lift breakdown). Highlighted in the owner portal.
+   - **Pinned:** messages fixed permanently at the top of the digital notice board and always visible to all owners.
+3. **Content & formatting:** formatted text with paragraphs, lists and links.
+
+After publication, ResiVote can automatically send email and push notifications to all owners concerned.

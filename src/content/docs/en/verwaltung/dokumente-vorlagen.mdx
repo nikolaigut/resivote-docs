@@ -1,0 +1,47 @@
+---
+title: Document management & templates
+description: Folder structure, categories, visibility levels and central document templates for property managers.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+ResiVote offers encrypted, structured document storage for all records of a property – from regulations and plans to statements and central templates.
+
+---
+
+## 1. Managing property records
+
+**Responsible role: `tenant_admin`**  
+*Device: desktop*
+
+Under **"Documents"** (`/admin/documents`) the property manager organises all files in a folder hierarchy:
+
+![Document management in the admin area](/screenshots/tenant-admin/desktop/documents-admin.png)
+*Desktop view for `tenant_admin`: folder structure, categories (regulations, statements, minutes) and upload.*
+
+### Categories and visibility levels
+- **Categories:** minutes, notice of meeting, annual accounts, regulations, message, form, other.
+- **Visibility:**
+  - *Public:* visible to all owners of the property.
+  - *Restricted / personal:* visible only for specific units (e.g. individual heating cost statements).
+- **Encryption:** all files are encrypted at rest and in transit.
+
+---
+
+## 2. Document templates
+
+Under **"Templates"** (`/admin/documents/templates`) the property manager maintains recurring text and document templates:
+
+![Document templates in the admin area](/screenshots/tenant-admin/desktop/document-templates.png)
+*Desktop view for `tenant_admin`: central maintenance of standard templates for notices of meeting, proxies and reports.*
+
+Standard templates can be applied to new meetings or communities with one click, which greatly reduces preparation work.
+
+---
+
+## 3. AI template extraction & regulations import
+
+To bring existing property records and past meeting documents into ResiVote without retyping them, smart import assistants are available:
+
+- **AI extraction from templates & minutes:** when you upload earlier minutes or agenda templates (PDF/Word), the AI analyses the content and automatically extracts agenda item titles, resolution texts and quorum requirements into the new agenda.
+- **Regulations import & analysis:** by uploading the condominium regulations, ResiVote detects statutory particularities such as special quorums, specific voting models or different deadlines and proposes them for the property configuration.

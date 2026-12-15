@@ -1,0 +1,34 @@
+---
+title: Redigere e pubblicare comunicazioni
+description: Bacheca digitale per gli immobili, circolari, livelli di priorità e destinatari per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Con il **sistema di comunicazioni** l’amministrazione sostituisce gli avvisi cartacei nella tromba delle scale con una bacheca digitale giuridicamente sicura e subito visibile.
+
+---
+
+## 1. Panoramica delle comunicazioni nell’area di amministrazione
+
+**Ruolo competente: `tenant_admin`**  
+*Dispositivo: desktop*
+
+Alla voce **«Comunicazioni»** (`/admin/messages`) l’amministrazione gestisce tutte le comunicazioni:
+
+![Comunicazioni nell’area di amministrazione](/screenshots/tenant-admin/desktop/admin-messages.png)
+*Vista desktop per `tenant_admin`: panoramica centrale di tutte le circolari inviate e pianificate con data di pubblicazione e comunione destinataria.*
+
+---
+
+## 2. Creare una nuova comunicazione
+
+Nel redigere una comunicazione l’amministrazione definisce:
+1. **Comunione:** scelta mirata di un immobile o invio a più comunioni.
+2. **Livello di priorità:**
+   - **Normale:** informazioni correnti (p. es. date della raccolta degli scarti vegetali, indicazioni sul regolamento della casa).
+   - **Importante:** avvisi rilevanti o urgenti (p. es. interruzione dell’acqua a breve termine, guasto dell’ascensore). Sono evidenziati nel portale.
+   - **Fissata:** comunicazioni fissate stabilmente in cima alla bacheca digitale e sempre visibili a tutti i comproprietari.
+3. **Contenuto e formattazione:** testo formattato con paragrafi, elenchi e link.
+
+Dopo la pubblicazione, su richiesta ResiVote invia notifiche automatiche via e-mail e push a tutti i comproprietari interessati.

@@ -1,0 +1,44 @@
+---
+title: Granting & managing proxies
+description: Grant a digital voting proxy to a co-owner or the property manager, binding voting instructions and voting cards for owners.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+If you cannot attend an owners' meeting in person, you can delegate your voting right digitally and in advance to a representative.
+
+---
+
+## 1. Granting a proxy in the portal
+
+Under **"Meetings"** (`/portal/meetings`) you can grant a proxy until check-in opens:
+
+![Meeting overview with proxies](/screenshots/owner/tablet/portal-meetings-tablet.png)
+*Tablet view for `owner`: overview of upcoming meetings with the "Grant proxy" button.*
+
+### The two types of proxy
+
+<CardGrid>
+  <Card title="Free proxy" icon="approve-check">
+    You authorise another person (e.g. a neighbour or the property manager) to vote for your unit at their own discretion.
+  </Card>
+  <Card title="Proxy with instructions" icon="document">
+    You decide in advance and bindingly, for each agenda item, how the vote must be cast (yes, no or abstain). The proxy holder cannot deviate – the system enforces your instruction automatically.
+  </Card>
+</CardGrid>
+
+---
+
+## 2. Entering instructions on the smartphone
+
+On the smartphone, you simply go through the agenda before the meeting:
+
+![Entering agenda items and instructions on mobile](/screenshots/owner/mobile/meeting-traktanden-mobile.png)
+*Mobile view for `owner`: agenda for setting binding voting instructions.*
+
+<Steps>
+  1. **Choose the proxy holder:** a co-owner of the property or the chair of the meeting.
+  2. **Set instructions:** choose yes, no or abstain for each agenda item.
+  3. **Confirm & sign:** the proxy is stored and immediately visible to the chair.
+  4. **Revocation:** until check-in on the day of the meeting you can revoke or change the proxy in the portal at any time.
+</Steps>

@@ -1,0 +1,92 @@
+---
+title: "Taking part without login (room / PIN)"
+description: "Physical participation in the meeting room without a user account: voting by smartphone or tablet with a voting code and room PIN."
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+For owners who are physically present in the meeting room and have no ResiVote account or password (or have forgotten it), ResiVote offers **in-room voting without login**.
+
+**Responsible role: `owner`**  
+*Recommended devices: smartphone (mobile) & tablet*
+
+---
+
+## 1. What you need to get started
+
+You need **no registration**, no email address and no password. You only need two pieces of information:
+
+1. **Voting code & QR code:** for on-site and hybrid meetings, you automatically receive your personal voting code (format e.g. `ABCD-EFGH`) together with a direct QR code in your **invitation email** and on the **postal cover letter**. If you do not have the invitation with you, the property manager can issue a voting code at reception at any time.
+2. **Room PIN:** a 4-digit number that the chair projects in large type onto the screen.
+
+<Aside type="note">
+  **Requirement:** to vote in the room you must be checked in as present at reception (check-in tablet). Simply show the QR code from your invitation at the entrance.
+</Aside>
+
+---
+
+## 2. Joining in the room (`/saal`)
+
+You can join in two simple ways:
+
+- **Option A (QR code from the invitation, recommended):** scan the same QR code from your invitation email or cover letter with your smartphone camera. The room page opens directly and your personal voting code is already filled in; you only enter the 4-digit room PIN.
+- **Option B (browser):** open your browser (Safari, Chrome) and go to your property manager's room link (`/saal`).
+
+### Signing in to the room on the smartphone
+
+![Signing in to the room on the smartphone](/screenshots/owner/mobile/hall-login-mobile.png)
+*Mobile view for `owner`: simple input form for voting code and room PIN without a user account.*
+
+### Signing in on the tablet
+
+![Signing in to the room on the tablet](/screenshots/owner/tablet/hall-login-tablet.png)
+*Tablet view for `owner`: touch-optimised PIN and code entry on larger screens.*
+
+<Steps>
+  1. Check your **voting code** (already filled in automatically if you came via the invitation QR code).
+  2. Enter the 4-digit **room PIN** from the projector screen.
+  3. Tap **“Sign in”**.
+</Steps>
+
+---
+
+## 3. The digital voting keypad
+
+After signing in, your screen turns into a fast, touch-sensitive voting device:
+
+### Voting on the smartphone
+
+![In-room voting on the smartphone](/screenshots/owner/mobile/hall-voting-mobile.png)
+*Mobile view for `owner`: large voting buttons (Yes, No, Abstain) with a timer.*
+
+### Voting on the tablet
+
+![In-room voting on the tablet](/screenshots/owner/tablet/hall-voting-tablet.png)
+*Tablet view for `owner`: clear layout for participants with a tablet.*
+
+<Steps>
+  1. **Start of voting:** as soon as the chair opens the agenda item, the buttons light up.
+  2. **Cast your vote:**
+     - **Green:** Yes
+     - **Red:** No
+     - **Grey:** Abstain
+  3. **Timer:** the remaining time counts down. You can change your vote as often as you like until the timer runs out.
+  4. **Closing:** with the final gong the result is fixed and appears immediately on the projector screen in the room.
+</Steps>
+
+<Aside type="caution">
+  If you leave the meeting early, tap **“Log out”** or sign out at reception. The quorum for the following agenda items is then adjusted automatically.
+</Aside>
+
+---
+
+## 4. Comparison: with login vs. without login
+
+| Feature | Participation with login (portal) | Participation without login (room / PIN) |
+| :--- | :--- | :--- |
+| **User account needed** | Yes (email & password) | **No** (no account needed) |
+| **Location** | Anywhere (online, hybrid, on site) | On site in the meeting room |
+| **Access via** | Portal URL (`/portal`) | Room link (`/saal`) or QR code |
+| **Data needed** | Owner's login details | Voting code & room PIN |
+| **Features** | Agenda, documents, forum, tickets, proxies | Digital voting keypad only |
+| **Recommended for** | Online participants & power users | Quick voting on site |

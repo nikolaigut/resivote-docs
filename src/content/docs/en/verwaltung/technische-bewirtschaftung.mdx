@@ -1,0 +1,143 @@
+---
+title: Technical management
+description: Facility register, maintenance plans with proof, work orders to tradespeople by link, damage cases, key register and multi-year maintenance planning.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+The **Technical management** area keeps the technical facilities of a community or development and everything attached to them: maintenance with proof, work orders to tradespeople, damage cases with the insurer, the key register and planning of renewals over several years.
+
+<Aside type="caution" title="Regulations and contracts prevail">
+Templates, intervals and guide values in ResiVote are **suggestions**. A maintenance plan only starts once you have explicitly confirmed it against the regulation, the manufacturer or the contract.
+</Aside>
+
+---
+
+## 1. Switching on, roles and navigation
+
+**Responsible role: `tenant_admin` or staff with `maintenance:read` / `maintenance:write`**
+*Device: desktop*
+
+The module is enabled per tenant. If it is off, none of it appears in the interface. Contact ResiVote to have it enabled.
+
+| Role | Right |
+|---|---|
+| Tenant admin | everything |
+| Organization Admin, Property Manager, Assistant, Facility Manager | read and write |
+| Accountant, Auditor | read only |
+
+**Where you work:**
+
+- In the **root menu** under “Technical management”: **Maintenance** (`/admin/maintenance`, work list of all open maintenance) and **Work orders** (`/admin/work-orders`).
+- In the **workspace** of a community or development: **Facilities and maintenance**, **Work orders**, **Damage cases**, **Keys** and **Maintenance planning**. Facilities and keys of the development appear in the community as “Inherited from the development” (read-only).
+- On the **overview**, the “Maintenance” card shows due and overdue maintenance, open work orders and damage cases.
+
+---
+
+## 2. Recording facilities
+
+A facility belongs to **one community or one development**, for example lift, heating, fire protection, roof or underground car park (20 types).
+
+- Details: name, type, location, manufacturer, model, serial number, year of construction, condition (Good, Medium, Bad, Unknown) with a remark.
+- **Sub-facilities** represent parts (e.g. the controller under the lift).
+- **Documents** such as plans, manuals and inspection reports are attached to the facility and stored encrypted.
+- **Take out of operation** instead of deleting: plans stop running, the history remains.
+- **Exclusive right:** if a facility belongs to a unit (e.g. a flat's fireplace), choose the unit when creating it. The owner sees such facilities in the portal (section 7).
+
+---
+
+## 3. Maintenance plans and completion
+
+Each facility carries one or more **maintenance plans**:
+
+| Type | Example |
+|---|---|
+| Legal inspection | combustion system inspection, lift safety inspection |
+| Service by contract | heating service by the contract partner |
+| Own inspection | roof walk-round, playground |
+
+<Steps>
+1. **Create a plan**, by hand or from a **template** (e.g. lift, combustion inspection, electrics, fire protection, tank system, playground, roof). Interval in months, calculation “from completion” or “fixed calendar”, first due date, reminder lead time, partner or contract, responsible person.
+2. **Confirm**: the plan is active only after confirmation against the regulation or contract. Every change to the interval resets the confirmation.
+3. Each plan always has exactly **one open maintenance**. The daily run reminds the responsible person before the due date and again when it is overdue. An overdue **legal inspection** also goes to the administrators.
+4. **Complete**: choose the result (OK, Defects found, Not possible). A legal inspection requires **proof** (upload a document) or a reason why there is none. ResiVote then creates the next maintenance.
+5. If a maintenance is not carried out, **skip** it with a reason.
+</Steps>
+
+If a template changes, the plan shows “The template has changed”. You acknowledge it or adopt the new template (the plan must then be confirmed again).
+
+Weekends are only marked; the date never moves. Proof of completed maintenance is protected for **10 years**.
+
+---
+
+## 4. Work orders to tradespeople
+
+From a request, a task, a maintenance or a damage case you issue a **work order** (number `WO-year-NNNN`).
+
+<Steps>
+1. **Record the work order**: partner, description, urgency (normal, urgent, emergency), cost ceiling. If the amount exceeds the community's **authority limit**, ResiVote asks for a reason (except in an emergency).
+2. **Send**: the partner receives the order letter as a PDF by email, together with a personal **link**. Without an address you download the PDF.
+3. The partner **replies via the link** without an account: accept with a date, decline, change the date, ask a question, report completion with text, amount and files. If they reply by phone, you record their steps yourself (“recorded by the property manager”).
+4. **Close** once the work has been accepted. If a deadline passes (3 working days, 1 if urgent), ResiVote sends a reminder.
+</Steps>
+
+For each work order you choose whether owners see it: **hide** it or **announce** it on the portal page “Works” with your own text. With “Inform owners” you prepare a message.
+
+---
+
+## 5. Damage cases
+
+A **damage case** (number `SF-year-NNNN`) records water, fire, storm, burglary, glass or liability damage.
+
+- Link the unit, facility, **insurance contract** (the deductible is taken over), owner requests and work orders.
+- **Claim notification** to the insurer: ResiVote creates the PDF from the template and sends it to the address of the case or the insurer. The case is then “reported”.
+- States: Recorded → Reported → Under review → Settled (with the insurer's decision: full, partial or no cover) → Closed, or withdrawn.
+- An open case **without a step for 30 days** is flagged.
+- Owners never see damage cases.
+
+---
+
+## 6. Keys
+
+The **key register** keeps keys and badges per community or development with the total number. ResiVote calculates the stock from the issues.
+
+- **Hand out** to an owner, a partner, a staff member or a free name, with quantity and return date. You cannot hand out more than is available.
+- Create and file a **receipt** with a signature field as a PDF.
+- Record the **return**. The overview counts overdue returns.
+- At a **change of ownership**, ResiVote shows the keys still handed out and the open work orders of the unit.
+- Free names are removed automatically 2 years after the return.
+
+---
+
+## 7. What owners see in the portal
+
+| Portal page | Content |
+|---|---|
+| **My installations** | Exclusive-right facilities of their own units with plans, next due date, completed appointments and the documents “Manual” and “Inspection report”. “Report a change” creates a request. |
+| **Works** | Announced maintenance requiring access to flats and shared work orders, each with your text. |
+| **Status of the report** | In their own request: whether a work order has been issued, an appointment fixed or the work done. |
+
+Amounts, cost ceiling, contacts, reports, internal remarks and locations are never visible. If a plan of an exclusive-right facility is **the owner's responsibility** (e.g. fireplace inspection), ResiVote reminds the owner directly; the property manager then only reminds as a service.
+
+---
+
+## 8. Maintenance planning
+
+**Maintenance planning** shows which renewals are due in the next 10, 15 or 25 years.
+
+<Steps>
+1. On the facility, enter the **service life**, last renewal and **replacement cost** with the price base year. ResiVote suggests guide values per facility type (“Guide value, please adjust”).
+2. Adopt **measures** from the **suggestions** (facilities whose renewal is coming due) or enter your own: year, cost, accuracy (guide value, quote, cost estimate), priority and legal classification (necessary, useful, luxury).
+3. View the **plan** per year with totals and download it as CSV or PDF. ResiVote does not calculate inflation; the price base is shown.
+4. **Put a measure to the meeting** as a motion (the statutory majority is suggested from the classification) or put the whole plan on the agenda as **information** with a PDF attachment. ResiVote takes over the result after the agenda item is closed.
+</Steps>
+
+With the [finance module](/en/verwaltung/finanzen/), the fund comparison shows the planned need next to the balance of the renewal fund.
+
+---
+
+## 9. Retention and deletion list
+
+- Plans with completed maintenance, closed work orders and damage cases remain protected for **10 years**. A facility with plans, a community with facilities or a partner with work orders cannot be deleted.
+- After the period ends, the **Maintenance retention list** (Settings › Billing and data, tenant admin only) offers the entries for deliberate deletion. ResiVote never deletes anything on its own.
+- The tenant data export contains facilities, plans, work orders, damage cases and keys including files.

@@ -1,0 +1,53 @@
+---
+title: Check-in et contrôle des présences
+description: Accueil à l’entrée de la salle, signature numérique sur tablette, scan du code QR et saisie des représentations pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Le check-in est le fondement juridique de chaque assemblée : seule une personne dûment enregistrée comme présente ou représentée peut voter et compte pour le quorum (art. 712p CC).
+
+---
+
+## 1. Guichet de check-in mobile sur la tablette
+
+**Rôle responsable : `tenant_admin` ou collaborateur (`staff`)**  
+*Appareil : tablette*
+
+À l’entrée de la salle, l’administration accueille les propriétaires avec la tablette en mode check-in :
+
+![Check-in sur tablette avec signature numérique](/screenshots/tenant-admin/tablet/tablet-checkin-signature.png)
+*Vue tablette pour `tenant_admin` : liste des propriétaires avec unités attribuées et champ de signature numérique pour une confirmation juridiquement sûre.*
+
+### Déroulement à l’entrée
+
+Le check-in sur tablette fonctionne en deux modes – selon la méthode de check-in choisie pour l’assemblée :
+
+<Steps>
+  1. **Appeler le propriétaire :** recherche par nom, numéro d’appartement ou avec le **scanner QR de la caméra** directement à partir du code QR de la convocation (e-mail ou lettre d’accompagnement postale). Sans connexion Internet, la tablette renvoie automatiquement à la recherche par nom.
+  2. **Unités, procurations et signature (en deux étapes) :** les unités propres, les procurations données à l’avance et le champ de signature apparaissent ensemble. Le propriétaire signe du doigt ou au stylet – ou l’administration l’enregistre directement dans la liste par **check-in rapide**, sans signature.
+  3. **Habilité à voter immédiatement :** le propriétaire compte aussitôt pour le quorum et peut voter sur son propre smartphone avec le code de vote et le code QR de sa convocation ainsi que le code PIN de la salle à 4 chiffres – sans compte utilisateur ni carte de vote séparée.
+</Steps>
+
+<Aside type="tip">
+  **Installer des tablettes d’accueil sans connexion collaborateur :** dans le détail de l’assemblée, onglet **« Participants »** (carte **« Tablettes »**), définissez pour chaque tablette d’accueil un code PIN à 6 chiffres et scannez avec la tablette le code QR d’installation affiché. Le nom de l’appareil est prérempli ; la tablette n’a accès qu’au check-in de cette assemblée.
+</Aside>
+
+---
+
+## 2. Aperçu des présences et de l’assemblée sur la tablette
+
+Pendant l’accueil, l’administration suit en temps réel l’augmentation des têtes et des quotes-parts :
+
+![Détail de l’assemblée et présences sur la tablette](/screenshots/tenant-admin/tablet/meeting-details-tablet.png)
+*Vue tablette pour `tenant_admin` : aperçu des unités présentes et représentées et atteinte du quorum.*
+
+---
+
+## 3. Saisir des représentations sur place
+
+Si des propriétaires apportent une procuration écrite sur papier à l’entrée :
+- L’administration saisit la procuration dans le dialogue de check-in en deux clics.
+- Le système transfère automatiquement le poids de vote de l’unité représentée au représentant présent.
+- Les erreurs de saisie et les doubles votes sont exclus par le système.
+- Si un propriétaire quitte l’assemblée plus tôt, il peut être désenregistré directement sur la tablette de check-in ; son vote en salle est alors bloqué et le quorum ajusté.

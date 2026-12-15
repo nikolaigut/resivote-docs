@@ -1,0 +1,69 @@
+---
+title: Gérer les tickets de service et les tâches
+description: Traiter les déclarations de dommage, mandater des artisans, suivre le statut et préparer des tâches pour les assemblées.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Le **module de tickets et de tâches** de ResiVote regroupe en un seul endroit tous les avis de défauts, demandes de réparation et requêtes administratives des propriétaires.
+
+---
+
+## 1. Vue d’ensemble des tickets pour l’administration
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : ordinateur*
+
+Sous **« Tickets »** (`/admin/tickets`), la régie suit toutes les demandes reçues :
+
+![Gestion des tickets dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-tickets.png)
+*Vue ordinateur pour `tenant_admin` : liste centrale des tickets de tous les immeubles, filtrable par communauté, statut et catégorie.*
+
+---
+
+## 2. Catégories et déroulement des statuts
+
+### Catégories
+Les demandes reçues sont classées dans l’une des sept catégories :
+- **Général :** demandes et renseignements généraux.
+- **Proposition :** propositions formelles à l’administration ou à la communauté.
+- **Déclaration de dommage :** défauts techniques et dommages au bâtiment.
+- **Changement de locataire :** annonces de changement de locataire, d’emménagement et de déménagement.
+- **Réclamation :** plaintes (p. ex. bruit, non-respect du règlement de maison).
+- **Accès :** commandes de clés, perte de badges, télécommandes de garage.
+- **Divers :** autres incidents et demandes.
+
+### Statuts
+Chaque ticket passe par trois statuts :
+
+<Steps>
+  1. **Ouvert :** la demande est arrivée et attend d’être examinée, précisée ou confiée à un prestataire. Le champ de discussion du ticket permet de poser des questions directement au propriétaire qui l’a signalée.
+  2. **Résolu :** la réparation est effectuée, la question a reçu une réponse ou la mesure est terminée.
+  3. **Fermé :** le ticket a été définitivement validé et archivé.
+</Steps>
+
+---
+
+## 3. Reprise dans l’ordre du jour d’une assemblée
+
+Si un ticket concerne une remise en état importante des parties communes (p. ex. renouvellement de la commande de l’ascenseur ou réfection de la place de jeux) :
+- L’administration peut reprendre le ticket en un clic dans la liste des tâches (**« Tâches »**).
+- Lors de la préparation de la prochaine assemblée, on peut en tirer directement un point officiel de l’ordre du jour avec proposition de décision et devis.
+
+---
+
+## 4. Demandes comme tâches dans Abacus (facultatif)
+
+Si votre administration utilise le [raccordement Abacus](/fr/verwaltung/abacus/) facultatif, ResiVote peut aussi créer chaque nouvelle demande comme **tâche dans Abacus**. Ainsi, les personnes qui travaillent uniquement dans Abacus voient également ce que les propriétaires ont signalé.
+
+- **Activer :** sous **Paramètres › Abacus**, dans la carte **« Demandes comme tâches Abacus »** (détails dans [Raccordement Abacus, section 5a](/fr/verwaltung/abacus/#5a-demandes-du-portail-comme-tâches-abacus)).
+- **ResiVote reste la référence :** vous continuez à écrire ici, dans le ticket, les questions et réponses au propriétaire. Abacus reçoit le titre, la description et le statut, reliés à l’immeuble et au propriétaire.
+- **Statut dans Abacus :** Ouvert → *Open* ; dès que l’administration a répondu → *InProgress* ; Résolu ou Fermé → *Closed*.
+- **Marquage :** les tickets transmis portent le badge **« Vers Abacus »** dans la liste et dans le détail ; un clic affiche le numéro de la tâche (p. ex. TASK-27) et la dernière transmission.
+
+![Badge « Vers Abacus » sur un ticket](/screenshots/tenant-admin/desktop/abacus-ticket-badge.png)
+*Vue ordinateur pour `tenant_admin` : le ticket est enregistré dans Abacus comme tâche TASK-27.*
+
+<Aside type="note">
+Abacus ne renvoie pas les changements de statut effectués directement dans Abacus. Gérez donc le statut dans ResiVote ; il sera repris dans Abacus lors de la prochaine modification.
+</Aside>

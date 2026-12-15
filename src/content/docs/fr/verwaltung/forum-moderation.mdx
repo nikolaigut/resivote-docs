@@ -1,0 +1,29 @@
+---
+title: Modération du forum
+description: Surveiller le forum des propriétaires, clore des sujets et règles de bonne conduite pour les administrations.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Le forum de la communauté sert au dialogue entre voisins au sein de la propriété par étages. Ce guide montre aux administrations (`tenant_admin`) comment modérer et structurer les discussions.
+
+---
+
+## 1. Cockpit de modération
+
+**Rôle responsable : `tenant_admin`**  
+*Appareil : desktop*
+
+Sous **« Forum »** (`/admin/forum`), l’administration a accès à tous les fils de discussion des communautés gérées :
+
+![Modération du forum dans l’espace d’administration](/screenshots/tenant-admin/desktop/admin-forum.png)
+*Vue desktop pour `tenant_admin` : aperçu de modération, gestion des messages et clôture des discussions terminées.*
+
+---
+
+## 2. Outils de modération
+
+- **Épingler des messages (`is_pinned`) :** les sujets importants ou récurrents (p. ex. discussions sur le règlement de maison ou annonces anticipées) peuvent être fixés en haut de l’aperçu du forum.
+- **Clore un sujet (`is_locked`) :** lorsqu’une question est réglée ou reprise comme point de l’ordre du jour de l’assemblée, l’administration clôt le fil d’un clic. Les propriétaires peuvent toujours lire l’historique, mais plus répondre.
+- **Supprimer des messages :** si un message enfreint gravement les règles de bonne conduite ou contient des attaques personnelles inadmissibles, l’administration peut le retirer.
+- **Choix de la communauté :** passage rapide d’un immeuble géré à l’autre.

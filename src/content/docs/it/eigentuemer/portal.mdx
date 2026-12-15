@@ -1,0 +1,97 @@
+---
+title: Il portale dei comproprietari
+description: Dashboard, prossima assemblea, accesso rapido e navigazione per i comproprietari per piani.
+---
+
+import { Steps, Aside, CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
+
+Il **portale dei comproprietari** (`/portal`) è il vostro punto di accesso personale per tutto ciò che riguarda il vostro immobile. In qualità di comproprietaria o comproprietario per piani (`owner`) vi trovate tutte le informazioni, le date, le decisioni e i documenti, sempre a portata di mano sul vostro **tablet o smartphone (mobile)**.
+
+<Aside type="tip" title="Accesso demo per i comproprietari">
+Potete provare il portale dei comproprietari senza installazione nell’ambiente demo interattivo:
+- **URL:** [https://demo.resivote.ch](https://demo.resivote.ch)
+- **Utente:** `demo.owner1@resivote.ch`
+- **Password:** `Demo-Owner12026`
+- *(Secondo comproprietario: `demo.owner2@resivote.ch` / `Demo-Owner22026`)*
+</Aside>
+
+---
+
+## 1. Il portale sul tablet
+
+Sul tablet la dashboard offre un’ampia panoramica di tutti gli ambiti dell’immobile:
+
+![Dashboard del portale sul tablet](/screenshots/owner/tablet/portal-dashboard-tablet.png)
+*Vista tablet per `owner`: benvenuto, prossima assemblea con accesso rapido, panoramica delle proprie unità e riquadri.*
+
+---
+
+## 2. Il portale sullo smartphone (mobile)
+
+In viaggio sullo smartphone il portale si adatta all’uso con una sola mano:
+
+![Dashboard del portale sullo smartphone](/screenshots/owner/mobile/portal-dashboard-mobile.png)
+*Vista mobile per `owner`: dashboard compatta con scheda dell’appuntamento e navigazione rapida in fondo allo schermo.*
+
+---
+
+## 3. Accesso rapido alla prossima assemblea
+
+Se è prevista un’assemblea dei comproprietari o è in corso una seduta dal vivo, il portale la mette bene in evidenza:
+
+- **Stato dal vivo («Attiva»):** un segnale verde con il pulsante **«Partecipa ora»** vi porta direttamente nella seduta o nella votazione in sala in corso.
+- **Vedere le trattande:** apre l’elenco delle trattande con tutte le proposte di decisione e i documenti allegati (piani, offerte, rapporti).
+- **Esportazione nel calendario:** scarica con un clic un file `.ics` che inserisce la data nel vostro calendario personale (Apple Calendar, Google Calendar, Outlook).
+- **Scaricare la convocazione:** permette di scaricare in PDF la lettera di convocazione formale.
+
+---
+
+## 4. Riquadri di accesso rapido
+
+I 5 riquadri della dashboard vi portano direttamente agli ambiti principali del portale:
+
+<CardGrid>
+  <LinkCard
+    title="Assemblee (con login)"
+    href="/it/eigentuemer/versammlung-mit-login/"
+    description="Assemblee attive, previste e archiviate con voto e verbali."
+  />
+  <LinkCard
+    title="Documenti"
+    href="/it/eigentuemer/dokumente/"
+    description="Tutti gli atti dell’immobile ordinati per esercizio, con download ZIP."
+  />
+  <LinkCard
+    title="Comunicazioni"
+    href="/it/eigentuemer/mitteilungen/"
+    description="Bacheca digitale dell’amministrazione per circolari importanti e guasti."
+  />
+  <LinkCard
+    title="Forum"
+    href="/it/eigentuemer/forum/"
+    description="Scambio protetto tra vicini e discussione preliminare delle trattande."
+  />
+  <LinkCard
+    title="Ticket di servizio"
+    href="/it/eigentuemer/tickets/"
+    description="Segnalare danni con foto e chiarirli in chat con l’amministrazione."
+  />
+</CardGrid>
+
+---
+
+## 5. Il mio account: dati di contatto ed estratto conto
+
+In **«Il mio account»** (`/portal/account`) modificate voi stessi il vostro indirizzo e-mail e il numero di telefono.
+
+Se la vostra amministrazione utilizza il [collegamento Abacus](/it/verwaltung/abacus/) facoltativo, vi trovate inoltre:
+
+- **Dati di contatto** con il badge «ResiVote → Abacus»: le vostre modifiche vengono trasmesse anche alla contabilità dell’amministrazione (Abacus). Non dovete comunicare separatamente il cambiamento d’indirizzo all’amministrazione.
+- **Estratto conto** con il badge «Abacus → ResiVote»: i vostri addebiti (p. es. fatture d’acconto) con data, importo e stato «aperto» o «pagato», l’importo totale aperto e lo stato della consultazione. I dati vengono letti in tempo reale dalla contabilità all’apertura della pagina.
+
+![Il mio account con estratto conto da Abacus](/screenshots/owner/desktop/account-abacus.png)
+*Vista computer per `owner`: modificare i dati di contatto ed estratto conto dalla contabilità dell’amministrazione.*
+
+<Aside type="note">
+Senza collegamento Abacus, «Il mio account» mostra solo il modulo di contatto. Se la vostra amministrazione gestisce le finanze in ResiVote, trovate fatture, partite aperte e conteggi individuali in [«Contributi e fatture»](/it/eigentuemer/finanzen/). Per domande su singole fatture rivolgetevi direttamente alla vostra amministrazione, p. es. tramite un [ticket di servizio](/it/eigentuemer/tickets/).
+</Aside>

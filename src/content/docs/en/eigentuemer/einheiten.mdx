@@ -1,0 +1,52 @@
+---
+title: My units & value quotas
+description: View your flats and parking spaces, check value quotas (thousandths) and use the condominium glossary.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+In the **"My units"** area of the owner portal you see at a glance all units assigned to you (flats, garage spaces, hobby rooms) together with the land register data.
+
+---
+
+## 1. Units and value quotas
+
+For each unit the portal shows:
+- **Unit name:** e.g. *4.5-room flat, 2nd floor right* or *parking space no. 12*.
+- **Value quota:** your share of the whole property in thousandths (e.g. `45 / 1000`).
+- **Total value quota:** if you own several units in the same property, the portal adds up your total voting weight automatically.
+
+---
+
+## 2. Primary voter (Art. 712o Swiss Civil Code)
+
+If a flat belongs to several people jointly (e.g. a married couple or a community of heirs):
+- Under Swiss law (**Art. 712o Swiss Civil Code**) only one vote can be cast per unit.
+- The person designated to vote is marked **"Primary voter"** in the portal.
+
+---
+
+## 3. The built-in condominium glossary
+
+Via the info icon next to your quotas you can open the **condominium glossary** at any time. It explains the Swiss legal terms (Art. 712a–712t Swiss Civil Code) in plain language:
+
+<CardGrid>
+  <Card title="Value quota" icon="document">
+    Your unit's share of the whole property in thousandths. It determines your cost allocation key and your voting weight for qualified majorities.
+  </Card>
+  <Card title="Head vote" icon="approve-check">
+    In principle every owner has one head vote, regardless of how many flats they own in the building.
+  </Card>
+  <Card title="Simple majority" icon="open-book">
+    The majority of the votes present or represented at the meeting (e.g. for the budget or annual accounts).
+  </Card>
+  <Card title="Qualified majority" icon="star">
+    More than 50% yes votes of the heads present or represented and at the same time more than 50% of all value quotas of the whole property (abstentions and absentees count as no).
+  </Card>
+  <Card title="Unanimity" icon="warning">
+    Consent of all owners without exception (e.g. for luxury building works under Art. 647e Swiss Civil Code).
+  </Card>
+  <Card title="Renewal fund" icon="setting">
+    Joint reserve saved by the community for future renovation of the roof, facade, lift or heating.
+  </Card>
+</CardGrid>

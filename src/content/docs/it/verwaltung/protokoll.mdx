@@ -1,0 +1,54 @@
+---
+title: Verbale e assistenza IA
+description: Verbale in tempo reale, riassunti con IA, sicurezza di revisione con catena di hash e archiviazione per le amministrazioni.
+---
+
+import { Steps, Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Il verbale dell’assemblea (art. 712n CC) è il documento giuridico che attesta tutte le decisioni prese e i risultati delle elezioni. ResiVote permette di redigerlo in tempo reale e lo protegge in modo conforme ai requisiti di revisione.
+
+---
+
+## 1. Editor del verbale in tempo reale
+
+**Ruolo competente: `tenant_admin` o verbalista**  
+*Dispositivo: desktop o tablet*
+
+Durante l’assemblea, il verbalista registra discussioni, interventi e motivazioni importanti direttamente nell’editor della trattanda:
+
+![Editor del verbale in tempo reale su desktop](/screenshots/tenant-admin/desktop/live-protocol-editor.png)
+*Vista desktop per `tenant_admin`: editor strutturato con ripresa automatica dei risultati delle votazioni e delle note.*
+
+### Verbale sul tablet
+Se il verbalista siede accanto alla presidenza, l’intero verbale può essere redatto sul tablet:
+
+![Verbale sul tablet](/screenshots/tenant-admin/tablet/protocol-tablet.png)
+*Vista tablet per `tenant_admin`: note per trattanda con salvataggio immediato.*
+
+---
+
+## 2. Aiuto alla redazione con IA
+
+ResiVote offre un’assistenza IA specializzata e conforme alla protezione dei dati per rifinire il verbale:
+
+```d2
+direction: right
+"Raccogliere il contesto": "Trattanda, quorum,\npresenza e risultato"
+"Creare la richiesta": "Diritto svizzero della PPP\n+ note grezze"
+"Assistente IA": "Formulazione precisa\ncorrezione ortografica"
+"Verifica": "L’amministrazione approva\nil testo manualmente"
+
+"Raccogliere il contesto" -> "Creare la richiesta" -> "Assistente IA" -> "Verifica"
+```
+
+- **Contesto giuridico della PPP:** l’IA formula le decisioni in un linguaggio giuridico preciso, conforme alla prassi svizzera.
+- **Pieno controllo:** ogni proposta dell’IA deve essere verificata e confermata manualmente dal verbalista.
+
+---
+
+## 3. Sicurezza di revisione e catena di hash
+
+Alla chiusura dell’assemblea ResiVote genera un verbale PDF a prova di manipolazione:
+- **Catena di hash crittografica:** tutte le decisioni, quote di voto e note sono concatenate tramite hash. Ogni manipolazione successiva è subito riconoscibile.
+- **Traccia di audit:** gli orari di tutti gli invii, check-in e voti sono ricostruibili senza lacune.
+- **Stato di archivio:** dopo la pubblicazione il verbale passa in modalità archivio di sola lettura.
